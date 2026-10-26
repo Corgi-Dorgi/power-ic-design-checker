@@ -15,8 +15,11 @@
   pkg       + 열 정보 표의 숫자에 패키지 열 표시(193.4[DBV]), 코드가 rtheta_ja 행의 패키지를 그 표시대로 바로잡음
             (RθJA 줄이 하나뿐인 표는 빠진 패키지 행도 채움)
   sec       + 범위 값이 절대 최대 정격 절에서만 나오면 권장 동작 조건 값으로 바꿈(tables.fix_sections, 코드만)
+  gnd       + 근거 확인: 뽑은 값이 근거 텍스트에 숫자로 없으면 지움(tables.ground_values, 코드만)
+  prow      + 행 패키지 복원: 값이 있는 표 줄의 'XXX package'를 패키지 없는 행에 채움(tables.fix_row_packages, 코드만)
   mv        + vin·vout을 mV로 적은 행을 근거와 대조해 V로 되돌림(tables.fix_millivolts, 코드만. qwen2.5:14b 오류)
-  vdo       + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
+  k4        + 검색어마다 상위 4쪽 (LP2985 드롭아웃 표 쪽이 4위)
+  vdo       (채택 안 함, 맨 뒤) + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
 --retr-only: LLM 없이 검색만 채점(정답 행의 쪽이 검색된 쪽에 들어 있는 비율)
 모델 (구성 단계와 따로 하나씩 바꿈)
   --llm mini|q7|q14|g12|q3  추출 모델. mini = gpt-4o-mini(개발용 대역), 나머지는 Ollama 로컬 모델(LLMS)
@@ -46,16 +49,17 @@ from pilot_data import FIELD_QUERIES  # noqa: E402
 from prompts import EXTRACT, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
 from retrieval import Retriever  # noqa: E402
 from row_match import score  # noqa: E402
-from tables import annotate_page, fix_columns, fix_millivolts, fix_packages, fix_sections, has_spec_table  # noqa: E402
+from tables import (annotate_page, fix_columns, fix_millivolts, fix_packages, fix_row_packages, fix_sections, ground_values,  # noqa: E402
+                    has_spec_table)  # noqa: E402
 
 from leakage import mixing  # noqa: E402
 from make_questions import load_parts  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 ARG = lambda name, default: sys.argv[sys.argv.index(name) + 1].split(",") if name in sys.argv else default  # noqa: E731
-CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "mv", "vdo"])
+CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "k4"])
 SCOPES = ARG("--scope", ["doc"])
-ORDER = ["base", "k3", "grp", "pkg", "sec", "mv", "vdo"]
+ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "k4", "vdo"]
 OUT = ROOT / "out" / "virtual_run"
 OUT.mkdir(parents=True, exist_ok=True)
 if not (OUT / "api_cache.sqlite").exists():
@@ -183,6 +187,12 @@ def extract(cfg, part, tops):
         if on(cfg, "sec"):
             s, g = fix_sections(s, ctx)
             f += g
+        if on(cfg, "gnd"):
+            s, g = ground_values(s, ctx)
+            f += g
+        if on(cfg, "prow"):
+            s, g = fix_row_packages(s, ctx)
+            f += g
         fixes += f
         for k in params:   # 검색어별로 뽑은 행을 합침(같은 파라미터를 두 검색어가 뽑으면 둘 다 둠)
             spec.setdefault(k, [])
@@ -191,7 +201,7 @@ def extract(cfg, part, tops):
 
 
 def run_pair(cfg, scope, part, pkg):
-    tops = retrieve(part, pkg, scope, 3 if on(cfg, "k3") else 2)
+    tops = retrieve(part, pkg, scope, 4 if on(cfg, "k4") else 3 if on(cfg, "k3") else 2)
     spec, fixes, uses = extract(cfg, part, tops)
     return {"cfg": cfg, "scope": scope, "part": part, "pkg": pkg, "쪽": sorted({x for t in tops for x in t}),
             "추출": spec, "바로잡기": fixes, "사용": uses}

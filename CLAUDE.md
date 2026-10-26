@@ -30,9 +30,9 @@
 python -m venv .venv && .venv\Scripts\python -m pip install -r requirements.txt
 set PYTHONIOENCODING=utf-8
 cd docs\사전테스트\판정파일럿 && ..\..\..\.venv\Scripts\python test_judge.py && ..\..\..\.venv\Scripts\python run_pilot.py ..\..\..\data\raw out --only none
-cd src && ..\.venv\Scripts\python test_synthetic.py && ..\.venv\Scripts\python run_virtual.py --cfg sec
+cd src && ..\.venv\Scripts\python test_synthetic.py && ..\.venv\Scripts\python run_virtual.py --cfg prow
 ```
-캐시가 있으면 재채점은 비용 0이다. 기대값은 파일럿 18/20, 개발 문항(132개)은 공개 원본 39/41 · 가상 값변경 79/83 · 가상 값삭제 8/8.
+캐시가 있으면 재채점은 비용 0이다. 기대값은 파일럿 18/20, 개발 문항(178개)은 공개 원본 70/87 · 가상 값변경 78/83 · 가상 값삭제 8/8.
 
 ## 평가 규칙 (제안서 피드백 반영, 바꾸지 말 것)
 - 개선은 **하나씩** 넣고 매번 개발 문항으로 잰다. 구성 이름에 단계를 쌓는다(`run_virtual.py`의 `ORDER`).
@@ -44,18 +44,23 @@ cd src && ..\.venv\Scripts\python test_synthetic.py && ..\.venv\Scripts\python r
 - `prompts.py`의 문장을 바꾸면 캐시가 무효화되어 비용이 든다. 새 문장은 새 구성에서만 켠다.
 
 ## 현재 상태 (2026-10-26, 노트북)
-- 채택 구성은 `sec`(검색어당 3쪽 + 검색어별 추출 + 패키지 열 표시·검증 + 절대 최대 정격 바로잡기)다. 개발 132문항 중 126개 정답(95%), 혼입률 0.
-- 홀드아웃 34문항은 종류 × 정답 판정 묶음별로 뗐다(`make_questions.split`). 진행상황 PDF의 140/26 분할은 그 이전 기록이다.
+- 공개 원본 부품은 12개다: 파일럿 5개(`pilot_data.SPEC`)에 7개(`src/parts.py`의 `NEW`)를 더했다. 정답 값이 적어 둔 PDF 쪽에 실제로 있는지 `test_public_gold_on_page`가 확인한다.
+  - 넣지 않은 부품과 이유는 `parts.py` 위쪽 설명에 있다(TLV1117·TLV767·LM2596: 입력 전압·버전 조건을 지금 형식으로 표현할 수 없음).
+- 문항은 222개(개발 178 / 홀드아웃 44)다. 부품마다 따로 난수를 써서, 부품을 더해도 다른 부품의 문항은 바뀌지 않는다.
+- 채택 구성은 `prow`다. sec(검색어당 3쪽 + 검색어별 추출 + 패키지 열 표시·검증 + 절대 최대 정격 바로잡기)에 근거 확인(`ground_values`)과 행 패키지 복원(`fix_row_packages`)을 더했다.
+  - 개발 178문항 중 156개 정답(88%), 혼입률 0.
+  - 처음 보는 새 부품 7개에서도 개선 효과가 났다: base 22/45 → sec 34/45.
+  - `k4`(검색어당 4쪽)는 공개 원본 +3, 가상 −4라 채택하지 않았다.
 - 남은 오답:
-  - TLV755P 계열 드롭아웃 표에서 −40~85°C 블록 누락
-  - TPS56x200 출력 전압을 응용 예제 표에서 뽑음
+  - TPS7A20 드롭아웃 표('DQN, YCJ, YCK packages unless otherwise noted') 추출이 엉망
+  - LP2985 드롭아웃 표 쪽(6쪽)이 검색 4위라 빠짐
+  - TLV755P 계열 −40~85°C 블록 누락
+  - TPS54331 출력 전압 최소를 다른 쪽의 3.3 V로 뽑음
 
 ## 다음 할 일
 1. **데스크탑 로컬 모델.**
    - NVIDIA 드라이버를 맞추고 Ollama를 설치한다.
    - 7B~14B 4비트 모델과 로컬 임베딩(bge-m3 등)을 받는다.
    - `run_virtual.py`의 `MODEL`/`EMB` 호출을 로컬로 바꾸는 구성을 추가해 잰다. 드롭아웃 블록 누락이 모델 크기로 풀리는지도 확인한다.
-2. **공개 원본 부품을 5개에서 약 12개로 늘린다.**
-   - 정답 행 목록을 PDF와 대조해 `pilot_data.SPEC` 형식으로 작성한다.
-   - `virtual_parts.NAMES`/`DELETE`에도 추가한다.
+2. **새 부품 7개의 가상 부품 만들기**(`virtual_parts.NAMES`/`DELETE`에 추가). 넣으면 문항이 늘어나니 홀드아웃은 데이터 구축이 끝난 뒤 동결한다.
 3. **사내 설계 기준서 초안과 사내 기준 문항, 제안서 반영.** 반영할 것은 PDF 단계 가상 부품과 실제 개선 단계다.

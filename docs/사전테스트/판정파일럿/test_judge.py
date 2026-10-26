@@ -166,6 +166,24 @@ def test_fix_millivolts():
     assert fix_millivolts({"vin": [{"min": 130, "max": 250}]}, text)[1] == []    # 근거에 그대로 있는 값(드롭아웃 mV)은 그대로
 
 
+def test_ground_and_row_packages():
+    from tables import fix_row_packages, ground_values
+    text = ("tON-MIN Minimum switch on-time RNX package 68[NOM] 80[MAX] ns\n"
+            "tON-MIN Minimum switch on-time DDA package 75[NOM] 108[MAX] ns\n"
+            'ƒSW Switching frequency "C" Version, DDA package 1.8[MIN] 2.1[TYP] 2.4[MAX] MHz\n'
+            "VDO Dropout voltage IOUT = 250mA (SOT-23, X2SON packages) 250[MAX] mV\n")
+    got = {"ton_min": [{"typ": 68, "max": 80}, {"max": 108}], "fsw": [{"min": 1800, "typ": 2100, "max": 2400}],
+           "vdo": [{"iout_A": 1, "typ": 200, "max": 250}]}
+    fixed, _ = ground_values(got, text)
+    assert fixed["vdo"][0]["typ"] is None and fixed["vdo"][0]["max"] == 250       # 근거에 없는 200은 지움
+    assert fixed["fsw"][0]["max"] == 2400                                          # 2.4 MHz = 2400 kHz는 근거에 있음
+    assert ground_values({"vdo": [{"typ": 200}]}, text)[0]["vdo"] == []           # 값이 안 남은 행은 버림
+    fixed, log = fix_row_packages(got, text)
+    assert [r.get("packages") for r in fixed["ton_min"]] == [["RNX"], ["DDA"]], log
+    assert fixed["fsw"][0]["packages"] == ["DDA"]                                  # 표는 MHz, 행은 kHz
+    assert "packages" not in fixed["vdo"][0]                                       # 'packages' 목록 줄은 안 건드림
+
+
 def test_row_score():
     for part, sp in SPEC.items():
         assert score(sp["rows"], sp["rows"], sp["type"])["합계"]["재현율"] == 1.0, part
@@ -177,4 +195,4 @@ def test_row_score():
 
 if __name__ == "__main__":
     test_gold(); test_row_selection(); test_temperature_row_follows_computed_tj(); test_missing_value_policy()
-    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_fix_millivolts(); test_row_score(); print("모든 테스트 통과")
+    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_row_score(); print("모든 테스트 통과")
