@@ -19,10 +19,10 @@
   vdo       + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
 --retr-only: LLM 없이 검색만 채점(정답 행의 쪽이 검색된 쪽에 들어 있는 비율)
 모델 (구성 단계와 따로 하나씩 바꿈)
-  --llm mini|q7|q14|...  추출 모델. mini = gpt-4o-mini(개발용 대역), 나머지는 Ollama 로컬 모델(LLMS)
+  --llm mini|q7|q14|g12|q3  추출 모델. mini = gpt-4o-mini(개발용 대역), 나머지는 Ollama 로컬 모델(LLMS)
   --emb oa|bge           임베딩. oa = text-embedding-3-small(캐시), bge = Ollama bge-m3
   로컬 모델은 http://localhost:11434 의 Ollama를 씀. 컨텍스트가 짧으면 발췌가 조용히 잘리므로
-  Ollama 서버를 OLLAMA_CONTEXT_LENGTH=12288 로 띄우고, 호출당 최대 입력+출력 토큰을 함께 보고함
+  Ollama 서버를 OLLAMA_CONTEXT_LENGTH=8192 로 띄우고, 호출당 최대 입력+출력 토큰을 함께 보고함
 출력: out/virtual_run/결과.csv, 추출.json(로컬 모델은 결과_q14-oa.csv처럼 모델 이름을 붙임), 화면에 구성·종류별 판정 정확도·행 목록 정확도·원본 값 혼입률
 """
 import csv
@@ -61,12 +61,14 @@ OUT.mkdir(parents=True, exist_ok=True)
 if not (OUT / "api_cache.sqlite").exists():
     shutil.copy(PILOT / "out" / "api_cache.sqlite", OUT / "api_cache.sqlite")
 CACHE = Cache(OUT / "api_cache.sqlite")
-# 이름 → (모델, 로컬 여부)
-LLMS = {"mini": ("gpt-4o-mini", False), "q7": ("qwen2.5:7b", True), "q14": ("qwen2.5:14b", True)}
+# 이름 → (모델, 로컬 여부[, 추가 요청 옵션]). qwen3는 생각 단계를 끔(켜면 호출마다 수백 토큰을 더 씀)
+LLMS = {"mini": ("gpt-4o-mini", False), "q7": ("qwen2.5:7b", True), "q14": ("qwen2.5:14b", True),
+        "g12": ("gemma3:12b", True), "q3": ("qwen3:14b", True, {"reasoning_effort": "none"})}
 EMBS = {"oa": ("text-embedding-3-small", False), "bge": ("bge-m3", True)}
 LLM_NAME, EMB_NAME = ARG("--llm", ["mini"])[0], ARG("--emb", ["oa"])[0]
-(MODEL, llm_local), (EMB, emb_local) = LLMS[LLM_NAME], EMBS[EMB_NAME]
-NUM_CTX = 12288   # Ollama 서버의 OLLAMA_CONTEXT_LENGTH
+(MODEL, llm_local, *LLM_OPTS), (EMB, emb_local) = LLMS[LLM_NAME], EMBS[EMB_NAME]
+LLM_OPTS = LLM_OPTS[0] if LLM_OPTS else {}
+NUM_CTX = 8192   # Ollama 서버의 OLLAMA_CONTEXT_LENGTH. 호출당 최대 4.8k 토큰. 12288이면 14B가 49층 중 47층만 GPU에 올라감
 local = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama") if llm_local or emb_local else None
 remote = None if llm_local and emb_local else OpenAI(api_key=api_key())
 client, emb_client = (local if llm_local else remote), (local if emb_local else remote)
@@ -142,7 +144,7 @@ def page_recall(part, tops):
 
 def chat_json(system, user):
     text, use = CACHE.chat(client, model=MODEL, temperature=0, response_format={"type": "json_object"},
-                           messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+                           messages=[{"role": "system", "content": system}, {"role": "user", "content": user}], **LLM_OPTS)
     try:
         out = json.loads(text)
     except json.JSONDecodeError:
