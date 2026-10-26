@@ -8039,5 +8039,8046 @@
    "rtheta_ja 32.5: 패키지 20 PINS → ['RGW']",
    "vdo 450.0: 단위 None → mV"
   ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HB7C27",
+  "pkg": "RGW",
+  "쪽": [
+   [
+    "hb7c27",
+    4
+   ],
+   [
+    "hb7c27",
+    5
+   ],
+   [
+    "hb7c27",
+    6
+   ],
+   [
+    "hb7c27",
+    9
+   ],
+   [
+    "hb7c27",
+    16
+   ],
+   [
+    "hb7c27",
+    19
+   ],
+   [
+    "hb7c27",
+    21
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 3,
+     "max": 35,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.4,
+     "max": 34,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1,
+     "source": "roc"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125
+    }
+   ],
+   "package_names": [
+    {
+     "code": "20",
+     "name": "PINS"
+    },
+    {
+     "code": "RGW",
+     "name": "QFN (RGW)"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "RGW"
+     ],
+     "board": "JEDEC",
+     "typ": 24.1
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 585,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin 3.0: 단위 None → V",
+   "vout 1.4: 단위 None → V",
+   "rtheta_ja 24.1: 패키지 20 → ['RGW']",
+   "rtheta_ja 11.9: RθJA 줄에 없는 값 → 버림",
+   "vdo 585.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HB7C37",
+  "pkg": "RGW",
+  "쪽": [
+   [
+    "hb7c37",
+    4
+   ],
+   [
+    "hb7c37",
+    5
+   ],
+   [
+    "hb7c37",
+    6
+   ],
+   [
+    "hb7c37",
+    9
+   ],
+   [
+    "hb7c37",
+    16
+   ],
+   [
+    "hb7c37",
+    19
+   ],
+   [
+    "hb7c37",
+    21
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 3,
+     "max": 35,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.4,
+     "max": 34,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1,
+     "source": "roc"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125
+    }
+   ],
+   "package_names": [
+    {
+     "code": "20",
+     "name": "20 PINS"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "RGW"
+     ],
+     "board": "JEDEC",
+     "typ": 43.8
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 500
+    },
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 1000
+    },
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 1500
+    },
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 2000
+    },
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 2500
+    },
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 3000
+    },
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 3500
+    },
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 4000
+    },
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 4500
+    },
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 5000
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin 3.0: 단위 None → V",
+   "vout 1.4: 단위 None → V",
+   "rtheta_ja 43.8: 패키지 20 PINS → ['RGW']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HB7C97",
+  "pkg": "RGW",
+  "쪽": [
+   [
+    "hb7c97",
+    4
+   ],
+   [
+    "hb7c97",
+    5
+   ],
+   [
+    "hb7c97",
+    6
+   ],
+   [
+    "hb7c97",
+    9
+   ],
+   [
+    "hb7c97",
+    16
+   ],
+   [
+    "hb7c97",
+    19
+   ],
+   [
+    "hb7c97",
+    21
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 3,
+     "max": 35,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.4,
+     "max": 34,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1,
+     "source": "roc"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125
+    }
+   ],
+   "package_names": [
+    {
+     "code": "20",
+     "name": "Pins 20"
+    },
+    {
+     "code": "RGW",
+     "name": "QFN (RGW)"
+    }
+   ],
+   "rtheta_ja": [],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 528,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin 3.0: 단위 None → V",
+   "vout 1.4: 단위 None → V",
+   "rtheta_ja 11.9: RθJA 줄에 없는 값 → 버림",
+   "rtheta_ja 11.9: RθJA 줄에 없는 값 → 버림",
+   "vdo 528.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBB622200",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb622200",
+    2
+   ],
+   [
+    "hbb622200",
+    5
+   ],
+   [
+    "hbb622200",
+    7
+   ],
+   [
+    "hbb622200",
+    9
+   ],
+   [
+    "hbb622200",
+    11
+   ],
+   [
+    "hbb622200",
+    13
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 19,
+     "source": "abs_max",
+     "unit": "V"
+    },
+    {
+     "min": 4.5,
+     "max": 17,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 23,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 26,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 6,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 17,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -3.5,
+     "max": 20,
+     "source": "roc",
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "source": "roc"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.76,
+     "max": 3.3,
+     "source": "features"
+    },
+    {
+     "min": 5,
+     "max": null,
+     "source": "features"
+    },
+    {
+     "min": 7,
+     "max": null,
+     "source": "features"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc"
+    },
+    {
+     "max": 1,
+     "source": "roc"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 500,
+     "typ": 600,
+     "max": 800,
+     "source": "features"
+    },
+    {
+     "min": null,
+     "typ": "536[TYP]",
+     "max": null
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": "1[TYP]",
+     "max": null
+    }
+   ],
+   "dmax": [
+    {
+     "min": null,
+     "typ": "90[TYP]"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 4.5: 단위 None → V",
+   "vin -0.1: 단위 None → V",
+   "vin -0.1: 단위 None → V",
+   "vin -0.1: 단위 None → V",
+   "vin -0.1: 단위 None → V",
+   "vin -3.5: 단위 None → V"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBB62331",
+  "pkg": "D",
+  "쪽": [
+   [
+    "hbb62331",
+    1
+   ],
+   [
+    "hbb62331",
+    4
+   ],
+   [
+    "hbb62331",
+    5
+   ],
+   [
+    "hbb62331",
+    6
+   ],
+   [
+    "hbb62331",
+    7
+   ],
+   [
+    "hbb62331",
+    9
+   ],
+   [
+    "hbb62331",
+    13
+   ],
+   [
+    "hbb62331",
+    21
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 3.5,
+     "max": 28,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 150,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 3.5,
+     "max": 28
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "roc"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 525,
+     "typ": 657,
+     "max": 788,
+     "unit": "kHz"
+    },
+    {
+     "min": 525,
+     "typ": 657,
+     "max": 788,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 75,
+     "max": null,
+     "min": 72
+    }
+   ],
+   "dmax": [
+    {
+     "min": 72,
+     "typ": 75
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin 3.5: 단위 None → V",
+   "fsw 525.0: 단위 None → kHz",
+   "ton_min 72.0: typ → min",
+   "ton_min 75.0: max → typ",
+   "fsw 525.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBB632200",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb632200",
+    2
+   ],
+   [
+    "hbb632200",
+    5
+   ],
+   [
+    "hbb632200",
+    7
+   ],
+   [
+    "hbb632200",
+    9
+   ],
+   [
+    "hbb632200",
+    11
+   ],
+   [
+    "hbb632200",
+    13
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 19,
+     "source": "abs_max",
+     "unit": "V"
+    },
+    {
+     "min": 4.5,
+     "max": 17,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 23,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 26,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 6,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 17,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -3.5,
+     "max": 20,
+     "source": "roc",
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "source": "roc"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.76,
+     "max": 3.3,
+     "source": "features"
+    },
+    {
+     "min": 5,
+     "max": null,
+     "source": "features"
+    },
+    {
+     "min": 7,
+     "max": null,
+     "source": "features"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc"
+    },
+    {
+     "max": 1,
+     "source": "roc"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 800,
+     "typ": 800,
+     "max": 800,
+     "source": "figure 6-8 and figure 6-17"
+    },
+    {
+     "min": null,
+     "typ": "857[TYP]",
+     "max": null
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": "1[TYP]",
+     "max": null
+    }
+   ],
+   "dmax": [
+    {
+     "min": null,
+     "typ": "99.9[TYP]"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 4.5: 단위 None → V",
+   "vin -0.1: 단위 None → V",
+   "vin -0.1: 단위 None → V",
+   "vin -0.1: 단위 None → V",
+   "vin -0.1: 단위 None → V",
+   "vin -3.5: 단위 None → V"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBB63331",
+  "pkg": "D",
+  "쪽": [
+   [
+    "hbb63331",
+    1
+   ],
+   [
+    "hbb63331",
+    4
+   ],
+   [
+    "hbb63331",
+    5
+   ],
+   [
+    "hbb63331",
+    6
+   ],
+   [
+    "hbb63331",
+    7
+   ],
+   [
+    "hbb63331",
+    9
+   ],
+   [
+    "hbb63331",
+    13
+   ],
+   [
+    "hbb63331",
+    21
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 30,
+     "page": 4
+    },
+    {
+     "min": 3.5,
+     "max": 28,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 150,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": null
+    },
+    {
+     "min": null,
+     "max": 28
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "roc"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 730,
+     "typ": null,
+     "max": null
+    },
+    {
+     "min": 584,
+     "typ": 730,
+     "max": 876,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 75,
+     "max": null,
+     "min": 72
+    }
+   ],
+   "dmax": [
+    {
+     "min": 72,
+     "typ": 75
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin 3.5: 단위 None → V",
+   "ton_min 72.0: typ → min",
+   "ton_min 75.0: max → typ",
+   "fsw 584.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBB692200",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb692200",
+    1
+   ],
+   [
+    "hbb692200",
+    2
+   ],
+   [
+    "hbb692200",
+    5
+   ],
+   [
+    "hbb692200",
+    7
+   ],
+   [
+    "hbb692200",
+    11
+   ],
+   [
+    "hbb692200",
+    13
+   ],
+   [
+    "hbb692200",
+    26
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.1,
+     "max": 19,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 23,
+     "source": "features",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 6,
+     "source": "features",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 5.5,
+     "source": "features",
+     "unit": "V"
+    },
+    {
+     "min": -1.8,
+     "max": 17,
+     "source": "features"
+    },
+    {
+     "min": -3.5,
+     "max": 20,
+     "source": "features",
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "source": "roc"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.76,
+     "max": 7
+    }
+   ],
+   "iout": [
+    {
+     "max": 2,
+     "source": "roc"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 877,
+     "typ": null,
+     "max": null
+    },
+    {
+     "min": "1000",
+     "typ": "1000",
+     "max": "1000",
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": "150",
+     "unit": "ns"
+    }
+   ],
+   "dmax": [
+    {
+     "min": "90",
+     "unit": "%"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin -0.1: 단위 None → V",
+   "vin -0.1: 단위 None → V",
+   "vin -0.1: 단위 None → V",
+   "vin -3.5: 단위 None → V",
+   "vin min -0.3: 절대 최대 정격 값 → 권장 동작 조건 -0.1"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBB69331",
+  "pkg": "D",
+  "쪽": [
+   [
+    "hbb69331",
+    1
+   ],
+   [
+    "hbb69331",
+    4
+   ],
+   [
+    "hbb69331",
+    5
+   ],
+   [
+    "hbb69331",
+    6
+   ],
+   [
+    "hbb69331",
+    7
+   ],
+   [
+    "hbb69331",
+    9
+   ],
+   [
+    "hbb69331",
+    13
+   ],
+   [
+    "hbb69331",
+    21
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 30,
+     "page": 4
+    },
+    {
+     "min": 3.5,
+     "max": 28,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 150,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 3.5,
+     "max": 28
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "roc"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 515,
+     "typ": 644,
+     "max": 644,
+     "unit": "kHz"
+    },
+    {
+     "min": 515,
+     "typ": 644,
+     "max": null,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 75,
+     "max": null,
+     "min": 72
+    }
+   ],
+   "dmax": [
+    {
+     "min": null,
+     "typ": 75,
+     "max": null
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin 3.5: 단위 None → V",
+   "fsw 515.0: 단위 None → kHz",
+   "ton_min 72.0: typ → min",
+   "ton_min 75.0: max → typ",
+   "fsw 515.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBL725P",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "hbl725p",
+    4
+   ],
+   [
+    "hbl725p",
+    5
+   ],
+   [
+    "hbl725p",
+    6
+   ],
+   [
+    "hbl725p",
+    14
+   ],
+   [
+    "hbl725p",
+    15
+   ],
+   [
+    "hbl725p",
+    19
+   ],
+   [
+    "hbl725p",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 48.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 81.1
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 74.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 135.5
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 135.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 186.0
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 80.6
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": 1113,
+     "max": 1113
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 125,
+     "typ": 1054,
+     "max": 1054
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "tj_max_C": 125,
+     "typ": 902,
+     "max": 902
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 85,
+     "typ": 553,
+     "max": 553
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": 586,
+     "max": 586
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 85,
+     "typ": 527,
+     "max": 527
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": 553,
+     "max": 553
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 454,
+     "max": 454
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": 480,
+     "max": 480
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.0,
+     "tj_max_C": 85,
+     "typ": 340,
+     "max": 340
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.0,
+     "tj_max_C": 125,
+     "typ": 370,
+     "max": 370
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 48.5: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 81.1: 패키지 SOT-23-5 → ['DBV']",
+   "rtheta_ja 74.4: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 135.5: 패키지 SOT-23-5 → ['DQN']",
+   "rtheta_ja 135.5: 패키지 X2SON → ['DQN']",
+   "rtheta_ja 186.0: 패키지 WSON → ['DBV']",
+   "rtheta_ja 80.6: 패키지 WSON → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBL725P",
+  "pkg": "DQN",
+  "쪽": [
+   [
+    "hbl725p",
+    4
+   ],
+   [
+    "hbl725p",
+    5
+   ],
+   [
+    "hbl725p",
+    6
+   ],
+   [
+    "hbl725p",
+    14
+   ],
+   [
+    "hbl725p",
+    15
+   ],
+   [
+    "hbl725p",
+    19
+   ],
+   [
+    "hbl725p",
+    20
+   ],
+   [
+    "hbl725p",
+    21
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 48.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 81.1
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 186.0
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 80.6
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "EVM",
+     "typ": 74.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "EVM",
+     "typ": 135.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "EVM",
+     "typ": 186.0
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "EVM",
+     "typ": 80.6
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": 1113,
+     "max": 1113
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 125,
+     "typ": 1054,
+     "max": 1054
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "tj_max_C": 125,
+     "typ": 902,
+     "max": 902
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 85,
+     "typ": 553,
+     "max": 553
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": 586,
+     "max": 586
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 85,
+     "typ": 527,
+     "max": 527
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": 553,
+     "max": 553
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 454,
+     "max": 454
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": 480,
+     "max": 480
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.0,
+     "tj_max_C": 85,
+     "typ": 340,
+     "max": 340
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.0,
+     "tj_max_C": 125,
+     "typ": 370,
+     "max": 370
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 48.5: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 81.1: 패키지 SOT-23-5 → ['DBV']",
+   "rtheta_ja 186.0: 패키지 DBV → ['DBV']",
+   "rtheta_ja 80.6: 패키지 DRV → ['DRV']",
+   "rtheta_ja 74.4: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 135.5: 패키지 SOT-23-5 → ['DQN']",
+   "rtheta_ja 186.0: 패키지 DBV → ['DBV']",
+   "rtheta_ja 80.6: 패키지 DRV → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBL725P",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hbl725p",
+    4
+   ],
+   [
+    "hbl725p",
+    5
+   ],
+   [
+    "hbl725p",
+    6
+   ],
+   [
+    "hbl725p",
+    14
+   ],
+   [
+    "hbl725p",
+    15
+   ],
+   [
+    "hbl725p",
+    19
+   ],
+   [
+    "hbl725p",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 48.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 81.1
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 74.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 135.5
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 135.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 186.0
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 80.6
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": 1113,
+     "max": 1113
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 125,
+     "typ": 1054,
+     "max": 1054
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "tj_max_C": 125,
+     "typ": 902,
+     "max": 902
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 85,
+     "typ": 553,
+     "max": 553
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": 586,
+     "max": 586
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 85,
+     "typ": 527,
+     "max": 527
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": 553,
+     "max": 553
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 454,
+     "max": 454
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": 480,
+     "max": 480
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.0,
+     "tj_max_C": 85,
+     "typ": 340,
+     "max": 340
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.0,
+     "tj_max_C": 125,
+     "typ": 370,
+     "max": 370
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 48.5: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 81.1: 패키지 SOT-23-5 → ['DBV']",
+   "rtheta_ja 74.4: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 135.5: 패키지 SOT-23-5 → ['DQN']",
+   "rtheta_ja 135.5: 패키지 X2SON → ['DQN']",
+   "rtheta_ja 186.0: 패키지 WSON → ['DBV']",
+   "rtheta_ja 80.6: 패키지 WSON → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBL725P",
+  "pkg": "DYD",
+  "쪽": [
+   [
+    "hbl725p",
+    4
+   ],
+   [
+    "hbl725p",
+    5
+   ],
+   [
+    "hbl725p",
+    6
+   ],
+   [
+    "hbl725p",
+    14
+   ],
+   [
+    "hbl725p",
+    15
+   ],
+   [
+    "hbl725p",
+    19
+   ],
+   [
+    "hbl725p",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 48.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 81.1
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 74.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 135.5
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 135.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 186.0
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 80.6
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": 1113,
+     "max": 1113
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 125,
+     "typ": 1054,
+     "max": 1054
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "tj_max_C": 125,
+     "typ": 902,
+     "max": 902
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 85,
+     "typ": 553,
+     "max": 553
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": 586,
+     "max": 586
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 85,
+     "typ": 527,
+     "max": 527
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": 553,
+     "max": 553
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 454,
+     "max": 454
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": 480,
+     "max": 480
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.0,
+     "tj_max_C": 85,
+     "typ": 340,
+     "max": 340
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.0,
+     "tj_max_C": 125,
+     "typ": 370,
+     "max": 370
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 48.5: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 81.1: 패키지 SOT-23-5 → ['DBV']",
+   "rtheta_ja 74.4: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 135.5: 패키지 SOT-23-5 → ['DQN']",
+   "rtheta_ja 135.5: 패키지 X2SON → ['DQN']",
+   "rtheta_ja 186.0: 패키지 WSON → ['DBV']",
+   "rtheta_ja 80.6: 패키지 WSON → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBL735P",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "hbl735p",
+    4
+   ],
+   [
+    "hbl735p",
+    5
+   ],
+   [
+    "hbl735p",
+    6
+   ],
+   [
+    "hbl735p",
+    14
+   ],
+   [
+    "hbl735p",
+    15
+   ],
+   [
+    "hbl735p",
+    19
+   ],
+   [
+    "hbl735p",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 69.7
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 106.9
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 116.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 267.0
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 115.8
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 568
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 701
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 369
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 348
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 286
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 214
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 0.6,
+     "vout_max": 0.8,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 945
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 833
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 701
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 352
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 69.7: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 106.9: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 116.5: 패키지 DBV → ['DBV']",
+   "rtheta_ja 267.0: 패키지 DBV → ['DBV']",
+   "rtheta_ja 115.8: 패키지 DRV → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBL735P",
+  "pkg": "DQN",
+  "쪽": [
+   [
+    "hbl735p",
+    4
+   ],
+   [
+    "hbl735p",
+    5
+   ],
+   [
+    "hbl735p",
+    6
+   ],
+   [
+    "hbl735p",
+    14
+   ],
+   [
+    "hbl735p",
+    15
+   ],
+   [
+    "hbl735p",
+    19
+   ],
+   [
+    "hbl735p",
+    20
+   ],
+   [
+    "hbl735p",
+    21
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 69.7
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 106.9
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 116.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 267.0
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 115.8
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 568
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 701
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 369
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 348
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 286
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 214
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 0.6,
+     "vout_max": 0.8,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 945
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 833
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 701
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 352
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 69.7: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 106.9: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 116.5: 패키지 DBV → ['DBV']",
+   "rtheta_ja 267.0: 패키지 DBV → ['DBV']",
+   "rtheta_ja 115.8: 패키지 DRV → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBL735P",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hbl735p",
+    4
+   ],
+   [
+    "hbl735p",
+    5
+   ],
+   [
+    "hbl735p",
+    6
+   ],
+   [
+    "hbl735p",
+    14
+   ],
+   [
+    "hbl735p",
+    15
+   ],
+   [
+    "hbl735p",
+    19
+   ],
+   [
+    "hbl735p",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 69.7
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 106.9
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 116.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 267.0
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 115.8
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 568
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 701
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 369
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 348
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 286
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 214
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 0.6,
+     "vout_max": 0.8,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 945
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 833
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 701
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 352
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 69.7: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 106.9: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 116.5: 패키지 DBV → ['DBV']",
+   "rtheta_ja 267.0: 패키지 DBV → ['DBV']",
+   "rtheta_ja 115.8: 패키지 DRV → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBL735P",
+  "pkg": "DYD",
+  "쪽": [
+   [
+    "hbl735p",
+    4
+   ],
+   [
+    "hbl735p",
+    5
+   ],
+   [
+    "hbl735p",
+    6
+   ],
+   [
+    "hbl735p",
+    14
+   ],
+   [
+    "hbl735p",
+    15
+   ],
+   [
+    "hbl735p",
+    19
+   ],
+   [
+    "hbl735p",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 69.7
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 106.9
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 116.5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 267.0
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 115.8
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 568
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 701
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 369
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 348
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 286
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 214
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 0.6,
+     "vout_max": 0.8,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 945
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 833
+    },
+    {
+     "packages": null,
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 701
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 85,
+     "typ": "MAX",
+     "max": 352
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 69.7: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 106.9: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 116.5: 패키지 DBV → ['DBV']",
+   "rtheta_ja 267.0: 패키지 DBV → ['DBV']",
+   "rtheta_ja 115.8: 패키지 DRV → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HBL795P",
+  "pkg": "DYD",
+  "쪽": [
+   [
+    "hbl795p",
+    4
+   ],
+   [
+    "hbl795p",
+    5
+   ],
+   [
+    "hbl795p",
+    6
+   ],
+   [
+    "hbl795p",
+    14
+   ],
+   [
+    "hbl795p",
+    15
+   ],
+   [
+    "hbl795p",
+    19
+   ],
+   [
+    "hbl795p",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 46.8
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 78.2
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 130.7
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 77.8
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 179.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 130.7
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": 1031,
+     "max": 1031
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "tj_max_C": 125,
+     "typ": 1006,
+     "max": 1031
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "tj_max_C": 125,
+     "typ": 836,
+     "max": 836
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 85,
+     "typ": 488,
+     "max": 512
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": 512,
+     "max": 512
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 85,
+     "typ": 463,
+     "max": 488
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": 512,
+     "max": 512
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 366,
+     "max": 390
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": 421,
+     "max": 421
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.0,
+     "tj_max_C": 85,
+     "typ": 262,
+     "max": 290
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.0,
+     "tj_max_C": 125,
+     "typ": 315,
+     "max": 315
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 46.8: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 78.2: 패키지 SOT-23-5 → ['DBV']",
+   "rtheta_ja 130.7: 패키지 SOT-23-5 → ['DQN']",
+   "rtheta_ja 77.8: 패키지 SOT-23-5 → ['DRV']",
+   "rtheta_ja 179.4: 패키지 X2SON → ['DBV']",
+   "rtheta_ja 130.7: 패키지 WSON → ['DQN']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5927",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "hl5927",
+    4
+   ],
+   [
+    "hl5927",
+    5
+   ],
+   [
+    "hl5927",
+    6
+   ],
+   [
+    "hl5927",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 4
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 145.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 162.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 142.3
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 154.9
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 144.0
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 145.8
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 134,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": 81,
+     "max": null,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 145.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 162.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 142.3: 패키지 YCR → ['YCR']",
+   "rtheta_ja 154.9: 패키지 YKE → ['YKE']",
+   "rtheta_ja 144.0: 패키지 YKG → ['YKG']",
+   "rtheta_ja 145.8: 패키지 YKM → ['YKM']",
+   "vdo 134.0: 단위 None → mV",
+   "vdo 81.0: 단위 None → mV",
+   "vdo 81.0: max → typ"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5927",
+  "pkg": "DQN",
+  "쪽": [
+   [
+    "hl5927",
+    4
+   ],
+   [
+    "hl5927",
+    5
+   ],
+   [
+    "hl5927",
+    6
+   ],
+   [
+    "hl5927",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 4
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 145.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 162.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 142.3
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 154.9
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 144.0
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 145.8
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 134,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": 81,
+     "max": null,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 145.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 162.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 142.3: 패키지 YCR → ['YCR']",
+   "rtheta_ja 154.9: 패키지 YKE → ['YKE']",
+   "rtheta_ja 144.0: 패키지 YKG → ['YKG']",
+   "rtheta_ja 145.8: 패키지 YKM → ['YKM']",
+   "vdo 134.0: 단위 None → mV",
+   "vdo 81.0: 단위 None → mV",
+   "vdo 81.0: max → typ"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5927",
+  "pkg": "YCR",
+  "쪽": [
+   [
+    "hl5927",
+    4
+   ],
+   [
+    "hl5927",
+    5
+   ],
+   [
+    "hl5927",
+    6
+   ],
+   [
+    "hl5927",
+    9
+   ],
+   [
+    "hl5927",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 4
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "DBV"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 145.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 162.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 142.3
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 154.9
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 144.0
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 145.8
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 134,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": 81,
+     "max": null,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 145.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 162.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 142.3: 패키지 YCR → ['YCR']",
+   "rtheta_ja 154.9: 패키지 YKE → ['YKE']",
+   "rtheta_ja 144.0: 패키지 YKG → ['YKG']",
+   "rtheta_ja 145.8: 패키지 YKM → ['YKM']",
+   "vdo 134.0: 단위 None → mV",
+   "vdo 81.0: 단위 None → mV",
+   "vdo 81.0: max → typ"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5927",
+  "pkg": "YKE",
+  "쪽": [
+   [
+    "hl5927",
+    4
+   ],
+   [
+    "hl5927",
+    5
+   ],
+   [
+    "hl5927",
+    6
+   ],
+   [
+    "hl5927",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 4
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 145.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 162.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 142.3
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 154.9
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 144.0
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 145.8
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 134,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": 81,
+     "max": null,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 145.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 162.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 142.3: 패키지 YCR → ['YCR']",
+   "rtheta_ja 154.9: 패키지 YKE → ['YKE']",
+   "rtheta_ja 144.0: 패키지 YKG → ['YKG']",
+   "rtheta_ja 145.8: 패키지 YKM → ['YKM']",
+   "vdo 134.0: 단위 None → mV",
+   "vdo 81.0: 단위 None → mV",
+   "vdo 81.0: max → typ"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5927",
+  "pkg": "YKG",
+  "쪽": [
+   [
+    "hl5927",
+    4
+   ],
+   [
+    "hl5927",
+    5
+   ],
+   [
+    "hl5927",
+    6
+   ],
+   [
+    "hl5927",
+    9
+   ],
+   [
+    "hl5927",
+    36
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 4
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 145.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 162.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 142.3
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 154.9
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 144.0
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 145.8
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 134,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": 81,
+     "max": null,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 145.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 162.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 142.3: 패키지 YCR → ['YCR']",
+   "rtheta_ja 154.9: 패키지 YKE → ['YKE']",
+   "rtheta_ja 144.0: 패키지 YKG → ['YKG']",
+   "rtheta_ja 145.8: 패키지 YKM → ['YKM']",
+   "vdo 134.0: 단위 None → mV",
+   "vdo 81.0: 단위 None → mV",
+   "vdo 81.0: max → typ"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5927",
+  "pkg": "YKM",
+  "쪽": [
+   [
+    "hl5927",
+    4
+   ],
+   [
+    "hl5927",
+    5
+   ],
+   [
+    "hl5927",
+    6
+   ],
+   [
+    "hl5927",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 4
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 145.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 162.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 142.3
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 154.9
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 144.0
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 145.8
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 134,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": 81,
+     "max": null,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 145.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 162.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 142.3: 패키지 YCR → ['YCR']",
+   "rtheta_ja 154.9: 패키지 YKE → ['YKE']",
+   "rtheta_ja 144.0: 패키지 YKG → ['YKG']",
+   "rtheta_ja 145.8: 패키지 YKM → ['YKM']",
+   "vdo 134.0: 단위 None → mV",
+   "vdo 81.0: 단위 None → mV",
+   "vdo 81.0: max → typ"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5937",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "hl5937",
+    4
+   ],
+   [
+    "hl5937",
+    5
+   ],
+   [
+    "hl5937",
+    6
+   ],
+   [
+    "hl5937",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 5
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "DBV"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 248.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 277.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 243.2
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 264.6
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 246
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 249.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": "TYP",
+     "max": 237,
+     "unit": "mV"
+    },
+    {
+     "packages": "SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": null,
+     "max": 296
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 248.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 277.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 243.2: 패키지 YCR → ['YCR']",
+   "rtheta_ja 264.6: 패키지 YKE → ['YKE']",
+   "rtheta_ja 246: 패키지 YKG → ['YKG']",
+   "rtheta_ja 249.2: 패키지 YKM → ['YKM']",
+   "vdo 237.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5937",
+  "pkg": "DQN",
+  "쪽": [
+   [
+    "hl5937",
+    4
+   ],
+   [
+    "hl5937",
+    5
+   ],
+   [
+    "hl5937",
+    6
+   ],
+   [
+    "hl5937",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 5
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "DBV"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 248.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 277.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 243.2
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 264.6
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 246
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 249.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": "TYP",
+     "max": 237,
+     "unit": "mV"
+    },
+    {
+     "packages": "SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": null,
+     "max": 296
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 248.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 277.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 243.2: 패키지 YCR → ['YCR']",
+   "rtheta_ja 264.6: 패키지 YKE → ['YKE']",
+   "rtheta_ja 246: 패키지 YKG → ['YKG']",
+   "rtheta_ja 249.2: 패키지 YKM → ['YKM']",
+   "vdo 237.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5937",
+  "pkg": "YCR",
+  "쪽": [
+   [
+    "hl5937",
+    4
+   ],
+   [
+    "hl5937",
+    5
+   ],
+   [
+    "hl5937",
+    6
+   ],
+   [
+    "hl5937",
+    9
+   ],
+   [
+    "hl5937",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 5
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "DBV"
+    },
+    {
+     "code": "DQN",
+     "name": "DQN"
+    },
+    {
+     "code": "YCR",
+     "name": "YCR"
+    },
+    {
+     "code": "YKE",
+     "name": "YKE"
+    },
+    {
+     "code": "YKG",
+     "name": "YKG"
+    },
+    {
+     "code": "YKM",
+     "name": "YKM"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 248.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 277.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 243.2
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 264.6
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 246
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 249.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": "TYP",
+     "max": 237,
+     "unit": "mV"
+    },
+    {
+     "packages": "SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": null,
+     "max": 296
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 248.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 277.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 243.2: 패키지 YCR → ['YCR']",
+   "rtheta_ja 264.6: 패키지 YKE → ['YKE']",
+   "rtheta_ja 246: 패키지 YKG → ['YKG']",
+   "rtheta_ja 249.2: 패키지 YKM → ['YKM']",
+   "vdo 237.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5937",
+  "pkg": "YKE",
+  "쪽": [
+   [
+    "hl5937",
+    4
+   ],
+   [
+    "hl5937",
+    5
+   ],
+   [
+    "hl5937",
+    6
+   ],
+   [
+    "hl5937",
+    9
+   ],
+   [
+    "hl5937",
+    27
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 5
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": null
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 248.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 277.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 243.2
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 264.6
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 246.0
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 249.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": "TYP",
+     "max": 237,
+     "unit": "mV"
+    },
+    {
+     "packages": "SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": null,
+     "max": 296
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 248.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 277.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 243.2: 패키지 YCR → ['YCR']",
+   "rtheta_ja 264.6: 패키지 YKE → ['YKE']",
+   "rtheta_ja 246.0: 패키지 YKG → ['YKG']",
+   "rtheta_ja 249.2: 패키지 YKM → ['YKM']",
+   "vdo 237.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5937",
+  "pkg": "YKG",
+  "쪽": [
+   [
+    "hl5937",
+    4
+   ],
+   [
+    "hl5937",
+    5
+   ],
+   [
+    "hl5937",
+    6
+   ],
+   [
+    "hl5937",
+    9
+   ],
+   [
+    "hl5937",
+    36
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 5
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 248.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 277.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 243.2
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 264.6
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 246
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 249.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": "TYP",
+     "max": 237,
+     "unit": "mV"
+    },
+    {
+     "packages": "SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": null,
+     "max": 296
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 248.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 277.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 243.2: 패키지 YCR → ['YCR']",
+   "rtheta_ja 264.6: 패키지 YKE → ['YKE']",
+   "rtheta_ja 246: 패키지 YKG → ['YKG']",
+   "rtheta_ja 249.2: 패키지 YKM → ['YKM']",
+   "vdo 237.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5937",
+  "pkg": "YKM",
+  "쪽": [
+   [
+    "hl5937",
+    4
+   ],
+   [
+    "hl5937",
+    5
+   ],
+   [
+    "hl5937",
+    6
+   ],
+   [
+    "hl5937",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 5
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "DBV"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 248.3
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 277.4
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 243.2
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 264.6
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 246
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 249.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DBV, DQN, YKE, YKG, YKM",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": "TYP",
+     "max": 237,
+     "unit": "mV"
+    },
+    {
+     "packages": "SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": null,
+     "max": 296
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 248.3: 패키지 DBV → ['DBV']",
+   "rtheta_ja 277.4: 패키지 DQN → ['DQN']",
+   "rtheta_ja 243.2: 패키지 YCR → ['YCR']",
+   "rtheta_ja 264.6: 패키지 YKE → ['YKE']",
+   "rtheta_ja 246: 패키지 YKG → ['YKG']",
+   "rtheta_ja 249.2: 패키지 YKM → ['YKM']",
+   "vdo 237.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "HL5997",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "hl5997",
+    4
+   ],
+   [
+    "hl5997",
+    5
+   ],
+   [
+    "hl5997",
+    6
+   ],
+   [
+    "hl5997",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "unit": "V"
+    },
+    {
+     "min": null,
+     "max": null
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "unit": "mA"
+    },
+    {
+     "max": 250,
+     "source": "features",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85
+    }
+   ],
+   "tj": [
+    {
+     "max": 125
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 145.6
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 138.9
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 129.1
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 130.8
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 130.8
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 127.7
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "MAX",
+     "max": 299
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 85,
+     "typ": 143,
+     "max": null,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 145.6: 패키지 DBV → ['DQN']",
+   "rtheta_ja 138.9: 패키지 YCR → ['YKE']",
+   "rtheta_ja 129.1: 패키지 YKE → ['YKG']",
+   "rtheta_ja 130.8: 패키지 YKG → ['YKM']",
+   "rtheta_ja 130.8: 패키지 YKM → ['YKM']",
+   "rtheta_ja 127.7: 빠진 행 채움 ['YCR']",
+   "vdo 143.0: 단위 None → mV",
+   "vdo 143.0: max → typ"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "LP5907",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "lp5907",
+    4
+   ],
+   [
+    "lp5907",
+    5
+   ],
+   [
+    "lp5907",
+    6
+   ],
+   [
+    "lp5907",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "unit": "V"
+    },
+    {
+     "min": null,
+     "max": null
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85
+    },
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 193.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 216.1
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 189.4
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 206.1
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 191.6
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 194.1
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DSBGA, SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 200,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": "MAX",
+     "max": 250
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 193.4: 패키지 DBV → ['DBV']",
+   "rtheta_ja 216.1: 패키지 DQN → ['DQN']",
+   "rtheta_ja 189.4: 패키지 YCR → ['YCR']",
+   "rtheta_ja 206.1: 패키지 YKE → ['YKE']",
+   "rtheta_ja 191.6: 패키지 YKG → ['YKG']",
+   "rtheta_ja 194.1: 패키지 YKM → ['YKM']",
+   "vdo 200.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "LP5907",
+  "pkg": "DQN",
+  "쪽": [
+   [
+    "lp5907",
+    4
+   ],
+   [
+    "lp5907",
+    5
+   ],
+   [
+    "lp5907",
+    6
+   ],
+   [
+    "lp5907",
+    9
+   ],
+   [
+    "lp5907",
+    14
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "unit": "V"
+    },
+    {
+     "min": null,
+     "max": null
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85
+    },
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 193.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 216.1
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 189.4
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 206.1
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 191.6
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 194.1
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DSBGA, SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 200,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": "MAX",
+     "max": 250
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 193.4: 패키지 DBV → ['DBV']",
+   "rtheta_ja 216.1: 패키지 DQN → ['DQN']",
+   "rtheta_ja 189.4: 패키지 YCR → ['YCR']",
+   "rtheta_ja 206.1: 패키지 YKE → ['YKE']",
+   "rtheta_ja 191.6: 패키지 YKG → ['YKG']",
+   "rtheta_ja 194.1: 패키지 YKM → ['YKM']",
+   "vdo 200.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "LP5907",
+  "pkg": "YCR",
+  "쪽": [
+   [
+    "lp5907",
+    4
+   ],
+   [
+    "lp5907",
+    5
+   ],
+   [
+    "lp5907",
+    6
+   ],
+   [
+    "lp5907",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "unit": "V"
+    },
+    {
+     "min": null,
+     "max": null
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85
+    },
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 193.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 216.1
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 189.4
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 206.1
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 191.6
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 194.1
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DSBGA, SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 200,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": "MAX",
+     "max": 250
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 193.4: 패키지 DBV → ['DBV']",
+   "rtheta_ja 216.1: 패키지 DQN → ['DQN']",
+   "rtheta_ja 189.4: 패키지 YCR → ['YCR']",
+   "rtheta_ja 206.1: 패키지 YKE → ['YKE']",
+   "rtheta_ja 191.6: 패키지 YKG → ['YKG']",
+   "rtheta_ja 194.1: 패키지 YKM → ['YKM']",
+   "vdo 200.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "LP5907",
+  "pkg": "YKE",
+  "쪽": [
+   [
+    "lp5907",
+    4
+   ],
+   [
+    "lp5907",
+    5
+   ],
+   [
+    "lp5907",
+    6
+   ],
+   [
+    "lp5907",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "unit": "V"
+    },
+    {
+     "min": null,
+     "max": null
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85
+    },
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 193.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 216.1
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 189.4
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 206.1
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 191.6
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 194.1
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DSBGA, SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 200,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": "MAX",
+     "max": 250
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 193.4: 패키지 DBV → ['DBV']",
+   "rtheta_ja 216.1: 패키지 DQN → ['DQN']",
+   "rtheta_ja 189.4: 패키지 YCR → ['YCR']",
+   "rtheta_ja 206.1: 패키지 YKE → ['YKE']",
+   "rtheta_ja 191.6: 패키지 YKG → ['YKG']",
+   "rtheta_ja 194.1: 패키지 YKM → ['YKM']",
+   "vdo 200.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "LP5907",
+  "pkg": "YKG",
+  "쪽": [
+   [
+    "lp5907",
+    4
+   ],
+   [
+    "lp5907",
+    5
+   ],
+   [
+    "lp5907",
+    6
+   ],
+   [
+    "lp5907",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "unit": "V"
+    },
+    {
+     "min": null,
+     "max": null
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85
+    },
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 193.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 216.1
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 189.4
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 206.1
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 191.6
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 194.1
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DSBGA, SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 200,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": "MAX",
+     "max": 250
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 193.4: 패키지 DBV → ['DBV']",
+   "rtheta_ja 216.1: 패키지 DQN → ['DQN']",
+   "rtheta_ja 189.4: 패키지 YCR → ['YCR']",
+   "rtheta_ja 206.1: 패키지 YKE → ['YKE']",
+   "rtheta_ja 191.6: 패키지 YKG → ['YKG']",
+   "rtheta_ja 194.1: 패키지 YKM → ['YKM']",
+   "vdo 200.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "LP5907",
+  "pkg": "YKM",
+  "쪽": [
+   [
+    "lp5907",
+    4
+   ],
+   [
+    "lp5907",
+    5
+   ],
+   [
+    "lp5907",
+    6
+   ],
+   [
+    "lp5907",
+    9
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 5.5,
+     "unit": "V"
+    },
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": -0.3,
+     "max": 6,
+     "unit": "V"
+    },
+    {
+     "min": null,
+     "max": null
+    }
+   ],
+   "iout": [
+    {
+     "max": 250,
+     "source": "roc",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85
+    },
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23"
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON"
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA"
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 193.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 216.1
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 189.4
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 206.1
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 191.6
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 194.1
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DSBGA, SOT-23, X2SON",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "TYP",
+     "max": 200,
+     "unit": "mV"
+    },
+    {
+     "packages": "DSBGA",
+     "iout_A": 0.25,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": "MAX",
+     "max": 250
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 2.2: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 250.0: 단위 None → mA",
+   "vin max 6.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "rtheta_ja 193.4: 패키지 DBV → ['DBV']",
+   "rtheta_ja 216.1: 패키지 DQN → ['DQN']",
+   "rtheta_ja 189.4: 패키지 YCR → ['YCR']",
+   "rtheta_ja 206.1: 패키지 YKE → ['YKE']",
+   "rtheta_ja 191.6: 패키지 YKG → ['YKG']",
+   "rtheta_ja 194.1: 패키지 YKM → ['YKM']",
+   "vdo 200.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "TLV755P",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "tlv755p",
+    4
+   ],
+   [
+    "tlv755p",
+    5
+   ],
+   [
+    "tlv755p",
+    6
+   ],
+   [
+    "tlv755p",
+    15
+   ],
+   [
+    "tlv755p",
+    16
+   ],
+   [
+    "tlv755p",
+    19
+   ],
+   [
+    "tlv755p",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "features",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 60.3
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 100.8
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 92.5
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 168.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 168.4
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 100.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": 845,
+     "max": 845
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "tj_max_C": 125,
+     "typ": 685,
+     "max": 685
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": 445,
+     "max": 445
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": 420,
+     "max": 420
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": 345,
+     "max": 345
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5,
+     "tj_max_C": 125,
+     "typ": 258,
+     "max": 258
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 60.3: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 100.8: 패키지 SOT-23-5 → ['DBV']",
+   "rtheta_ja 92.5: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 168.4: 패키지 SOT-23-5 → ['DQN']",
+   "rtheta_ja 168.4: 패키지 X2SON → ['DQN']",
+   "rtheta_ja 100.2: 패키지 WSON → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "TLV755P",
+  "pkg": "DQN",
+  "쪽": [
+   [
+    "tlv755p",
+    4
+   ],
+   [
+    "tlv755p",
+    5
+   ],
+   [
+    "tlv755p",
+    6
+   ],
+   [
+    "tlv755p",
+    15
+   ],
+   [
+    "tlv755p",
+    16
+   ],
+   [
+    "tlv755p",
+    19
+   ],
+   [
+    "tlv755p",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "features",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 60.3
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 100.8
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 92.5
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 168.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 168.4
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 100.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": 845,
+     "max": 845
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "tj_max_C": 125,
+     "typ": 685,
+     "max": 685
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": 445,
+     "max": 445
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": 420,
+     "max": 420
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": 345,
+     "max": 345
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5,
+     "tj_max_C": 125,
+     "typ": 258,
+     "max": 258
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 60.3: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 100.8: 패키지 SOT-23-5 → ['DBV']",
+   "rtheta_ja 92.5: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 168.4: 패키지 SOT-23-5 → ['DQN']",
+   "rtheta_ja 168.4: 패키지 X2SON → ['DQN']",
+   "rtheta_ja 100.2: 패키지 WSON → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "TLV755P",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "tlv755p",
+    4
+   ],
+   [
+    "tlv755p",
+    5
+   ],
+   [
+    "tlv755p",
+    6
+   ],
+   [
+    "tlv755p",
+    15
+   ],
+   [
+    "tlv755p",
+    16
+   ],
+   [
+    "tlv755p",
+    19
+   ],
+   [
+    "tlv755p",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "features",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 60.3
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 100.8
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 92.5
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 168.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 168.4
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 100.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": 845,
+     "max": 845
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "tj_max_C": 125,
+     "typ": 685,
+     "max": 685
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": 445,
+     "max": 445
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": 420,
+     "max": 420
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": 345,
+     "max": 345
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5,
+     "tj_max_C": 125,
+     "typ": 258,
+     "max": 258
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 60.3: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 100.8: 패키지 SOT-23-5 → ['DBV']",
+   "rtheta_ja 92.5: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 168.4: 패키지 SOT-23-5 → ['DQN']",
+   "rtheta_ja 168.4: 패키지 X2SON → ['DQN']",
+   "rtheta_ja 100.2: 패키지 WSON → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "TLV755P",
+  "pkg": "DYD",
+  "쪽": [
+   [
+    "tlv755p",
+    4
+   ],
+   [
+    "tlv755p",
+    5
+   ],
+   [
+    "tlv755p",
+    6
+   ],
+   [
+    "tlv755p",
+    15
+   ],
+   [
+    "tlv755p",
+    16
+   ],
+   [
+    "tlv755p",
+    19
+   ],
+   [
+    "tlv755p",
+    20
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 6.0,
+     "unit": "V"
+    },
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    },
+    {
+     "min": 0.6,
+     "max": null,
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": null,
+     "typ": null,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "features",
+     "unit": "mA"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125.0
+    }
+   ],
+   "package_names": [
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "X2SON",
+     "name": "X2SON"
+    },
+    {
+     "code": "SOT-23-5",
+     "name": "SOT-23-5"
+    },
+    {
+     "code": "WSON",
+     "name": "WSON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 60.3
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 100.8
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 92.5
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 168.4
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 168.4
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 100.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 0.8,
+     "vout_max": 1,
+     "tj_max_C": 125,
+     "typ": 845,
+     "max": 845
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 1.2,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "tj_max_C": 125,
+     "typ": 685,
+     "max": 685
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.5,
+     "vout_max": 1.8,
+     "tj_max_C": 125,
+     "typ": 445,
+     "max": 445
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 1.8,
+     "vout_max": 2.5,
+     "tj_max_C": 125,
+     "typ": 420,
+     "max": 420
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 2.5,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": 345,
+     "max": 345
+    },
+    {
+     "packages": "DYD",
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5,
+     "tj_max_C": 125,
+     "typ": 258,
+     "max": 258
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin 1.45: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "vout 0.6: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.6",
+   "tj max 150.0: 절대 최대 정격 값 → 권장 동작 조건 125.0",
+   "rtheta_ja 60.3: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 100.8: 패키지 SOT-23-5 → ['DBV']",
+   "rtheta_ja 92.5: 패키지 SOT-23-5 → ['DYD']",
+   "rtheta_ja 168.4: 패키지 SOT-23-5 → ['DQN']",
+   "rtheta_ja 168.4: 패키지 X2SON → ['DQN']",
+   "rtheta_ja 100.2: 패키지 WSON → ['DRV']"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "TPS54331",
+  "pkg": "D",
+  "쪽": [
+   [
+    "tps54331",
+    1
+   ],
+   [
+    "tps54331",
+    4
+   ],
+   [
+    "tps54331",
+    5
+   ],
+   [
+    "tps54331",
+    6
+   ],
+   [
+    "tps54331",
+    7
+   ],
+   [
+    "tps54331",
+    9
+   ],
+   [
+    "tps54331",
+    13
+   ],
+   [
+    "tps54331",
+    14
+   ],
+   [
+    "tps54331",
+    21
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 3.5,
+     "max": 28,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 150,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": null,
+     "source": "features"
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "roc"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 570,
+     "typ": null,
+     "max": null,
+     "source": "features"
+    },
+    {
+     "min": 456,
+     "typ": 570,
+     "max": 684,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 105,
+     "max": 130,
+     "unit": "ns"
+    }
+   ],
+   "dmax": [
+    {
+     "min": 90,
+     "typ": 93
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin 3.5: 단위 None → V",
+   "ton_min 105.0: 단위 None → ns",
+   "fsw 456.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "TPS562200",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "tps563200",
+    1
+   ],
+   [
+    "tps563200",
+    5
+   ],
+   [
+    "tps563200",
+    7
+   ],
+   [
+    "tps563200",
+    9
+   ],
+   [
+    "tps563200",
+    11
+   ],
+   [
+    "tps563200",
+    13
+   ],
+   [
+    "tps563200",
+    26
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.3,
+     "max": 19,
+     "source": "roc",
+     "unit": "V"
+    },
+    {
+     "min": -0.1,
+     "max": 17,
+     "source": "roc",
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "source": "roc"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.76,
+     "max": 7,
+     "source": "features"
+    }
+   ],
+   "iout": [
+    {
+     "max": 2,
+     "source": "roc"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 650,
+     "typ": 650,
+     "max": 650,
+     "source": "features"
+    },
+    {
+     "min": null,
+     "typ": null,
+     "max": null
+    },
+    {
+     "min": null,
+     "typ": null,
+     "max": null
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 150,
+     "max": null,
+     "unit": "ns"
+    }
+   ],
+   "dmax": [
+    {
+     "min": null,
+     "typ": 100,
+     "unit": "%"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vin -0.1: 단위 None → V"
+  ]
+ },
+ {
+  "cfg": "mv",
+  "scope": "doc",
+  "part": "TPS7A47",
+  "pkg": "RGW",
+  "쪽": [
+   [
+    "tps7a47",
+    1
+   ],
+   [
+    "tps7a47",
+    4
+   ],
+   [
+    "tps7a47",
+    5
+   ],
+   [
+    "tps7a47",
+    6
+   ],
+   [
+    "tps7a47",
+    9
+   ],
+   [
+    "tps7a47",
+    19
+   ],
+   [
+    "tps7a47",
+    21
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.4,
+     "max": 36
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.4,
+     "max": 34
+    }
+   ],
+   "iout": [
+    {
+     "max": 1,
+     "source": "features",
+     "unit": "A"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "tj": [
+    {
+     "max": 125
+    }
+   ],
+   "package_names": [
+    {
+     "code": "20 PINS",
+     "name": null
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "RGW"
+     ],
+     "board": "JEDEC",
+     "typ": 32.5
+    }
+   ],
+   "vdo": [
+    {
+     "packages": [
+      "VQFN (20)"
+     ],
+     "iout_A": 0,
+     "vout_min": null,
+     "vout_max": null,
+     "tj_max_C": 125,
+     "typ": "V(REF) = V(FB), TPS7A4701 only",
+     "max": 450,
+     "unit": "mV"
+    },
+    {
+     "packages": [
+      "VQFN (20)"
+     ],
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "VOUT = 3.3 V, IOUT = 1 A",
+     "max": 200
+    },
+    {
+     "packages": [
+      "VQFN (20)"
+     ],
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "VOUT = 3.3 V, IOUT = 1 A",
+     "max": 300
+    },
+    {
+     "packages": [
+      "VQFN (20)"
+     ],
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "VOUT = 3.3 V, IOUT = 1 A",
+     "max": 500
+    },
+    {
+     "packages": [
+      "VQFN (20)"
+     ],
+     "iout_A": 1,
+     "vout_min": 3.3,
+     "vout_max": 15,
+     "tj_max_C": 125,
+     "typ": "VOUT = 3.3 V, IOUT = 1 A",
+     "max": 1000
+    }
+   ]
+  },
+  "바로잡기": [
+   "iout 1.0: 단위 None → A",
+   "rtheta_ja 32.5: 패키지 20 PINS → ['RGW']",
+   "vdo 450.0: 단위 None → mV"
+  ]
  }
 ]

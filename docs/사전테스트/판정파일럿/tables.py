@@ -116,6 +116,31 @@ def fix_columns(spec, tagged_text):
     return fixed, log
 
 
+MV_KEYS = ("vin", "vout")
+
+
+def fix_millivolts(spec, tagged_text):
+    """vin·vout 행을 LLM이 mV로 적었으면(1.45 V → 1450) V로 되돌림. 반환: (고친 사양, 고친 내역)
+    행의 값이 근거의 열 표시 숫자에 하나도 없고, 1000으로 나눈 값은 모두 있을 때만 고침(근거 없이 크기만 보고 고치지 않음).
+    qwen2.5:14b가 LDO 문서에서 드롭아웃(mV) 단위를 입력 전압에도 써서 judge.sane이 행을 버리고 판정 불가가 됨"""
+    seen = {round(num(m.group(1)), 6) for m in TAGGED.finditer(tagged_text) if num(m.group(1)) is not None}
+    fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
+    for key in MV_KEYS:
+        rs = as_rows(fixed.get(key))
+        if not rs:
+            continue
+        out = []
+        for r in rs:
+            vals = {c: num(r.get(c)) for c in ("min", "typ", "max") if num(r.get(c)) is not None}
+            if (vals and not r.get("unit") and not any(round(v, 6) in seen for v in vals.values())
+                    and all(round(v / 1000, 6) in seen for v in vals.values())):
+                r = {**r, **{c: v / 1000 for c, v in vals.items()}}
+                log.append(f"{key} {sorted(vals.values())}: mV → V")
+            out.append(r)
+        fixed[key] = out
+    return fixed, log
+
+
 SECTION = re.compile(r"^\d+(\.\d+)+\s+[A-Z]")   # '5.1 Absolute Maximum Ratings' 같은 절 제목 줄
 RANGE_KEYS = ("vin", "vout", "iout", "ta", "tj")
 
