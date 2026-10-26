@@ -7,7 +7,7 @@ judge(정답 행 목록)가 목표대로 나오는 조건을 고른다. 정답�
   - 계산값이 판정 기준선(VDO max, VDO max + 50 mV, TJ max, TJ max - 10, 온도 행이 바뀌는 85°C, ton,min, 1.1 × ton,min,
     각 범위의 끝값)에서 ±2% 안이면 버림 (허용 오차 안의 작은 차이로 판정이 뒤집히지 않게)
   - 값을 지운 가상 부품은 지운 값 때문에 판정 불가가 되는 문항만 만듦 (다른 실패가 있으면 부적합이 되므로 버림)
-  - 홀드아웃: 부품 단위가 아니라 문항 단위로 20%를 무작위로 떼어 둠
+  - 홀드아웃: 종류 × 정답 판정 묶음마다 20%를 무작위로 떼어 둠(split)
 """
 import json
 import random
@@ -189,6 +189,18 @@ def make(name, part, pkg, target, rng, tries=3000):
     return None
 
 
+def split(qs, rng):
+    """종류(공개 원본 / 가상 값변경 / 가상 값삭제) × 정답 판정 묶음마다 HOLDOUT 비율(반올림, 최소 1)을 홀드아웃으로 뗌.
+    문항 단위로 무작위로 떼면 작은 묶음이 홀드아웃에서 빠짐(이전 분할: 공개 원본 4, 값삭제 0)"""
+    groups = {}
+    for q in qs:
+        groups.setdefault((q["kind"], q["gold"]["판정"]), []).append(q)
+    for _, g in sorted(groups.items()):
+        pick = set(rng.sample(range(len(g)), max(1, round(len(g) * HOLDOUT)) if len(g) > 1 else 0))
+        for i, q in enumerate(g):
+            q["split"] = "holdout" if i in pick else "dev"
+
+
 def text(name, pkg, pkg_name, c):
     p = f"{pkg} 패키지, {pkg_name}" if pkg_name else f"{pkg} 패키지"
     cur = f"{c['iout'] * 1000:g} mA" if c["iout"] < 1 else f"{c['iout']:g} A"
@@ -223,8 +235,7 @@ def main(seed=7):
                            "question": text(name, pkg, pkg_name, c),
                            "gold": {k: ans[k] for k in ("판정", "실패항목", "경계항목", "없는값", "접합온도_C",
                                                          "드롭아웃여유_mV", "필요on_time_ns")}})
-    for q in qs:
-        q["split"] = "holdout" if rng.random() < HOLDOUT else "dev"
+    split(qs, random.Random(seed + 1))
     OUT.write_text(json.dumps(qs, ensure_ascii=False, indent=1), encoding="utf-8")
     return qs, short
 

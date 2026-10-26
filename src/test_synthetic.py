@@ -83,6 +83,10 @@ def test_questions():
         assert not near_edge(cond, ans, lim), q["id"]                              # 기준선 ±2% 밖
         if q["gold"]["판정"] == "경계":
             assert mid_band(ans, q["gold"]["경계항목"][0], lim), q["id"]
+    groups = Counter((q["kind"], q["gold"]["판정"], q["split"]) for q in QS)   # 종류 × 판정 묶음마다 양쪽에 있음
+    for kind, verdict in {(k, v) for k, v, _ in groups}:
+        n = groups[(kind, verdict, "dev")] + groups[(kind, verdict, "holdout")]
+        assert n < 2 or (groups[(kind, verdict, "dev")] and groups[(kind, verdict, "holdout")]), (kind, verdict)
     kinds = Counter(q["kind"] for q in QS)
     assert kinds["공개 원본"] and kinds["가상 값변경"] and kinds["가상 값삭제"]
 
