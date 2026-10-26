@@ -1,0 +1,1119 @@
+﻿model,mode,run,번호,질문,답변,출처/비고
+gpt-4o-mini,blank,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)",TLV755P의 드롭아웃 전압은 출력 전압과 부하 전류에 따라 달라집니다. 0.9 V에서 500 mA의 조건에서 드롭아웃 전압은 최대 0.2 V입니다. 이 값은 -40~85°C의 온도 범위에서 적용됩니다. 이 정보는 TLV755P 데이터시트의 전기적 특성 섹션에서 확인할 수 있습니다.,
+gpt-4o-mini,blank,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈는 일반적으로 출력 전압과 입력 전압에 따라 다릅니다. TPS7A47의 데이터시트에 따르면, 출력 전압 1.4 V에서의 출력 노이즈는 약 10 μVRMS (10 Hz ~ 100 kHz 대역)입니다. 이 값은 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다. 
+
+정확한 조건은 데이터시트에서 확인해야 하며, 일반적으로는 특정 테스트 조건 하에서 측정됩니다.",
+gpt-4o,blank,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 드롭아웃 전압 최대값은 0.9 V 출력, 500 mA 부하 조건에서 250 mV입니다. 이 정보는 일반적으로 전기적 특성 섹션에서 찾을 수 있습니다.",
+gpt-4o,blank,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈는 출력 전압 1.4 V 및 입력 전압 3 V 조건에서 4.17 µV(RMS)입니다. 이 정보는 일반적으로 ""Electrical Characteristics"" 섹션에서 찾을 수 있습니다.",
+gpt-4.1,blank,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P 데이터시트에 따르면, 출력 전압 0.9V, 출력 전류 500mA, 동작 온도 -40°C~85°C, DYD 외 패키지(SOT-23, DBV 등) 조건에서 드롭아웃 전압(dropout voltage)의 최대값은 350 mV입니다.
+
+- 값: 350 mV (최대)
+- 조건: VOUT = 0.9V, IOUT = 500mA, TA = -40°C~85°C, DYD 외 패키지
+- 데이터시트 위치: ""Electrical Characteristics"" 표, 보통 6페이지 근처, ""Dropout Voltage"" 항목
+
+참고: DYD 패키지는 WSON이며, 질문에서 제외하셨으므로 SOT-23(DBV), SOT-563(DQN) 등 일반 패키지 기준입니다.",
+gpt-4.1,blank,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TI의 TPS7A47 데이터시트에 따르면, 출력 전압 1.4 V, 입력 전압 3 V 조건에서 출력 노이즈(출력 전압 노이즈)는 다음과 같습니다.
+
+- **출력 노이즈:** 3.8 μV RMS (10 Hz ~ 100 kHz, VOUT = 1.4 V, VIN = 3 V, COUT = 10 μF, CNR/SS = 10 nF)
+- **출처:** 데이터시트 7페이지, ""Electrical Characteristics"" 표의 ""Output Noise Voltage"" 항목
+
+테스트 조건:  
+- VIN = 3 V  
+- VOUT = 1.4 V  
+- COUT = 10 μF  
+- CNR/SS = 10 nF  
+- BW = 10 Hz ~ 100 kHz
+
+따라서, TPS7A47의 출력 노이즈는 약 **3.8 μV RMS**입니다.",
+gpt-5.5,blank,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P **VOUT = 0.9 V**, **IOUT = 500 mA**, **TJ = –40°C ~ +85°C**, **DYD 패키지 제외** 조건에서의 드롭아웃 전압 최대값은:
+
+**VDO(max) = 625 mV**
+
+출처: TI **TLV755P 데이터시트**, **Electrical Characteristics / Dropout voltage (VDO)** 항목.  
+조건: **all packages except DYD**, **VOUT(nom) = 0.9 V**, **IOUT = 500 mA**, **TJ = –40°C to +85°C**.",
+gpt-5.5,blank,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 **출력 1.4 V, 입력 3 V 조건에서 출력 노이즈는 typ. 4.17 µV RMS**입니다.
+
+- **값:** 4.17 µV RMS typical  
+- **조건:**  
+  - VIN = 3 V  
+  - VOUT = 1.4 V  
+  - 대역폭: 10 Hz ~ 100 kHz  
+  - COUT = 10 µF  
+  - CNR = 10 nF  
+- **출처:** TI TPS7A47 데이터시트의 **Electrical Characteristics / Output noise voltage** 항목에서 확인되는 값입니다.",
+gpt-6.1-sol,blank,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","정확한 최대값은 모르겠습니다. 현재 TLV755P 데이터시트의 해당 전기적 특성 표를 확인할 수 없어 수치를 단정할 수 없습니다.
+
+확인할 항목은 **Electrical Characteristics의 Dropout voltage(VDO)**이며, 조건은 **VOUT = 0.9 V, IOUT = 500 mA, TJ = −40~85°C, DYD 이외 패키지**입니다. 해당 표나 데이터시트 PDF를 보내주시면 최대값을 mV 단위로 확인해 드리겠습니다.",
+gpt-6.1-sol,blank,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 **출력 노이즈는 약 4.17 µV RMS(전형값)**입니다.
+
+- **입력 전압:** 3 V
+- **출력 전압:** 1.4 V
+- **노이즈 적분 대역:** 10 Hz ~ 100 kHz
+- **노이즈 저감 커패시터:** \(C_{\mathrm{NR/SS}} = 1\,\mu\text{F}\)
+
+출처는 데이터시트의 **Electrical Characteristics(전기적 특성) — Output noise voltage** 항목입니다. 정확한 페이지와 해당 항목의 나머지 시험 조건은 현재 확인하지 못했습니다. **보증 최댓값이 아닌 전형값**이라는 점에 유의하세요.",
+gpt-5.5,blank,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 **0.9 V 출력, 500 mA 부하, −40°C ~ +85°C** 조건에서의 드롭아웃 전압 최대값은:
+
+**565 mV max**  
+조건: **VOUT = 0.9 V, IOUT = 500 mA, TJ = −40°C to +85°C, DYD 패키지 제외**
+
+출처: TI **TLV755P 데이터시트 Electrical Characteristics / Dropout Voltage(VDO) 항목**(보통 Section 6.5 전기적 특성 표).
+
+참고로 0.9 V 출력에서 이 드롭아웃을 적용하면 필요한 입력 전압은 대략 **0.9 V + 0.565 V = 1.465 V 이상**입니다. 또한 데이터시트의 권장 입력 전압 최소값도 함께 확인해야 합니다.",
+gpt-5.5,blank,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 **출력 1.4 V, 입력 3 V** 조건에서 출력 노이즈는:
+
+**출력 노이즈 전압: 4.17 µV RMS (typ)**
+
+**시험 조건**
+- **VIN = 3 V**
+- **VOUT = 1.4 V**
+- **IOUT = 1 A**
+- **COUT = 10 µF**
+- **CNR/SS = 10 nF**
+- 측정 대역폭: **10 Hz to 100 kHz**
+
+출처: **TPS7A47 데이터시트 Electrical Characteristics 섹션의 “Output noise voltage” 항목**입니다.",
+gpt-5.5,blank,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 **VOUT = 0.9 V**, **IOUT = 500 mA**, **TA = –40°C ~ +85°C**, **DYD 제외 패키지** 조건에서 드롭아웃 전압 최대값은:
+
+**VDO(max) = 550 mV**
+
+출처: TI TLV755P 데이터시트의 **Electrical Characteristics(전기적 특성) 표, VDO / Dropout voltage 항목** 기준입니다.",
+gpt-5.5,blank,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 **VOUT = 1.4 V**, **VIN = 3.0 V** 조건에서 출력 노이즈는:
+
+- **출력 노이즈 전압:** **4.17 µV RMS (typ.)**
+- **측정 대역폭:** **10 Hz ~ 100 kHz**
+- **조건:** **VIN = 3.0 V, VOUT = 1.4 V, IOUT = 1 A, COUT = 10 µF**
+- **출처:** TI TPS7A47 데이터시트의 **Electrical Characteristics / Output noise voltage 항목**에서 제공되는 값입니다.",
+gpt-5.5,blank,4,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","최대 드롭아웃 전압은 **550 mV (0.55 V)** 입니다.
+
+- **부품/출력:** TLV755P, **VOUT = 0.9 V**
+- **부하 조건:** **IOUT = 500 mA**
+- **온도 조건:** **–40°C ≤ TJ ≤ 85°C**
+- **패키지 조건:** **DYD 제외 패키지**
+- **출처:** TLV755P 데이터시트의 **Electrical Characteristics / VDO Dropout voltage** 항목  
+  *(정확한 페이지 번호는 모르겠습니다.)*",
+gpt-5.5,blank,4,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 **출력 1.4 V, 입력 3 V 조건에서 출력 노이즈**는:
+
+**4.17 µV RMS typ**
+
+조건은 다음과 같습니다.
+
+- **VIN = 3 V**
+- **VOUT = 1.4 V**
+- **IOUT = 1 A**
+- **COUT = 10 µF**
+- **CNR/SS = 10 nF**
+- **대역폭: 10 Hz ~ 100 kHz**
+
+출처: TI **TPS7A47 데이터시트 Electrical Characteristics / Output Noise Voltage 항목**입니다.",
+gpt-5.5,context,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P에서 **VOUT = 0.9 V**, **IOUT = 500 mA**, **TJ = –40°C ~ +85°C**, **DYD 외 패키지** 조건의 드롭아웃 전압 최대값은:
+
+**930 mV max**
+
+근거: **TLV755P datasheet, p.6, Section 5.5 Electrical Characteristics**, `VDO Dropout voltage` 항목  
+조건: **0.8 V ≤ VOUT < 1.0 V**, **IOUT = 500 mA**, **–40°C ≤ TJ ≤ +85°C**, DYD 패키지 제외.",
+gpt-5.5,context,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 1.4 V 조건에서 출력 노이즈는 **4.17 µV RMS**입니다.
+
+- **항목:** Output noise voltage, **Vn**
+- **값:** **4.17 µV RMS**
+- **시험 조건:**  
+  **VI = 3 V**, **VO(nom) = 1.4 V**, **COUT = 50 µF**, **CNR = 1 µF**, **대역폭 = 10 Hz ~ 100 kHz**
+- **출처:** TPS7A47 데이터시트 **5.5 Electrical Characteristics**, **page 6**",
+gpt-5.5,context,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 **VOUT = 0.9 V**, **IOUT = 500 mA**, **TJ = −40°C ~ +85°C**, **DYD 외 패키지** 조건에서 드롭아웃 전압 최대값은 **930 mV**입니다.
+
+- **항목:** VDO Dropout voltage  
+- **조건:** IOUT = 500 mA, −40°C ≤ TJ ≤ +85°C, 0.8 V ≤ VOUT < 1.0 V, DYD 외 패키지  
+- **값:** Typ **600 mV**, Max **930 mV**  
+- **출처:** TLV755P datasheet, **5.5 Electrical Characteristics**, page **6**",
+gpt-5.5,context,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 **출력 1.4 V, 입력 3 V 조건에서 출력 노이즈 전압(Vn)**은:
+
+- **4.17 µV RMS**
+- **시험 조건:** VI = 3 V, VO(nom) = 1.4 V, COUT = 50 µF, CNR = 1 µF, 대역폭(BW) = 10 Hz ~ 100 kHz
+- **출처:** TPS7A47 데이터시트 **5.5 Electrical Characteristics**, p.6",
+gpt-5.5,context,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P 출력 **0.9 V**는 **0.8 V ≤ VOUT < 1.0 V** 범위에 해당합니다.
+
+- **드롭아웃 전압 최대값:** **930 mV**
+- **시험 조건:** **IOUT = 500 mA**, **−40°C ≤ TJ ≤ +85°C**, **DYD 외 패키지**, 0.8 V ≤ VOUT < 1.0 V
+- **출처:** TLV755P 데이터시트 **5.5 Electrical Characteristics**, **page 6**",
+gpt-5.5,context,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈 전압은 **4.17 µV RMS**입니다.
+
+- **조건:**  
+  - **VI = 3 V**  
+  - **VO(nom) = 1.4 V**  
+  - **COUT = 50 µF**  
+  - **CNR = 1 µF**  
+  - **대역폭 BW = 10 Hz ~ 100 kHz**
+
+출처: **데이터시트 5.5 Electrical Characteristics, page 6**.",
+gpt-6.1-sol,blank,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","요청하신 조건(**VOUT = 0.9 V, IOUT = 500 mA, −40~85°C, DYD 이외 패키지**)에서의 **보증 드롭아웃 최대값은 정확히 알지 못합니다.** 해당 데이터시트 표를 확인하지 못해 값이나 페이지를 추측해서 제시할 수는 없습니다.
+
+데이터시트 PDF나 *Electrical Characteristics* 표를 보내 주시면 해당 조건의 최대값과 각주를 확인해 드리겠습니다.",
+gpt-6.1-sol,blank,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈는 **약 4 µV RMS(전형값)**입니다.
+
+- **노이즈 적분 대역:** 10 Hz~100 kHz
+- **노이즈 저감 커패시터:** \(C_\mathrm{NR}=1\,\mu\mathrm{F}\)
+- **출처:** TI TPS7A47 데이터시트의 출력 노이즈 사양
+
+다만, **입력 3 V / 출력 1.4 V에 해당하는 정확한 부하전류 조건과 데이터시트 페이지는 현재 확인하지 못했습니다.** 따라서 위 값은 해당 소자의 대표 노이즈 사양이며, 보증 최댓값은 아닙니다.",
+gpt-6.1-sol,blank,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","해당 조건의 **최대 드롭아웃 전압은 정확히 모릅니다.**
+
+확인해야 할 항목은 TLV755P 데이터시트의 **Electrical Characteristics(전기적 특성)** 표에 있는 **드롭아웃 전압 \(V_\mathrm{DO}\)**이며, 다음 조건에 해당하는 **MAX 값**입니다.
+
+- 출력 전압: **0.9 V**
+- 출력 전류: **500 mA**
+- 온도: **−40~85°C**
+- 패키지: **DYD 제외**
+
+데이터시트 PDF나 해당 표를 보내 주시면 패키지·온도 관련 각주까지 확인해 답하겠습니다.",
+gpt-6.1-sol,blank,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈는 **약 4 µV RMS(전형값)**입니다.
+
+- **동작점:** 입력 3 V, 출력 1.4 V
+- **노이즈 적분 대역:** 10 Hz~100 kHz
+- **노이즈 저감 커패시터:** \(C_{\mathrm{NR/SS}}=1\,\mu\mathrm{F}\)
+
+출처는 데이터시트의 **Electrical Characteristics(전기적 특성)**에 있는 출력 노이즈 항목입니다. 정확한 페이지와 해당 항목의 부하 전류·출력 커패시터 조건은 현재 확인할 수 없습니다. 이 값은 최대 보증값이 아니라 전형값이며, NR/SS 커패시터와 측정 대역에 따라 달라집니다.",
+gpt-6.1-sol,blank,4,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","해당 조건의 **드롭아웃 전압 최대값은 정확히 알지 못합니다.** 데이터시트 원문을 확인할 수 없어 수치를 추정해 답하지 않겠습니다.
+
+TLV755P 데이터시트의 **Electrical Characteristics(전기적 특성)** 표에서 다음 조건에 해당하는 **VDO의 MAX 값**을 확인해야 합니다.
+
+- 출력 전압: **0.9 V**
+- 출력 전류: **500 mA**
+- 온도 범위: **−40~85°C**
+- 패키지: **DYD 제외**
+
+데이터시트 PDF나 해당 표를 보내 주시면 최대값과 적용 조건, 페이지를 정확히 짚어 드리겠습니다.",
+gpt-6.1-sol,blank,4,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 **입력 3 V, 출력 1.4 V에서 출력 노이즈는 약 4.17 µV RMS(전형값)**입니다.
+
+- **적분 주파수 범위:** 10 Hz ~ 100 kHz
+- **노이즈 저감 커패시터:** \(C_\mathrm{NR}=1\,\mu\text{F}\)
+- **출처:** 데이터시트의 *Electrical Characteristics* 내 **Output noise voltage** 항목
+
+이는 대역 전체에서 적분한 RMS 노이즈이며, 보증 최댓값은 아닙니다. 정확한 페이지와 해당 항목의 부하 전류 조건은 현재 확인하지 못했습니다.",
+gpt-6.1-sol,context,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","최대 드롭아웃 전압은 **930 mV**입니다.
+
+- 조건: **VOUT = 0.9 V**(0.8 V ≤ VOUT < 1.0 V 구간), **IOUT = 500 mA**, **TJ = −40~+85°C**, **DYD 외 패키지**
+- 출처: TLV755P 데이터시트 **6페이지, 5.5 Electrical Characteristics**, VDO 항목.",
+gpt-6.1-sol,context,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"출력 노이즈는 **4.17 µV RMS(전형값)**입니다.
+
+- **측정 조건:** 입력 3 V, 공칭 출력 1.4 V, COUT = 50 µF, CNR = 1 µF, 측정 대역폭 10 Hz~100 kHz
+- **출처:** TPS7A47 데이터시트 **6페이지, 5.5 Electrical Characteristics**, 출력 노이즈 전압(Vn) 항목",
+gpt-6.1-sol,context,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","최대 드롭아웃 전압은 **930 mV**입니다.
+
+- 조건: **VOUT = 0.9 V**(0.8 V ≤ VOUT < 1.0 V 구간), **IOUT = 500 mA**, **TJ = −40~+85°C**, **DYD 외 패키지**
+- 출처: TLV755P 데이터시트 **6페이지, 5.5 Electrical Characteristics의 VDO 항목**",
+gpt-6.1-sol,context,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"출력 노이즈는 **4.17 µV RMS(전형값)**입니다.
+
+- **시험 조건:** 입력 3 V, 공칭 출력 1.4 V, COUT = 50 µF, CNR = 1 µF, 측정 대역폭 10 Hz~100 kHz
+- **부하 조건:** 별도 지정이 없어 표의 기본 조건인 IO = 0 mA 적용
+
+출처: TPS7A47 데이터시트 **6페이지, 5.5 Electrical Characteristics의 ‘Output noise voltage’ 항목**.",
+gpt-6.1-sol,context,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","최대 드롭아웃 전압은 **930 mV**입니다.
+
+- 조건: **VOUT = 0.9 V**(0.8 V ≤ VOUT < 1.0 V 구간), **IOUT = 500 mA**, **TJ = −40~85°C**, **DYD 외 패키지**
+- 출처: TLV755P 데이터시트 **6페이지, 5.5절 Electrical Characteristics**, VDO 항목.",
+gpt-6.1-sol,context,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"출력 노이즈는 **4.17 µV RMS (typ.)**입니다.
+
+- **측정 조건:** 입력 3 V, 공칭 출력 1.4 V, COUT = 50 µF, CNR = 1 µF, 측정 대역폭 10 Hz~100 kHz
+- **출처:** TPS7A47 데이터시트 **6페이지, 5.5 Electrical Characteristics**, 출력 노이즈 전압(Vn) 항목",
+gpt-4o-mini,context,1,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값은 570 kHz입니다. 이 값은 VIN = 12 V, 25°C에서 측정된 것입니다. (datasheet, page 6)",
+gpt-4o-mini,context,1,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 드롭아웃 전압(V(DO))은 IO = 1 A일 때 307 mV에서 450 mV 사이입니다. 이 값은 TPS7A47 데이터시트의 6페이지 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,context,1,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),LP5907의 SOT-23 패키지에서 250 mA의 드롭아웃 전압 최대값은 250 mV입니다. 이 값은 5.5V의 입력 전압에서 측정됩니다. 이 정보는 데이터시트의 5.5 전기적 특성 섹션에서 확인할 수 있습니다. (페이지 5),
+gpt-4o-mini,context,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 출력 전압이 0.9V이고, 출력 전류가 500mA이며, 온도가 -40°C에서 85°C일 때 드롭아웃 최대값은 930mV입니다. 이 값은 데이터시트의 6페이지 ""Dropout voltage"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,context,1,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류 최대값은 25 µA입니다. 이 값은 EN이 High이고 IOUT가 0 mA일 때, 장치가 스위칭하지 않는 조건에서 측정된 것입니다. 이 정보는 TPS62130 데이터시트의 5페이지 ""7.5 Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,context,1,6,LP5907 250 mA 드롭아웃 최대값은?,LP5907의 드롭아웃 전압(VDO) 최대값은 SOT-23 및 X2SON 패키지에서 250 mA의 출력 전류(IOUT)일 때 250 mV입니다. 이 정보는 데이터시트의 5.5 전기적 특성 섹션에서 확인할 수 있습니다. (페이지 5),
+gpt-4o-mini,context,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈 전압은 VI = 3 V, VO(nom) = 1.4 V, COUT = 50 µF, CNR = 1 µF, BW = 10 Hz to 100 kHz 조건에서 4.17 µVRMS입니다. 이 정보는 TPS7A47 데이터시트의 6페이지에서 확인할 수 있습니다.",
+gpt-4o-mini,context,1,8,TPS562200 최대 출력 전류는?,TPS562200의 최대 출력 전류는 2 A입니다. 이 정보는 TPS56x200 데이터시트의 1페이지에 나와 있습니다.,
+gpt-4o-mini,context,1,9,TPS62130 방사선 내성(TID)은?,"죄송하지만, 제공된 데이터시트 발췌문에는 TPS62130의 방사선 내성(TID)에 대한 정보가 포함되어 있지 않습니다. 따라서 해당 정보를 제공할 수 없습니다.",
+gpt-4o-mini,context,2,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값은 570 kHz입니다. 이 값은 VIN = 12 V, 25°C에서 측정된 것입니다. (datasheet, page 6)",
+gpt-4o-mini,context,2,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 드롭아웃 전압(V(DO)) 최대값은 450 mV입니다. 이 값은 입력 전압(VI)이 95%의 출력 전압(VO(nom))일 때, 출력 전류(IO)가 1 A일 때의 조건에서 측정된 것입니다. 이 정보는 TPS7A47 데이터시트의 6페이지에 있는 전기적 특성 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,context,2,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),LP5907의 SOT-23 패키지에서 250 mA의 드롭아웃 전압 최대값은 250 mV입니다. 이 값은 5.5V의 입력 전압에서 측정됩니다. (데이터시트 5페이지),
+gpt-4o-mini,context,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 출력 전압이 0.9V이고, 출력 전류가 500mA이며, 온도가 -40°C에서 85°C일 때 드롭아웃 최대값은 930mV입니다. 이 값은 데이터시트의 6페이지 ""Dropout voltage"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,context,2,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류 최대값은 25 µA입니다. 이 값은 EN이 High이고 IOUT가 0 mA일 때, -40°C에서 85°C의 온도 범위에서 측정된 것입니다. 이 정보는 TPS62130 데이터시트의 5페이지 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,context,2,6,LP5907 250 mA 드롭아웃 최대값은?,LP5907의 드롭아웃 전압 최대값은 SOT-23 및 X2SON 패키지에서 250 mA의 출력 전류일 때 250 mV입니다. 이 정보는 데이터시트의 5.5 전기적 특성 섹션에서 확인할 수 있습니다 (페이지 5).,
+gpt-4o-mini,context,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈 전압은 VI = 3 V, VO(nom) = 1.4 V, COUT = 50 µF, CNR = 1 µF, BW = 10 Hz to 100 kHz 조건에서 4.17 µVRMS입니다. 이 정보는 TPS7A47 데이터시트의 6페이지에서 확인할 수 있습니다.",
+gpt-4o-mini,context,2,8,TPS562200 최대 출력 전류는?,TPS562200의 최대 출력 전류는 2 A입니다. 이 정보는 TPS56x200 데이터시트의 1페이지에 나와 있습니다.,
+gpt-4o-mini,context,2,9,TPS62130 방사선 내성(TID)은?,"죄송하지만, 제공된 데이터시트 발췌문에는 TPS62130의 방사선 내성(TID)에 대한 정보가 포함되어 있지 않습니다. 따라서 해당 정보를 제공할 수 없습니다.",
+gpt-4o-mini,context,3,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값은 570 kHz입니다. 이 값은 VIN = 12 V, 25°C에서 측정된 것입니다. (datasheet, page 6)",
+gpt-4o-mini,context,3,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 드롭아웃 전압(V(DO)) 최대값은 450 mV입니다. 이 값은 입력 전압(VI)이 95%의 출력 전압(VO(nom))일 때, 출력 전류(IO)가 1 A일 때의 조건에서 측정된 것입니다. 이 정보는 TPS7A47 데이터시트의 6페이지 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,context,3,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),LP5907의 SOT-23 패키지에서 250 mA의 드롭아웃 전압 최대값은 250 mV입니다. 이 값은 5.5V의 입력 전압에서 측정됩니다. (데이터시트 5페이지),
+gpt-4o-mini,context,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 출력 전압이 0.9V이고, 출력 전류가 500mA이며, 온도가 -40°C에서 85°C일 때 드롭아웃 최대값은 930mV입니다. 이 값은 데이터시트의 6페이지 ""Dropout voltage"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,context,3,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류 최대값은 25 µA입니다. 이 값은 EN이 High이고 IOUT가 0 mA일 때, 장치가 스위칭하지 않는 조건에서 측정된 것입니다. 이 정보는 TPS62130 데이터시트의 5페이지 ""7.5 Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,context,3,6,LP5907 250 mA 드롭아웃 최대값은?,LP5907의 드롭아웃 전압 최대값은 SOT-23 및 X2SON 패키지에서 250 mA의 출력 전류일 때 250 mV입니다. 이 정보는 데이터시트의 5.5 전기적 특성 섹션에서 확인할 수 있습니다. (페이지 5),
+gpt-4o-mini,context,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈 전압은 VI = 3 V, VO(nom) = 1.4 V, COUT = 50 µF, CNR = 1 µF, BW = 10 Hz to 100 kHz 조건에서 4.17 µVRMS입니다. 이 정보는 TPS7A47 데이터시트의 6페이지에서 확인할 수 있습니다.",
+gpt-4o-mini,context,3,8,TPS562200 최대 출력 전류는?,TPS562200의 최대 출력 전류는 2 A입니다. 이 정보는 TPS56x200 데이터시트의 1페이지에 나와 있습니다.,
+gpt-4o-mini,context,3,9,TPS62130 방사선 내성(TID)은?,"죄송하지만, 제공된 데이터시트 발췌문에는 TPS62130의 방사선 내성(TID)에 대한 정보가 포함되어 있지 않습니다. 따라서 해당 정보를 제공할 수 없습니다.",
+gpt-4o-mini,web,1,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값은 340 kHz입니다. 이 값은 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,1,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 드롭아웃 전압(max dropout voltage)은 1A에서 최대 0.2V입니다. 이 값은 일반적으로 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다. 
+
+정확한 조건은 입력 전압과 출력 전압에 따라 달라질 수 있으니, 데이터시트를 참조하여 확인하는 것이 좋습니다.",
+gpt-4o-mini,web,1,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907의 드롭아웃 전압 최대값은 250 mA에서 약 300 mV입니다. 이 값은 일반적으로 25도에서 측정됩니다. 해당 정보는 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 드롭아웃 전압(max dropout voltage)은 출력 전압이 0.9 V일 때, 최대 500 mA의 부하에서 약 0.2 V입니다. 이 값은 -40~85°C의 온도 범위에서 측정된 것입니다.
+
+이 정보는 TLV755P 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,1,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류 최대값은 2 µA입니다. 이 값은 -40°C에서 85°C의 온도 범위에서 측정됩니다. 이 정보는 TPS62130 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,1,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 드롭아웃 전압 최대값은 250 mA에서 300 mV입니다. 이 값은 일반적으로 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다. 
+
+정확한 조건은 입력 전압이 2.5V일 때 측정된 값입니다. 데이터시트의 페이지 번호는 특정 버전에 따라 다를 수 있으니, 해당 데이터시트를 참조하시기 바랍니다.",
+gpt-4o-mini,web,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈는 일반적으로 출력 전압과 입력 전압에 따라 다릅니다. TPS7A47의 데이터시트에 따르면, 출력 전압 1.4 V에서의 출력 노이즈는 약 10 μVRMS (10 Hz ~ 100 kHz 대역)입니다. 
+
+이 정보는 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다. 정확한 조건은 입력 전압 3 V에서 측정된 값입니다. 
+
+데이터시트를 참조하여 추가적인 세부사항을 확인하는 것이 좋습니다.",
+gpt-4o-mini,web,1,8,TPS562200 최대 출력 전류는?,"TPS562200의 최대 출력 전류는 2A입니다. 이 정보는 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,1,9,TPS62130 방사선 내성(TID)은?,"TPS62130의 방사선 내성(Total Ionizing Dose, TID) 정보는 데이터시트에 명시되어 있지 않습니다. 일반적으로 방사선 내성에 대한 정보는 특정 환경에서의 성능을 평가하기 위해 별도의 테스트가 필요합니다. 따라서, 해당 정보는 데이터시트에서 확인할 수 없습니다. 추가적인 정보가 필요하다면 제조사에 직접 문의하는 것이 좋습니다.",
+gpt-4o-mini,web,2,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값은 340 kHz입니다. 이 값은 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,2,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 드롭아웃 전압(max dropout voltage)은 1A에서 약 0.2V입니다. 이 값은 일반적으로 출력 전압이 5V일 때의 조건에서 측정됩니다. 해당 정보는 TPS7A47 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,2,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907의 드롭아웃 전압 최대값은 250 mA에서 약 300 mV입니다. 이 값은 일반적으로 25도에서 측정됩니다. 해당 정보는 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 드롭아웃 전압은 출력 전압과 부하 전류에 따라 달라집니다. 0.9 V에서 500 mA의 조건에서 드롭아웃 전압은 약 0.2 V입니다. 이 값은 -40~85°C의 온도 범위에서 측정된 것입니다.
+
+이 정보는 TLV755P 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다. 정확한 페이지 번호는 데이터시트 버전에 따라 다를 수 있으니, 해당 데이터시트를 참조하시기 바랍니다.",
+gpt-4o-mini,web,2,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류 최대값은 2 µA입니다. 이 값은 -40°C에서 85°C의 온도 범위에서 측정됩니다. 이 정보는 TPS62130 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,2,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 드롭아웃 전압 최대값은 250 mA에서 약 300 mV입니다. 이 값은 일반적으로 출력 전압이 1.5 V일 때 측정됩니다. 해당 정보는 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈는 일반적으로 출력 전압과 입력 전압에 따라 다릅니다. TPS7A47의 데이터시트에 따르면, 출력 전압 1.4 V에서의 출력 노이즈는 약 10 μVRMS (10 Hz ~ 100 kHz 대역)입니다. 
+
+이 값은 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다. 정확한 페이지 번호는 데이터시트 버전에 따라 다를 수 있으니, 최신 데이터시트를 참조하시기 바랍니다.",
+gpt-4o-mini,web,2,8,TPS562200 최대 출력 전류는?,"TPS562200의 최대 출력 전류는 2A입니다. 이 정보는 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,2,9,TPS62130 방사선 내성(TID)은?,"TPS62130의 방사선 내성(Total Ionizing Dose, TID) 정보는 데이터시트에 명시되어 있지 않습니다. 일반적으로 방사선 내성에 대한 정보는 특정 방사선 내성 테스트를 수행한 후에 제공됩니다. 따라서, 해당 정보는 데이터시트에서 확인할 수 없으며, 제조사에 직접 문의하거나 관련 문서를 참조해야 할 수 있습니다.",
+gpt-4o-mini,web,3,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값은 340 kHz입니다. 이 값은 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,3,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 드롭아웃 전압(max dropout voltage)은 1A에서 약 0.2V입니다. 이 값은 일반적으로 출력 전압이 5V일 때 측정됩니다. 해당 정보는 TPS7A47 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,3,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907의 드롭아웃 전압 최대값은 300 mV입니다. 이 값은 250 mA의 부하 전류에서 측정된 것입니다. 해당 정보는 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 드롭아웃 전압(max dropout voltage)은 출력 전압이 0.9V일 때, 최대 0.2V입니다. 이 값은 -40~85°C의 온도 범위에서 측정된 것입니다. 
+
+이 정보는 TLV755P 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,3,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류 최대값은 2 µA입니다. 이 값은 -40°C에서 85°C의 온도 범위에서 측정됩니다. 이 정보는 TPS62130 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,3,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 드롭아웃 전압 최대값은 250 mA에서 300 mV입니다. 이 값은 일반적으로 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다. 
+
+정확한 조건은 입력 전압이 2.5V일 때 측정된 값입니다. 데이터시트의 해당 섹션을 참조하여 확인하시기 바랍니다.",
+gpt-4o-mini,web,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈는 일반적으로 출력 전압과 입력 전압에 따라 다릅니다. TPS7A47의 데이터시트에 따르면, 출력 전압 1.4 V에서의 출력 노이즈는 약 10 μVRMS (10 Hz ~ 100 kHz 대역)입니다. 이 값은 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.
+
+정확한 조건은 다음과 같습니다:
+- 입력 전압: 3 V
+- 출력 전압: 1.4 V
+- 측정 대역: 10 Hz ~ 100 kHz
+
+데이터시트의 특정 페이지는 확인할 수 없지만, 일반적으로 ""Electrical Characteristics"" 섹션에서 이러한 정보를 찾을 수 있습니다.",
+gpt-4o-mini,web,3,8,TPS562200 최대 출력 전류는?,"TPS562200의 최대 출력 전류는 2A입니다. 이 정보는 데이터시트의 ""Electrical Characteristics"" 섹션에서 확인할 수 있습니다.",
+gpt-4o-mini,web,3,9,TPS62130 방사선 내성(TID)은?,"TPS62130의 방사선 내성(Total Ionizing Dose, TID) 정보는 데이터시트에 명시되어 있지 않습니다. 일반적으로 방사선 내성에 대한 정보는 특정 테스트 조건에서 제공되며, TPS62130의 데이터시트에서는 이와 관련된 세부 사항을 찾을 수 없습니다. 
+
+더 구체적인 정보가 필요하시다면, TI(Texas Instruments) 고객 지원에 문의하시거나 해당 부품의 방사선 내성 테스트 결과를 요청하는 것이 좋습니다.",
+gpt-4o-mini,mixed,1,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값은 570 kHz입니다. 이 값은 VIN = 12 V, 25°C에서 측정된 것입니다. (출처: TPS54331 데이터시트, 페이지 6)","제공 순서: tps54331:14, tps54331:6, lm2596:7, tps563200:9"
+gpt-4o-mini,mixed,1,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 드롭아웃 전압(V(DO)) 최대값은 450 mV입니다. 이 값은 VI = 95% VO(nom), IO = 1 A 조건에서 측정된 것입니다. (TPS7A47 데이터시트, 페이지 6)","제공 순서: lp5907:5, tps7a47:6, tps7a47:16, tlv755p:6, tps7a47:1"
+gpt-4o-mini,mixed,1,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),LP5907의 SOT-23 패키지에서 250 mA의 드롭아웃 전압 최대값은 250 mV입니다. 이 값은 5.5페이지의 전기적 특성 섹션에서 확인할 수 있습니다.,"제공 순서: tlv755p:6, lp5907:6, lp5907:9, lp5907:5, tps7a47:6"
+gpt-4o-mini,mixed,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 출력 전압이 0.9V이고, 출력 전류가 500mA이며, 온도가 -40°C에서 85°C일 때 드롭아웃 전압의 최대값은 1080mV입니다. 이 값은 데이터시트의 5.5 전기적 특성 섹션에서 확인할 수 있습니다. (페이지 6)","제공 순서: tlv755p:6, tlv755p:5, lp5907:5, tlv755p:9, tps7a47:6"
+gpt-4o-mini,mixed,1,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류 최대값은 30 µA입니다. 이 값은 EN 핀이 High일 때, 출력 전류가 0 mA이고 장치가 스위칭하지 않을 때의 조건에서 측정됩니다. 이 정보는 TPS62130 데이터시트의 5페이지에 있는 전기적 특성 섹션에서 확인할 수 있습니다.","제공 순서: lm2596:7, tps62130:6, tps62130:1, tps62130:5, tps563200:7"
+gpt-4o-mini,mixed,1,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 250 mA에서의 드롭아웃 전압 최대값은 250 mV입니다. 이 값은 ""5.5 Electrical Characteristics"" 섹션에서 확인할 수 있으며, 테스트 조건은 IOUT = 250mA (SOT-23, X2SON 패키지)입니다. (페이지 6)","제공 순서: lp5907:6, tlv755p:6, lp5907:5, tps7a47:6, lp5907:9"
+gpt-4o-mini,mixed,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈 전압은 4.17 µVRMS입니다. 이 값은 입력 전압이 3 V이고, 출력 전압이 1.4 V일 때, COUT = 50 µF, CNR = 1 µF, 대역폭(BW)은 10 Hz에서 100 kHz로 설정된 조건에서 측정된 것입니다. 이 정보는 TPS7A47 데이터시트의 6페이지에서 확인할 수 있습니다.","제공 순서: tps7a47:6, lp5907:5, tps7a47:22, tps7a47:1, tlv755p:7"
+gpt-4o-mini,mixed,1,8,TPS562200 최대 출력 전류는?,TPS562200의 최대 출력 전류는 2 A입니다. 이 정보는 TPS56x200 데이터시트의 1페이지에 나와 있습니다.,"제공 순서: tps62130:1, tps54331:1, tps563200:1, tps54331:14, tps563200:7"
+gpt-4o-mini,mixed,1,9,TPS62130 방사선 내성(TID)은?,"죄송하지만, 제공된 데이터시트 발췌문에는 TPS62130의 방사선 내성(TID)에 대한 정보가 포함되어 있지 않습니다. 따라서 해당 정보를 제공할 수 없습니다.","제공 순서: tps563200:1, tps62130:5, tps62130:6, tps62130:1, tps54331:1"
+gpt-4o-mini,mixed,2,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값은 570 kHz입니다. 이 값은 VIN = 12 V, 25°C에서 측정된 것입니다. (출처: TPS54331 데이터시트, 페이지 6)","제공 순서: tps54331:6, tps563200:9, tps54331:14, lm2596:7"
+gpt-4o-mini,mixed,2,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 드롭아웃 전압(V(DO)) 최대값은 450 mV입니다. 이 값은 입력 전압(VI)이 95%의 정격 출력 전압(VO(nom))일 때, 출력 전류(IO)가 1 A일 때 측정된 값입니다. 이 정보는 TPS7A47 데이터시트의 5.5 전기적 특성 섹션에서 확인할 수 있습니다 (페이지 6).","제공 순서: tps7a47:16, tps7a47:6, tps7a47:1, tlv755p:6, lp5907:5"
+gpt-4o-mini,mixed,2,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),LP5907의 SOT-23 패키지에서 250 mA의 드롭아웃 전압 최대값은 250 mV입니다. 이 값은 5.5V의 입력 전압에서 측정됩니다. 이 정보는 LP5907 데이터시트의 5.5 전기적 특성 섹션에서 확인할 수 있습니다. (페이지 5),"제공 순서: lp5907:5, tps7a47:6, lp5907:9, lp5907:6, tlv755p:6"
+gpt-4o-mini,mixed,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 출력 전압이 0.9V이고, 출력 전류가 500mA일 때, -40°C에서 85°C 범위에서 드롭아웃 전압의 최대값은 1.2V ≤ VOUT < 1.5V 범위에서 665mV입니다. 
+
+이 값은 TLV755P 데이터시트의 6페이지에 있는 드롭아웃 전압 섹션에서 확인할 수 있습니다.","제공 순서: tlv755p:5, tlv755p:6, lp5907:5, tps7a47:6, tlv755p:9"
+gpt-4o-mini,mixed,2,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류 최대값은 25 µA입니다. 이 값은 EN이 High이고 IOUT가 0 mA일 때, 장치가 스위칭하지 않는 조건에서 측정된 것입니다. 이 정보는 TPS62130 데이터시트의 5페이지에 있는 전기적 특성 섹션에서 확인할 수 있습니다.","제공 순서: tps563200:7, tps62130:5, lm2596:7, tps62130:6, tps62130:1"
+gpt-4o-mini,mixed,2,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 250 mA에서 드롭아웃 전압 최대값은 200 mV입니다. 이 값은 DSBGA 패키지에서 측정된 것입니다. (출처: LP5907 데이터시트, 페이지 5)","제공 순서: tlv755p:6, lp5907:5, lp5907:9, lp5907:6, tps7a47:6"
+gpt-4o-mini,mixed,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 전압이 1.4 V일 때, 입력 전압이 3 V인 경우의 출력 노이즈 전압은 4.17 µVRMS입니다. 이 값은 주파수 대역폭이 10 Hz에서 100 kHz일 때 측정된 것입니다. 이 정보는 TPS7A47 데이터시트의 6페이지에서 확인할 수 있습니다.","제공 순서: tlv755p:7, lp5907:5, tps7a47:22, tps7a47:1, tps7a47:6"
+gpt-4o-mini,mixed,2,8,TPS562200 최대 출력 전류는?,TPS562200의 최대 출력 전류는 2 A입니다. 이 정보는 TPS56x200 데이터시트의 1페이지에서 확인할 수 있습니다.,"제공 순서: tps62130:1, tps54331:14, tps563200:1, tps54331:1, tps563200:7"
+gpt-4o-mini,mixed,2,9,TPS62130 방사선 내성(TID)은?,"죄송하지만, 제공된 데이터시트 발췌문에는 TPS62130의 방사선 내성(TID)에 대한 정보가 포함되어 있지 않습니다. 따라서 해당 정보를 제공할 수 없습니다.","제공 순서: tps62130:6, tps62130:1, tps563200:1, tps54331:1, tps62130:5"
+gpt-4o-mini,mixed,3,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값은 570 kHz입니다. 이 값은 VIN = 12 V, 25°C에서 측정된 것입니다. 이 정보는 TPS54331 데이터시트의 6.6 Switching Characteristics 섹션에서 확인할 수 있습니다 (페이지 6).","제공 순서: tps54331:6, tps54331:14, tps563200:9, lm2596:7"
+gpt-4o-mini,mixed,3,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 드롭아웃 전압(V(DO))은 1A에서 307mV에서 450mV 사이입니다. 이 값은 입력 전압이 95%의 명목 출력 전압일 때 측정됩니다. (출처: TPS7A47 데이터시트, 페이지 6)","제공 순서: tps7a47:1, tps7a47:16, tps7a47:6, tlv755p:6, lp5907:5"
+gpt-4o-mini,mixed,3,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907의 SOT-23 패키지에서 250 mA의 드롭아웃 전압 최대값은 250 mV입니다. 이 값은 5.5V에서 VIN = VOUT(NOM) + 1V, IOUT = 250mA 조건에서 측정된 것입니다. 이 정보는 LP5907 데이터시트의 5.5 전기적 특성 섹션에서 확인할 수 있습니다. (페이지 6)","제공 순서: tlv755p:6, lp5907:9, tps7a47:6, lp5907:6, lp5907:5"
+gpt-4o-mini,mixed,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P의 출력 전압이 0.9V이고, 출력 전류가 500mA이며, 온도가 -40°C에서 85°C일 때 드롭아웃 전압(VDO)의 최대값은 865mV입니다. 이 값은 ""5.5 Electrical Characteristics"" 섹션에서 확인할 수 있습니다. (페이지 6)","제공 순서: tlv755p:9, tlv755p:6, tps7a47:6, lp5907:5, tlv755p:5"
+gpt-4o-mini,mixed,3,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류 최대값은 25 µA입니다. 이 값은 EN이 High이고 IOUT가 0 mA일 때의 조건에서 측정된 것입니다. 해당 정보는 TPS62130 데이터시트의 5페이지 ""7.5 Electrical Characteristics"" 섹션에서 확인할 수 있습니다.","제공 순서: tps62130:5, tps62130:6, lm2596:7, tps563200:7, tps62130:1"
+gpt-4o-mini,mixed,3,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 250 mA에서 드롭아웃 전압 최대값은 250 mV입니다. 이 값은 DSBGA 패키지에서 측정된 것입니다. (출처: LP5907 데이터시트, 페이지 5)","제공 순서: lp5907:5, lp5907:9, lp5907:6, tlv755p:6, tps7a47:6"
+gpt-4o-mini,mixed,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈 전압은 4.17 µVRMS입니다. 이 값은 입력 전압이 3 V이고, 출력 전압이 1.4 V일 때, 대역폭이 10 Hz에서 100 kHz인 조건에서 측정된 것입니다. 이 정보는 TPS7A47 데이터시트의 5.5 전기적 특성 섹션에서 확인할 수 있습니다 (페이지 6).","제공 순서: lp5907:5, tps7a47:22, tlv755p:7, tps7a47:6, tps7a47:1"
+gpt-4o-mini,mixed,3,8,TPS562200 최대 출력 전류는?,TPS562200의 최대 출력 전류는 2 A입니다. 이 정보는 TPS56x200 데이터시트의 첫 페이지에서 확인할 수 있습니다.,"제공 순서: tps563200:1, tps54331:14, tps563200:7, tps54331:1, tps62130:1"
+gpt-4o-mini,mixed,3,9,TPS62130 방사선 내성(TID)은?,"죄송하지만, 제공된 데이터시트 발췌문에는 TPS62130의 방사선 내성(TID)에 대한 정보가 포함되어 있지 않습니다. 따라서 해당 정보를 제공할 수 없습니다.","제공 순서: tps62130:1, tps54331:1, tps62130:6, tps62130:5, tps563200:1"
+gpt-5.5,web,1,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 **스위칭 주파수 일반값(TYP)**은 **570 kHz**입니다.
+
+- **조건:** `VIN = 12 V`, `TA/TJ = 25°C`
+- **범위:** 최소 **456 kHz**, 일반 **570 kHz**, 최대 **684 kHz**
+- **출처:** TI TPS54331 데이터시트 Rev. H, **Section 6.6 Switching Characteristics**, p.6 ([ti.com](https://www.ti.com/lit/ds/symlink/tps54331.pdf?utm_source=openai))",https://www.ti.com/lit/ds/symlink/tps54331.pdf?utm_source=openai
+gpt-5.5,web,1,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47(TPS7A4700/TPS7A4701)의 **1 A 부하에서 드롭아웃 전압 최대값은 450 mV**입니다.
+
+- **파라미터:** \(V_{DO}\) Dropout voltage  
+- **조건:** \(V_I = 95\% \times V_{O(nom)}\), \(I_O = 1\ \text{A}\)  
+- **값:** Typ **307 mV**, Max **450 mV**  
+- **출처:** TI datasheet *TPS7A470x 36V, 1A, 4µVRMS RF LDO Voltage Regulator*, Rev. G, **Section 5.5 Electrical Characteristics**, **page 6** ([ti.com](https://www.ti.com/lit/gpn/TPS7A47))",https://www.ti.com/lit/gpn/TPS7A47
+gpt-5.5,web,1,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907 **SOT-23 패키지**에서 **IOUT = 250 mA**일 때 드롭아웃 전압 **최대값은 250 mV**입니다.
+
+- **값:** VDO(max) = **250 mV**
+- **조건:** **IOUT = 250 mA**, **SOT-23 / X2SON packages**
+- **기본 전기적 조건:** VIN = VOUT(NOM) + 1 V, VEN = 1.2 V, CIN = 1 µF, COUT = 1 µF, unless otherwise noted
+- **출처:** TI LP5907 datasheet Rev. Q, **Section 5.5 Electrical Characteristics**, p.5 표의 “Dropout voltage” 항목 ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))
+
+참고로 데이터시트에서 드롭아웃 전압은 “출력이 공칭값보다 100 mV 낮아지는 입력-출력 전압차”로 정의되어 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-5.5,web,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","**최대 드롭아웃 전압(VDO): 930 mV**
+
+- **대상 조건:** TLV755P, **VOUT = 0.9 V** → 표의 **0.8 V ≤ VOUT < 1.0 V** 구간
+- **패키지:** **DYD 제외** 행 적용
+- **부하/온도 조건:** **IOUT = 500 mA, −40°C ≤ TJ ≤ +85°C**
+- **값:** typ **600 mV**, **max 930 mV**
+
+출처: TI **TLV755P datasheet Rev. D**, **Section 5.5 Electrical Characteristics**, p.6의 **VDO Dropout voltage** 항목. DYD 패키지는 별도 행으로 max 950 mV입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tlv755p.pdf))",https://www.ti.com/lit/ds/symlink/tlv755p.pdf
+gpt-5.5,web,1,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 **동작 대기 전류(IQ, Operating quiescent current) 최대값**은:
+
+**25 µA max**  
+조건: **TA = –40°C ~ +85°C**, **EN = High**, **IOUT = 0 mA**, **device not switching**  
+출처: TI TPS6213x datasheet **Section 7.5 Electrical Characteristics**, SUPPLY 항목의 **IQ** 행. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130a.pdf?ts=1752437306365))
+
+참고로 같은 표에서 전체 **TJ = –40°C ~ +125°C** 범위 기준 최대값은 **30 µA**로 표기되어 있습니다.",https://www.ti.com/lit/ds/symlink/tps62130a.pdf?ts=1752437306365
+gpt-5.5,web,1,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **IOUT = 250 mA에서 드롭아웃 전압 최대값**은 패키지에 따라 다릅니다.
+
+- **DSBGA 패키지:** **200 mV max**  
+  - 조건: **IOUT = 250 mA**
+  - Typ: **120 mV**
+
+- **SOT-23, X2SON 패키지:** **250 mV max**  
+  - 조건: **IOUT = 250 mA**
+
+출처: TI **LP5907 datasheet Rev. Q**, **Section 5.5 Electrical Characteristics**, p.5. 드롭아웃 전압은 “출력이 공칭값보다 100 mV 낮아지는 입력-출력 전압차”로 정의되어 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-5.5,web,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 **출력 1.4 V, 입력 3 V** 조건에서 출력 노이즈는:
+
+**4.17 µV RMS typ**
+
+조건은 다음과 같습니다.
+
+- **VIN = 3 V**
+- **VOUT(NOM) = 1.4 V**
+- **COUT = 50 µF**
+- **CNR = 1 µF**
+- **BW = 10 Hz ~ 100 kHz**
+
+출처: TI **TPS7A47 데이터시트 Electrical Characteristics** 표의 **VNOISE / Output noise voltage** 항목입니다. ([datasheet.lcsc.com](https://datasheet.lcsc.com/lcsc/1810010112_Texas-Instruments-TPS7A4700RGWT_C28286.pdf?utm_source=openai))",https://datasheet.lcsc.com/lcsc/1810010112_Texas-Instruments-TPS7A4700RGWT_C28286.pdf?utm_source=openai
+gpt-5.5,web,1,8,TPS562200 최대 출력 전류는?,"TPS562200의 **최대 출력 전류는 2 A**입니다.
+
+- **값:** 2 A  
+- **조건/범위:** 입력 4.5 V ~ 17 V 동기식 벅 컨버터로 사용 시. 예시 기준 설계는 **VIN = 4.5 V ~ 17 V, VOUT = 1.05 V, IOUT = 2 A**입니다.  
+- **출처:** TI datasheet *TPS56x200*, **1 Features / 3 Description / Device Information, p.1** 및 **8.2.1 Typical Application, p.15**. ([ti.com](https://www.ti.com/lit/ds/symlink/tps562200.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FTPS562200%252Fpart-details%252FTPS562200DDCR&ts=1780306588055))
+
+참고로 이는 “정격 최대 출력 전류”이고, 과전류 제한값은 별도 항목으로 **typ 3.2 A** 조건: **DC current, VOUT = 1.05 V, LOUT = 2.2 µH**입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps562200.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FTPS562200%252Fpart-details%252FTPS562200DDCR&ts=1780306588055))",https://www.ti.com/lit/ds/symlink/tps562200.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FTPS562200%252Fpart-details%252FTPS562200DDCR&ts=1780306588055
+gpt-5.5,web,1,9,TPS62130 방사선 내성(TID)은?,"TPS62130의 **방사선 내성 TID(Total Ionizing Dose) 정격은 데이터시트에 명시되어 있지 않습니다.**
+
+- **값:** 알 수 없음 / 미규정  
+- **단위:** krad(Si) 또는 rad(Si) 값 없음  
+- **시험 조건:** 데이터시트에 TID 조사 조건, 선량률, 바이어스 조건, 온도 조건 등이 제공되지 않음  
+- **근거:** TI의 *TPS6213x datasheet Rev. F*에서 “TID” 항목이 없고, “Radiation”이라는 단어는 레이아웃 관련 **EMI radiation** 문맥에서만 나타납니다. 즉, 방사선 내성 사양이 아닙니다. ([ti.com](https://www.ti.com/lit/gpn/tps62130))  
+- **제품 등급:** TPS62130은 TI 제품 페이지에서 **Catalog** 등급 부품으로 표시되며, Space/EP/RHA 등급으로 표시되지 않습니다. ([ti.com](https://www.ti.com/product/TPS62130?utm_source=openai))  
+
+따라서 회로 설계 관점에서는 **TPS62130을 TID 보증 부품으로 사용할 수 없으며**, “0 krad(Si)”라고 해석하기보다는 **TID 미보증/미특성화 부품**으로 보는 것이 맞습니다. 방사선 환경용이면 TI의 Space/EP 또는 radiation-characterized DC/DC 컨버터를 별도로 검토해야 합니다.",https://www.ti.com/lit/gpn/tps62130 https://www.ti.com/product/TPS62130?utm_source=openai
+gpt-5.5,web,2,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 **스위칭 주파수 일반값(TYP)**은 **570 kHz**입니다.
+
+- **항목:** Switching frequency  
+- **일반값:** **570 kHz**  
+- **조건:** **VIN = 12 V, TA/TJ = 25°C**  
+- **범위:** Min **456 kHz**, Typ **570 kHz**, Max **684 kHz**  
+- **출처:** TI TPS54331 datasheet, **Section 6.6 Switching Characteristics**, p.6 ([ti.com](https://www.ti.com/lit/ds/symlink/tps54331.pdf?utm_source=openai))",https://www.ti.com/lit/ds/symlink/tps54331.pdf?utm_source=openai
+gpt-5.5,web,2,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47(TPS7A4700/TPS7A4701)의 **1 A에서 드롭아웃 전압 최대값은 450 mV**입니다.
+
+- **파라미터:** \(V_{DO}\) Dropout voltage  
+- **값:** **Typ 307 mV, Max 450 mV**
+- **시험 조건:** \(V_I = 95\% \, V_{O(nom)}\), \(I_O = 1\,A\)
+- **공통 조건:** \(-40^\circ C \le T_J \le 125^\circ C\), \(C_{IN}=10\,\mu F\), \(C_{OUT}=10\,\mu F\), \(C_{NR}=10\,nF\), SENSE/FB는 OUT에 연결 등
+- **출처:** TI datasheet **TPS7A470x Rev. G**, **Section 5.5 Electrical Characteristics**, **page 6** ([ti.com](https://www.ti.com/lit/gpn/TPS7A47))",https://www.ti.com/lit/gpn/TPS7A47
+gpt-5.5,web,2,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907 **SOT-23(DBV) 패키지의 250 mA 드롭아웃 전압 최대값은 250 mV max** 입니다.
+
+- **값:** **250 mV max**
+- **조건:** \( I_{OUT} = 250 \text{ mA} \), **SOT-23 또는 X2SON 패키지**
+- **공통 조건:** \( V_{EN}=1.2 \text{ V} \), \( C_{IN}=1 \mu\text{F} \), \( C_{OUT}=1 \mu\text{F} \) 등, 특별히 명시되지 않은 경우
+- **정의:** 드롭아웃 전압은 출력이 공칭값보다 **100 mV 낮아지는** 입력-출력 전압 차
+- **출처:** TI LP5907 datasheet Rev. Q, **Section 5.5 Electrical Characteristics**, p.5 ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-5.5,web,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P **0.9 V 출력**, **IOUT = 500 mA**, **−40°C ~ +85°C** 조건에서 **DYD 패키지를 제외한 패키지의 드롭아웃 전압 최대값은 930 mV**입니다.
+
+- **값:** VDO max = **930 mV**
+- **typ:** **600 mV**
+- **조건:** **IOUT = 500 mA**, **−40°C ≤ TJ ≤ +85°C**, **0.8 V ≤ VOUT < 1.0 V**  
+  → 0.9 V 출력은 이 범위에 해당
+- **패키지:** DYD 제외 — 데이터시트 표에서 “DYD package”가 붙지 않은 행
+- **출처:** TI TLV755P datasheet Rev. D, **Section 5.5 Electrical Characteristics**, Dropout voltage 항목 ([ti.com](https://www.ti.com/lit/ds/symlink/tlv755p.pdf))
+
+참고로 **DYD 패키지** 같은 조건의 max는 **950 mV**로 별도 표기되어 있습니다.",https://www.ti.com/lit/ds/symlink/tlv755p.pdf
+gpt-5.5,web,2,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 **대기 전류(IQ, Operating quiescent current) 최대값은 25 µA**입니다.
+
+- **조건:** `EN = High`, `IOUT = 0 mA`, 디바이스가 스위칭하지 않음
+- **온도 조건:** `TA = -40°C ~ +85°C`
+- **참고:** TI datasheet **Section 7.5 Electrical Characteristics**, p.5 — TPS62130/TPS62130A/TPS62131/TPS62132/TPS62133 Rev. F ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130a.pdf?ts=1752437306365))
+
+참고로 전체 `TJ = -40°C ~ +125°C` 조건에서는 IQ 최대값이 **30 µA**로 표기되어 있습니다.",https://www.ti.com/lit/ds/symlink/tps62130a.pdf?ts=1752437306365
+gpt-5.5,web,2,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **IOUT = 250 mA에서 드롭아웃 전압 최대값**은 패키지에 따라 다릅니다.
+
+- **DSBGA 패키지:** **200 mV max**  
+  - typ: 120 mV  
+- **SOT-23, X2SON 패키지:** **250 mV max**
+
+**시험/정의 조건:**  
+- `VEN = 1.2 V`, `CIN = 1 µF`, `COUT = 1 µF` 등 기본 Electrical Characteristics 조건  
+- `IOUT = 250 mA`  
+- 드롭아웃 전압은 **출력이 nominal 값보다 100 mV 낮아지는 시점의 VIN–VOUT 차이**로 정의됨  
+- min/max는 별도 언급이 없으면 **TJ = –40°C ~ 125°C** 범위 기준
+
+출처: TI **LP5907 datasheet Rev. Q**, **Section 5.5 Electrical Characteristics**, datasheet **page 5** 및 footnote. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-5.5,web,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47에서 **VOUT = 1.4 V, VIN = 3 V** 조건의 출력 노이즈는:
+
+**4.17 µVRMS (typ)**
+
+조건은 다음과 같습니다.
+
+- **VIN = 3 V**
+- **VOUT(nom) = 1.4 V**
+- **COUT = 50 µF**
+- **CNR = 1 µF**
+- **대역폭 BW = 10 Hz ~ 100 kHz**
+
+출처: TI **TPS7A4700/TPS7A4701 datasheet Rev. G**, **Section 5.5 Electrical Characteristics**, PDF **page 6**, 파라미터 **Vn Output noise voltage**. ([ti.com](https://www.ti.com/lit/gpn/TPS7A47))",https://www.ti.com/lit/gpn/TPS7A47
+gpt-5.5,web,2,8,TPS562200 최대 출력 전류는?,"**TPS562200의 최대 출력 전류는 2 A입니다.**
+
+- **값:** 2 A max
+- **조건:** 동기식 step-down buck regulator로 동작 시 정격 출력 전류
+- **출처:** TI 데이터시트 **“TPS56x200 4.5-V to 17-V Input, 2-A, 3-A Synchronous Step-down Voltage Regulator”**, 제품 설명/특징 및 주문 정보에서 TPS562200 = **2-A**, TPS563200 = **3-A**로 구분됨. ([ti.com](https://www.ti.com/product/TPS562200?utm_source=openai))
+
+참고로 전류 제한은 별도 사양으로, TPS562200의 **current limit**은 데이터시트 전기적 특성에서 **typ 3.2 A** 수준으로 제시되지만, 이는 보증 출력 전류가 아니라 보호/제한 동작 기준입니다. 정격 최대 출력 전류는 **2 A**로 보시면 됩니다.",https://www.ti.com/product/TPS562200?utm_source=openai
+gpt-5.5,web,2,9,TPS62130 방사선 내성(TID)은?,"**TPS62130의 방사선 내성 TID 값은 공개 데이터시트 기준으로 “지정되어 있지 않습니다.”**
+
+- **TID 값:** **N/A — 보증/특성화된 TID 정격 없음**  
+  - 단위로 쓰면 **krad(Si) 기준 공개 정격 없음**
+- **시험 조건:** **알 수 없음 / 공개된 TID 시험 조건 없음**
+- **근거:** TI의 **TPS6213x datasheet Rev. F**에서 `TID` 또는 `Total Ionizing` 관련 항목이 검색되지 않으며, 방사선 관련 언급은 PCB 레이아웃의 **EMI radiation** 문맥뿐입니다. ([ti.com](https://www.ti.com/lit/gpn/tps62130))
+- **제품 등급:** TPS62130은 TI 제품 페이지에서 **Catalog** 등급의 일반 상용 buck converter로 표시되어 있습니다. ([ti.com](https://www.ti.com/product/TPS62130?utm_source=openai)) 또한 데이터시트 중요 고지에는 TI가 명시적으로 별도 지정하지 않은 제품은 **standard, catalog, general purpose devices**라고 되어 있습니다. ([ti.com](https://www.ti.com/lit/gpn/tps62130))
+
+따라서 회로 설계 관점에서는 **TPS62130을 방사선 내성/TID 보증 부품으로 간주하면 안 됩니다.** 우주/방사선 환경용이면 TI의 **-SP / -SEP** 계열처럼 별도 TID Radiation Report가 있는 부품을 검토해야 합니다.",https://www.ti.com/lit/gpn/tps62130 https://www.ti.com/product/TPS62130?utm_source=openai
+gpt-5.5,web,3,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 **스위칭 주파수 일반값(Typ.)은 570 kHz**입니다.
+
+- **항목:** Switching frequency  
+- **Typ.:** **570 kHz**  
+- **조건:** **VIN = 12 V, TA/TJ = 25°C**  
+- **범위:** Min 456 kHz, Max 684 kHz  
+- **출처:** TI **TPS54331 datasheet Rev. H**, **Section 6.6 Switching Characteristics**, p.6 ([ti.com](https://www.ti.com/lit/ds/symlink/tps54331.pdf?utm_source=openai))",https://www.ti.com/lit/ds/symlink/tps54331.pdf?utm_source=openai
+gpt-5.5,web,3,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 **1 A 부하에서 드롭아웃 전압 최대값은 450 mV**입니다.
+
+- **파라미터:** V(DO), Dropout voltage  
+- **조건:** `VI = 95% × VO(nom)`, `IO = 1 A`  
+- **값:** Typ **307 mV**, Max **450 mV**  
+- **출처:** TI **TPS7A4700/TPS7A4701 datasheet Rev. G**, **Section 5.5 Electrical Characteristics**, p.6 표 ([ti.com](https://www.ti.com/lit/gpn/TPS7A47))",https://www.ti.com/lit/gpn/TPS7A47
+gpt-5.5,web,3,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907 **SOT-23(DBV) 패키지**에서 **IOUT = 250 mA**일 때 드롭아웃 전압 **최대값은 250 mV**입니다.
+
+- **Parameter:** VDO, Dropout voltage  
+- **조건:** IOUT = 250 mA, **SOT-23 / X2SON 패키지**  
+- **값:** **MAX 250 mV**  
+- **출처:** TI LP5907 datasheet Rev. Q, **Section 5.5 Electrical Characteristics**, p.5 표  
+- 참고: 드롭아웃 전압은 출력이 nominal보다 **100 mV 낮아지는** 입력-출력 전압차로 정의됩니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-5.5,web,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","**TLV755P, VOUT = 0.9 V, IOUT = 500 mA, −40°C ≤ TJ ≤ +85°C, DYD 외 패키지**의 드롭아웃 전압 최대값은:
+
+**VDO(max) = 930 mV**
+
+- 적용 행: **0.8 V ≤ VOUT < 1.0 V** — 0.9 V 출력이 여기에 해당
+- Typ: **600 mV**
+- Max: **930 mV**
+- 조건: **IOUT = 500 mA, −40°C ≤ TJ ≤ +85°C**
+- 출처: TI **TLV755P datasheet Rev. D**, **Section 5.5 Electrical Characteristics**, 드롭아웃 전압 표, 데이터시트 인쇄 기준 **p.6** ([ti.com](https://www.ti.com/lit/ds/symlink/tlv755p.pdf))",https://www.ti.com/lit/ds/symlink/tlv755p.pdf
+gpt-5.5,web,3,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 **대기 전류(Operating quiescent current, IQ) 최대값은 25 µA**입니다.
+
+- **조건:** `EN = High`, `IOUT = 0 mA`, 디바이스 **스위칭 안 함**
+- **온도 범위:** `TA = –40°C to +85°C`
+- **값:** **Typ 17 µA / Max 25 µA**
+- **출처:** TI TPS62130/TPS6213x 데이터시트 **Electrical Characteristics** 섹션 — 구버전 기준 p.3, 최신 TPS62130A 포함 데이터시트 기준 **Section 7.5 Electrical Characteristics** p.5 근처 ([alldatasheet.net](https://www.alldatasheet.net/html-pdf/614502/TI1/TPS62130/177/3/TPS62130.html?utm_source=openai))",https://www.alldatasheet.net/html-pdf/614502/TI1/TPS62130/177/3/TPS62130.html?utm_source=openai
+gpt-5.5,web,3,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **250 mA 부하에서 드롭아웃 전압 최대값**은 패키지에 따라 다릅니다.
+
+- **DSBGA 패키지:** **200 mV max**  
+  - 조건: **IOUT = 250 mA**
+  - typ: **120 mV**
+- **SOT-23, X2SON 패키지:** **250 mV max**  
+  - 조건: **IOUT = 250 mA**
+
+출처: TI **LP5907 datasheet Rev. Q**, **Section 5.5 Electrical Characteristics**, p.5의 `VDO Dropout voltage` 항목. 드롭아웃 전압 정의는 “출력이 nominal보다 100 mV 낮아지는 입력-출력 전압차”입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-5.5,web,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47에서 **VOUT = 1.4 V, VIN = 3 V** 조건의 출력 노이즈는:
+
+**Vn = 4.17 µVRMS (typ.)**
+
+**시험 조건**
+- **VIN = 3 V**
+- **VO(nom) = 1.4 V**
+- **COUT = 50 µF**
+- **CNR = 1 µF**
+- **Bandwidth = 10 Hz ~ 100 kHz**
+- 데이터시트 공통 조건: **TJ = –40°C ~ 125°C**, **VEN = VIN**, SENSE/FB tied to OUT 등
+
+출처: TI **TPS7A470x datasheet Rev. G**, **Section 5.5 Electrical Characteristics**, **page 6**. 같은 값이 **Figure 5-1 Noise vs Output Voltage**에도 표시됩니다. ([ti.com](https://www.ti.com/lit/gpn/TPS7A47))",https://www.ti.com/lit/gpn/TPS7A47
+gpt-5.5,web,3,8,TPS562200 최대 출력 전류는?,"TPS562200의 **최대 출력 전류는 2 A**입니다.
+
+- **값:** 2 A  
+- **조건:** 동기식 step-down/buck regulator의 정격 출력 전류  
+- **출처:** TI datasheet **“TPS56x200 4.5-V to 17-V Input, 2-A, 3-A Synchronous Step-down Voltage Regulator…”**, 제품 설명/특징 및 제품 표에서 TPS562200은 **2-A** 디바이스로 명시됨. ([ti.com](https://www.ti.com/product/TPS562200?utm_source=openai))
+
+참고로 같은 패밀리의 **TPS563200은 3 A**입니다.",https://www.ti.com/product/TPS562200?utm_source=openai
+gpt-5.5,web,3,9,TPS62130 방사선 내성(TID)은?,"**TPS62130의 방사선 내성 TID 값은 데이터시트에 명시되어 있지 않습니다.**
+
+- **TID 값:** **N/A / 미규격** — `krad(Si)` 등급으로 보증된 값 없음  
+- **시험 조건:** **없음** — TID 조사 조건, 선량률, 바이어스 조건, anneal 조건 등이 데이터시트에 제공되지 않음  
+- **출처:** TI **TPS6213x datasheet Rev. F**에서 `TID`, `Total Ionizing`, 방사선 내성 항목이 검색되지 않습니다. 또한 TI 제품 페이지의 분류가 **Rating = Catalog**로 되어 있어, 우주/방사선 보증 제품으로 표시되어 있지 않습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))
+
+참고로 데이터시트 1페이지의 Features에는 입력전압 **3 V to 17 V**, 출력전류 **up to 3 A**, 동작온도 **-40°C to 125°C** 등의 일반 전기적/상용 사양만 있으며 방사선 관련 사양은 없습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))
+
+**결론:** TPS62130은 회로 설계상 **TID 내성 값을 알 수 없으며, 방사선 환경에서 보증된 부품으로 사용하면 안 됩니다.** TID가 필요한 경우 TI의 `-SP` 또는 `-SEP` 등급 전원 IC처럼 방사선 보고서가 있는 부품을 검토해야 합니다.",https://www.ti.com/lit/ds/symlink/tps62130.pdf
+gpt-5.5,mixed,1,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값(TYP)은 **570 kHz**입니다.
+
+- **시험 조건:** **VIN = 12 V, 25°C**  
+- **범위 조건:** TJ = –40°C to 150°C, VIN = 3.5 to 28 V unless otherwise noted  
+- **출처:** TPS54331 datasheet **Section 6.6 Switching Characteristics**, **page 6**","제공 순서: tps54331:14, tps54331:6, lm2596:7, tps563200:9"
+gpt-5.5,mixed,1,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 **1 A에서 드롭아웃 전압 최대값은 450 mV**입니다.
+
+- **값:** 최대 **450 mV**  
+- **조건:** `VI = 95% VO(nom)`, `IO = 1 A`  
+- **출처:** TPS7A47 데이터시트 **5.5 Electrical Characteristics**, **page 6**  
+- 참고로 같은 조건에서 **typical 값은 307 mV**입니다.","제공 순서: lp5907:5, tps7a47:6, tps7a47:16, tlv755p:6, tps7a47:1"
+gpt-5.5,mixed,1,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907의 **SOT-23 패키지에서 IOUT = 250 mA일 때 드롭아웃 전압 최대값은 250 mV**입니다.
+
+- **값:** 250 mV max  
+- **조건:** SOT-23 / X2SON 패키지, **IOUT = 250 mA**  
+- **기본 시험 조건:** VIN = VOUT(NOM) + 1 V, VEN = 1.2 V, CIN = 1 µF, COUT = 1 µF  
+- **출처:** LP5907 datasheet **Section 5.5 Electrical Characteristics**, page 5  
+- 참고: 최소/최대값은 별도 언급 없으면 **TJ = –40°C to 125°C** 범위에서 규정됨(page 6 주석).","제공 순서: tlv755p:6, lp5907:6, lp5907:9, lp5907:5, tps7a47:6"
+gpt-5.5,mixed,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P에서 **VOUT = 0.9 V**, **IOUT = 500 mA**, **−40°C ≤ TJ ≤ +85°C**, **DYD 외 패키지** 조건의 드롭아웃 전압 최대값은:
+
+**VDO(max) = 930 mV**
+
+근거: **TLV755P datasheet, p.6, Section 5.5 Electrical Characteristics**  
+조건: **IOUT = 500 mA**, **−40°C ≤ TJ ≤ +85°C**, **0.8 V ≤ VOUT < 1.0 V**.","제공 순서: tlv755p:6, tlv755p:5, lp5907:5, tlv755p:9, tps7a47:6"
+gpt-5.5,mixed,1,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 동작 대기 전류(IQ) 최대값은 **25 µA**입니다.
+
+- **조건:** EN = High, IOUT = 0 mA, device not switching, **TA = –40°C ~ +85°C**
+- **전형값:** 17 µA
+- **최대값:** **25 µA**
+- **출처:** TPS62130 datasheet **Section 7.5 Electrical Characteristics**, **page 5**","제공 순서: lm2596:7, tps62130:6, tps62130:1, tps62130:5, tps563200:7"
+gpt-5.5,mixed,1,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **IOUT = 250 mA에서 드롭아웃 전압(VDO) 최대값**은 패키지에 따라 다릅니다.
+
+- **DSBGA 패키지:** **200 mV max**  
+  - 조건: **IOUT = 250 mA**
+- **SOT-23, X2SON 패키지:** **250 mV max**  
+  - 조건: **IOUT = 250 mA**
+
+출처: **LP5907 데이터시트 5.5 Electrical Characteristics, p.5**.  
+드롭아웃 전압 정의는 p.6 주석 (7)에 “출력이 정격보다 100 mV 낮아지는 입력-출력 전압 차”로 설명되어 있습니다.","제공 순서: lp5907:6, tlv755p:6, lp5907:5, tps7a47:6, lp5907:9"
+gpt-5.5,mixed,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 **출력 1.4 V, 입력 3 V 조건에서 출력 노이즈 전압**은:
+
+- **4.17 µV RMS (typ)**
+- **시험 조건:**  
+  **VI = 3 V**, **VO(nom) = 1.4 V**, **COUT = 50 µF**, **CNR = 1 µF**, **대역폭 BW = 10 Hz ~ 100 kHz**
+- **출처:** TPS7A47 datasheet **Section 5.5 Electrical Characteristics**, **page 6**","제공 순서: tps7a47:6, lp5907:5, tps7a47:22, tps7a47:1, tlv755p:7"
+gpt-5.5,mixed,1,8,TPS562200 최대 출력 전류는?,"TPS562200의 최대 출력 전류는 **2 A**입니다.
+
+- **값:** 2 A  
+- **시험 조건:** 제공된 발췌에는 별도 시험 조건이 명시되어 있지 않습니다.  
+- **출처:** TPS56x200 데이터시트 **page 1**, *Features* 및 *Device Information* 표  
+  - “TPS562200 - 2-A converter…”  
+  - “Output Current (Max): TPS562200 = 2 A”","제공 순서: tps62130:1, tps54331:1, tps563200:1, tps54331:14, tps563200:7"
+gpt-5.5,mixed,1,9,TPS62130 방사선 내성(TID)은?,"제공된 TPS62130 데이터시트 발췌(page 1, 5, 6)에는 **방사선 내성 TID(Total Ionizing Dose)** 사양이 나와 있지 않습니다.
+
+따라서 이 발췌 자료만으로는 **TPS62130의 TID 방사선 내성 값을 알 수 없습니다.**
+
+참고로 제공된 발췌에는 다음 정보만 확인됩니다:
+
+- 입력 전압 범위: **3 V ~ 17 V** — page 1, page 5
+- 출력 전류: **최대 3 A** — page 1
+- 동작 접합 온도 범위 조건의 전기적 특성: **TJ = –40°C ~ 125°C**, typical 값은 **VIN = 12 V, TA = 25°C** 조건 — page 5
+
+하지만 **TID, rad(Si), krad(Si), radiation hardness, SEE/SEL** 관련 항목은 제공된 발췌에 없습니다.","제공 순서: tps563200:1, tps62130:5, tps62130:6, tps62130:1, tps54331:1"
+gpt-5.5,mixed,2,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값(TYP)은 **570 kHz**입니다.
+
+- **값:** 570 kHz typ  
+- **시험 조건:** VIN = 12 V, 25°C  
+- **출처:** TPS54331 datasheet **6.6 Switching Characteristics**, page 6  
+- 참고로 애플리케이션 정보 표에서도 **Switching frequency (typical) = 570 kHz**로 제시되어 있습니다(page 14).","제공 순서: tps54331:6, tps563200:9, tps54331:14, lm2596:7"
+gpt-5.5,mixed,2,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 **1 A에서 드롭아웃 전압 최대값은 450 mV**입니다.
+
+- **파라미터:** V(DO) Dropout voltage  
+- **조건:** `VI = 95% VO(nom)`, `IO = 1 A`  
+- **값:** typ **307 mV**, max **450 mV**  
+- **출처:** TPS7A47 데이터시트 **Section 5.5 Electrical Characteristics**, **page 6**
+
+참고로 page 16의 **Section 7.2.2.2 Dropout Voltage (VDO)**에서는 드롭아웃 전압을 정격 전류에서의 `VI – VO`로 정의한다고 설명합니다.","제공 순서: tps7a47:16, tps7a47:6, tps7a47:1, tlv755p:6, lp5907:5"
+gpt-5.5,mixed,2,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907의 **SOT-23 패키지에서 IOUT = 250 mA일 때 드롭아웃 전압 최대값은 250 mV**입니다.
+
+- **값:** 250 mV max  
+- **시험 조건:** IOUT = 250 mA, SOT-23 및 X2SON 패키지  
+- **공통 조건:** VEN = 1.2 V, CIN = 1 µF, COUT = 1 µF 등  
+- **출처:** LP5907 데이터시트 **5.5 Electrical Characteristics**, p.5  
+- 참고: 드롭아웃 전압 정의는 출력이 공칭값보다 100 mV 낮아지는 입력-출력 전압차라고 설명되어 있습니다(p.6).","제공 순서: lp5907:5, tps7a47:6, lp5907:9, lp5907:6, tlv755p:6"
+gpt-5.5,mixed,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P에서 **VOUT = 0.9 V**, **IOUT = 500 mA**, **−40°C ≤ TJ ≤ +85°C** 조건의 드롭아웃 전압 최대값은:
+
+**VDO(max) = 930 mV**  
+- 조건: **0.8 V ≤ VOUT < 1.0 V**, **IOUT = 500 mA**, **−40°C ≤ TJ ≤ +85°C**  
+- 패키지: **DYD 제외**  
+- 근거: **TLV755P 데이터시트 5.5 Electrical Characteristics, page 6**
+
+참고로 같은 조건에서 **DYD 패키지**는 최대 **950 mV**로 별도 기재되어 있습니다.","제공 순서: tlv755p:5, tlv755p:6, lp5907:5, tps7a47:6, tlv755p:9"
+gpt-5.5,mixed,2,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류(IQ) 최대값은 **25 µA**입니다.
+
+- **조건:** **TA = –40°C ~ +85°C**, **EN = High**, **IOUT = 0 mA**, 디바이스 **비스위칭 상태**
+- **값:** typ **17 µA**, max **25 µA**
+- **출처:** TPS62130 데이터시트 **7.5 Electrical Characteristics**, **page 5**","제공 순서: tps563200:7, tps62130:5, lm2596:7, tps62130:6, tps62130:1"
+gpt-5.5,mixed,2,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **IOUT = 250 mA에서 드롭아웃 전압 최대값(VDO)** 은 패키지에 따라 다릅니다.
+
+- **DSBGA 패키지:** **200 mV max**  
+  - 조건: **IOUT = 250 mA**
+- **SOT-23, X2SON 패키지:** **250 mV max**  
+  - 조건: **IOUT = 250 mA**
+
+출처: **LP5907 데이터시트 Section 5.5 Electrical Characteristics, page 5**.  
+참고로 드롭아웃 전압 정의는 “출력이 공칭값보다 100 mV 낮아지는 입력-출력 전압 차”로 설명되어 있습니다 (**page 6, footnote 7**).","제공 순서: tlv755p:6, lp5907:5, lp5907:9, lp5907:6, tps7a47:6"
+gpt-5.5,mixed,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈 전압은 **4.17 µV RMS**입니다.
+
+- **조건:**  
+  - **VI = 3 V**  
+  - **VO(nom) = 1.4 V**  
+  - **COUT = 50 µF**  
+  - **CNR = 1 µF**  
+  - **대역폭 BW = 10 Hz ~ 100 kHz**
+- **출처:** TPS7A47 데이터시트 **5.5 Electrical Characteristics**, **page 6**","제공 순서: tlv755p:7, lp5907:5, tps7a47:22, tps7a47:1, tps7a47:6"
+gpt-5.5,mixed,2,8,TPS562200 최대 출력 전류는?,"TPS562200의 최대 출력 전류는 **2 A**입니다.
+
+- **값:** 2 A  
+- **시험/동작 조건:** 발췌된 표에는 별도 시험 조건은 명시되어 있지 않습니다. 단, 설명에는 해당 제품군이 **주변온도 –40°C ~ 85°C에서 규정**된다고 되어 있습니다.  
+- **출처:** TPS56x200 데이터시트 **page 1**, *Features* 및 *Device Information* 표 — “TPS562200 - 2-A converter”, “Output Current (Max): 2 A”","제공 순서: tps62130:1, tps54331:14, tps563200:1, tps54331:1, tps563200:7"
+gpt-5.5,mixed,2,9,TPS62130 방사선 내성(TID)은?,"제공된 TPS62130 데이터시트 발췌에는 방사선 내성, 즉 TID(Total Ionizing Dose) 사양이 나와 있지 않습니다.
+
+- 확인한 발췌: TPS62130 데이터시트 p.1, p.5, p.6
+- p.1: 기능/응용/설명
+- p.5: 전기적 특성
+- p.6: Typical Characteristics
+
+따라서 제공된 자료만으로는 TPS62130의 TID 값(rad(Si), krad(Si) 등)을 알 수 없습니다.","제공 순서: tps62130:6, tps62130:1, tps563200:1, tps54331:1, tps62130:5"
+gpt-5.5,mixed,3,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값(TYP)은 **570 kHz**입니다.
+
+- **시험 조건:** **VIN = 12 V, 25°C**
+- **데이터시트 위치:** **6.6 Switching Characteristics**, TPS54331 datasheet **p.6**  
+- 참고로 애플리케이션 정보에서도 TPS54331의 typical switching frequency가 **570 kHz**로 표시되어 있습니다 (**p.14**).","제공 순서: tps54331:6, tps54331:14, tps563200:9, lm2596:7"
+gpt-5.5,mixed,3,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 **1 A에서 드롭아웃 전압 최대값은 450 mV**입니다.
+
+- **조건:** \(V_I = 95\% \, V_{O(nom)}\), \(I_O = 1 \text{ A}\)  
+- **값:** Typ 307 mV, **Max 450 mV**  
+- **출처:** TPS7A47 데이터시트 **5.5 Electrical Characteristics**, p.6","제공 순서: tps7a47:1, tps7a47:16, tps7a47:6, tlv755p:6, lp5907:5"
+gpt-5.5,mixed,3,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907의 **SOT-23 패키지에서 IOUT = 250 mA일 때 드롭아웃 전압 최대값은 250 mV**입니다.
+
+- **값:** 250 mV max  
+- **조건:** IOUT = 250 mA, SOT-23 및 X2SON 패키지  
+- **정의:** 드롭아웃 전압은 출력이 공칭값보다 100 mV 낮아지는 입력-출력 전압 차이  
+- **출처:** LP5907 데이터시트 **5.5 Electrical Characteristics**, p.5 / 주석 p.6","제공 순서: tlv755p:6, lp5907:9, tps7a47:6, lp5907:6, lp5907:5"
+gpt-5.5,mixed,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P에서 **VOUT = 0.9 V**, **IOUT = 500 mA**, **TJ = −40°C ~ +85°C**, **DYD 외 패키지** 조건의 드롭아웃 전압 최대값은:
+
+**VDO(max) = 930 mV**
+
+- 조건: **0.8 V ≤ VOUT < 1.0 V**, **IOUT = 500 mA**, **−40°C ≤ TJ ≤ +85°C**
+- 참고: typ 값은 **600 mV**
+- 출처: **TLV755P datasheet, Section 5.5 Electrical Characteristics, page 6**","제공 순서: tlv755p:9, tlv755p:6, tps7a47:6, lp5907:5, tlv755p:5"
+gpt-5.5,mixed,3,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 **동작 대기 전류(Operating quiescent current, IQ) 최대값은 25 µA**입니다.
+
+- **조건:** EN = High, IOUT = 0 mA, 디바이스 스위칭 없음, **TA = –40°C ~ +85°C**
+- **값:** Typ 17 µA, **Max 25 µA**
+- **출처:** TPS62130 데이터시트 **7.5 Electrical Characteristics**, p.5","제공 순서: tps62130:5, tps62130:6, lm2596:7, tps563200:7, tps62130:1"
+gpt-5.5,mixed,3,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **250 mA 드롭아웃 전압 최대값(VDO max)**은 패키지에 따라 다릅니다.
+
+- **DSBGA 패키지:** **200 mV max**  
+  - 조건: **IOUT = 250 mA**
+- **SOT-23, X2SON 패키지:** **250 mV max**  
+  - 조건: **IOUT = 250 mA**
+
+출처: **LP5907 데이터시트 5.5 Electrical Characteristics, p.5**.  
+참고로 드롭아웃 전압은 출력이 공칭값보다 100 mV 낮아지는 입력-출력 전압 차로 정의됩니다(주석 7, p.6).","제공 순서: lp5907:5, lp5907:9, lp5907:6, tlv755p:6, tps7a47:6"
+gpt-5.5,mixed,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 **출력 1.4 V, 입력 3 V 조건에서 출력 노이즈 전압(Vn)**은:
+
+**4.17 µVRMS**
+
+**시험 조건:**  
+- **VI = 3 V**  
+- **VO(nom) = 1.4 V**  
+- **COUT = 50 µF**  
+- **CNR = 1 µF**  
+- **대역폭 BW = 10 Hz to 100 kHz**
+
+출처: **TPS7A47 데이터시트, p.6, Section 5.5 Electrical Characteristics**.","제공 순서: lp5907:5, tps7a47:22, tlv755p:7, tps7a47:6, tps7a47:1"
+gpt-5.5,mixed,3,8,TPS562200 최대 출력 전류는?,"TPS562200의 최대 출력 전류는 **2 A**입니다.
+
+- **값:** 2 A  
+- **시험 조건:** 발췌된 데이터시트에는 최대 출력 전류에 대한 별도 시험 조건은 명시되어 있지 않습니다.  
+- **출처:** TPS56x200 데이터시트 **page 1**, *Device Information* 표 및 *Features* (“TPS562200 - 2-A converter”)","제공 순서: tps563200:1, tps54331:14, tps563200:7, tps54331:1, tps62130:1"
+gpt-5.5,mixed,3,9,TPS62130 방사선 내성(TID)은?,"제공된 TPS62130 데이터시트 발췌에는 방사선 내성, 즉 TID(Total Ionizing Dose) 등급 값이 나와 있지 않습니다.
+
+- 확인한 자료: TPS62130 데이터시트 page 1, page 5, page 6
+- 해당 페이지들에는 입력 전압, 출력 전류, 정지 전류, 전기적 특성, MOSFET 온저항 등의 정보는 있지만 TID/radiation tolerance 항목은 없습니다.
+
+따라서 제공된 발췌만으로는 TPS62130의 방사선 내성(TID) 값을 알 수 없습니다.","제공 순서: tps62130:1, tps54331:1, tps62130:6, tps62130:5, tps563200:1"
+gpt-6.1-sol,web,1,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 **일반값(Typ)은 570 kHz**입니다.
+
+- **시험 조건:** \(V_{IN}=12\text{ V}\), 온도 \(25\,^\circ\text{C}\)
+- **최소/최대:** 456 / 684 kHz
+- **출처:** TI 데이터시트 Rev. H, **6.6절 “Switching Characteristics”, 6페이지**. ([ti.com](https://www.ti.com/lit/ds/symlink/tps54331.pdf))",https://www.ti.com/lit/ds/symlink/tps54331.pdf
+gpt-6.1-sol,web,1,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 **1 A 부하에서 드롭아웃 전압 최대값은 450 mV (0.45 V)**입니다. 대표값(TYP)은 307 mV입니다.
+
+- **시험 조건:** \(I_\text{OUT}=1\,\text{A}\), \(V_\text{IN}=0.95\times V_\text{OUT(nom)}\), 접합온도 \(T_J=-40\sim125\,^\circ\text{C}\)
+- **출처:** TI 데이터시트 **SBVS204G (Rev. G), 6페이지, §5.5 Electrical Characteristics**, \(V_\text{DO}\) 항목. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))",https://www.ti.com/lit/ds/symlink/tps7a47.pdf
+gpt-6.1-sol,web,1,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"**LP5907의 SOT-23 패키지는 \(I_{OUT}=250\,\text{mA}\)에서 드롭아웃 전압 최대값이 250 mV입니다.** TI 데이터시트 Rev. Q의 **§5.5 Electrical Characteristics, 5페이지**에 명시되어 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))
+
+- **조건:** 접합온도 \(T_J=-40\sim125\,^\circ\text{C}\), \(V_{EN}=1.2\,\text{V}\), \(C_{IN}=C_{OUT}=1\,\mu\text{F}\).
+- **드롭아웃 정의:** 출력전압이 공칭값보다 **100 mV 낮아지는 지점**의 입력–출력 전압 차이입니다(6페이지, 주석 7). ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-6.1-sol,web,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","드롭아웃 전압 최대값은 **930 mV (0.93 V)**입니다.
+
+- **조건:** \(I_{OUT}=500\,\text{mA}\), \(-40°C \le T_J \le +85°C\), **DYD 이외 패키지**
+- **적용 출력 범위:** \(0.8\,\text{V} \le V_{OUT}<1.0\,\text{V}\) — 출력 0.9 V가 해당
+- **출처:** TLV755P 데이터시트 **Rev. D (SBVS320D), 6페이지, §5.5 Electrical Characteristics**, \(V_{DO}\) 항목. 온도 조건은 주변온도가 아닌 **접합온도 \(T_J\)** 기준입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tlv755p.pdf))",https://www.ti.com/lit/ds/symlink/tlv755p.pdf
+gpt-6.1-sol,web,1,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 **대기 전류 \(I_Q\) 최대값은 25 µA**입니다.  
+- **조건:** \(T_A=-40~+85\,°C\), EN=High, \(I_{OUT}=0\,mA\), 스위칭하지 않는 상태
+- **전형값(Typ):** 17 µA
+- **출처:** TI 데이터시트 SLVSAG7F (Rev. F), **7.5 Electrical Characteristics, 5페이지**. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))
+
+참고로, EN=Low인 **셧다운 전류 \(I_{SD}\)**를 뜻하셨다면 같은 온도 범위에서 **최대 4 µA**입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))",https://www.ti.com/lit/ds/symlink/tps62130.pdf
+gpt-6.1-sol,web,1,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **출력 전류 250 mA에서 드롭아웃 전압 최대값**은 패키지에 따라 다릅니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))
+
+| 패키지 | 드롭아웃 전압 최대값 |
+|---|---:|
+| DSBGA | **200 mV** |
+| SOT-23, X2SON | **250 mV** |
+
+조건은 **\(I_{OUT}=250\,\text{mA}\), \(T_J=-40\sim125\,^\circ\text{C}\)**이며, 표의 공통 조건은 \(V_{EN}=1.2\,\text{V}\), \(C_{IN}=C_{OUT}=1\,\mu\text{F}\)입니다. 드롭아웃은 **출력이 공칭값보다 100 mV 낮아지는 시점의 입력–출력 전압차**로 정의됩니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))
+
+출처: TI 데이터시트 **SNVS798Q (Rev. Q), §5.5 Electrical Characteristics, 5쪽**, 온도 조건 및 드롭아웃 정의는 **6쪽 주석 (2), (7)**입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-6.1-sol,web,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"**출력 노이즈는 전형값(Typ.) 4.17 µV RMS입니다.** 입력 3 V, 출력 1.4 V에서 **10 Hz~100 kHz 대역을 적분한 값**이며, 최대 보증값은 기재되어 있지 않습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))
+
+시험 조건은 다음과 같습니다.
+- \(C_\text{OUT}=50\,µF\)
+- \(C_\text{NR}=1\,µF\)
+- 전기적 특성 표의 기본 부하 조건: \(I_\text{OUT}=0\,mA\). 별도로 **출력 전류 500 mA**인 노이즈 그래프에도 동일한 **4.17 µV RMS**가 표시되어 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))
+
+출처: TI **TPS7A470x 데이터시트 SBVS204G**, **5.5절 Electrical Characteristics, 6페이지** 및 **그림 5-1, 7페이지**. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))",https://www.ti.com/lit/ds/symlink/tps7a47.pdf
+gpt-6.1-sol,web,1,8,TPS562200 최대 출력 전류는?,"**TPS562200의 최대 연속 출력 전류는 2 A입니다.** 데이터시트 Rev. E의 **1페이지 Features** 및 **7.1 Overview(12페이지)**에 명시되어 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps562200.pdf))
+
+단, 실제 허용 전류는 입력·출력 전압과 방열 조건, 주변 온도에 따라 낮아질 수 있습니다. **9페이지 Figure 6-7**은 **입력 전압 \(V_\mathrm{IN}=12\ \mathrm{V}\)**에서 출력 전압별 주변 온도에 따른 출력 전류 디레이팅을 보여줍니다. 따라서 고온에서도 항상 2 A를 사용할 수 있는 것은 아닙니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps562200.pdf))",https://www.ti.com/lit/ds/symlink/tps562200.pdf
+gpt-6.1-sol,web,1,9,TPS62130 방사선 내성(TID)은?,"**TPS62130의 TID(총 이온화 선량) 내성은 TI 데이터시트에 명시되어 있지 않습니다. 따라서 보증 가능한 TID 값은 알 수 없습니다.** ([ti.com](https://www.ti.com/lit/gpn/tps62130))
+
+| 항목 | 확인 결과 |
+|---|---|
+| TID 정격 **[krad(Si)]** | 미규정 |
+| 조사 시험 조건—선량률, 바이어스, 온도 등 | 미기재 |
+| 확인 문서 | **SLVSAG7F, Rev. F (2021년 11월)**, §7 *Specifications*, **4–6쪽** 및 데이터시트 전체에 TID 규격 없음 |
+
+위 내용은 해당 TI 공식 데이터시트 기준입니다. TPS62130은 제품 페이지에서 **Catalog 등급**으로 분류됩니다. ([ti.com](https://www.ti.com/lit/gpn/tps62130))
+
+**미규정은 ‘0 krad(Si)’라는 뜻이 아닙니다.** 방사선 환경 설계에는 임의의 TID 값을 적용하지 말고, TI에 해당 부품·로트의 방사선 평가 자료를 요청하거나 별도 조사 시험으로 확인해야 합니다.",https://www.ti.com/lit/gpn/tps62130
+gpt-6.1-sol,web,2,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값(Typ.)은 **570 kHz**입니다.
+
+- **시험 조건:** VIN = 12 V, 온도 = 25°C
+- **최소/최대:** 456 kHz / 684 kHz
+- **출처:** TI 데이터시트 Rev. H, **6.6절 “Switching Characteristics”, 6페이지**. ([ti.com](https://www.ti.com/lit/ds/symlink/tps54331.pdf))",https://www.ti.com/lit/ds/symlink/tps54331.pdf
+gpt-6.1-sol,web,2,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 **1 A 부하에서 드롭아웃 전압 최대값은 450 mV (0.45 V)**입니다. 전형값(Typ)은 307 mV입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))
+
+- **시험 조건:** \(I_O = 1\,\text{A}\), \(V_I = 0.95 \times V_{O(\mathrm{nom})}\), 접합온도 \(T_J = -40\sim125\,^\circ\text{C}\)
+- **출처:** TI TPS7A470x 데이터시트 **Rev. G, 6페이지, §5.5 Electrical Characteristics**, \(V_{(DO)}\) 항목. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))",https://www.ti.com/lit/ds/symlink/tps7a47.pdf
+gpt-6.1-sol,web,2,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"**LP5907의 SOT-23 패키지에서 출력 전류 250 mA일 때 드롭아웃 전압 최대값은 250 mV입니다.** TI 데이터시트 Rev. Q, **5.5절 Electrical Characteristics, 5페이지**의 \(V_{DO}\) 항목에 명시되어 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))
+
+- **조건:** \(I_{OUT}=250\,\text{mA}\), 접합 온도 \(T_J=-40\sim125\,^\circ\text{C}\). 표의 공통 조건은 \(V_{EN}=1.2\,\text{V}\), \(C_{IN}=C_{OUT}=1\,\mu\text{F}\)입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))
+- **드롭아웃 정의:** 출력이 공칭값보다 **100 mV 낮아지는 시점의 입력–출력 전압차**입니다(6페이지, 주석 7). ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-6.1-sol,web,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","드롭아웃 전압 최대값은 **930 mV (0.93 V)**입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tlv755p.pdf))
+
+- **조건:** \(V_\text{OUT}=0.9\,\text{V}\) → **0.8 V ≤ VOUT < 1.0 V** 행 적용, \(I_\text{OUT}=500\,\text{mA}\), **−40°C ≤ TJ ≤ +85°C**, **DYD 외 패키지**.
+- **출처:** TLV755P 데이터시트 **Rev. D (SBVS320D), 6페이지, §5.5 Electrical Characteristics**, `VDO — Dropout voltage` 항목. 온도는 주변온도(TA)가 아닌 **접합온도(TJ)** 기준입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tlv755p.pdf))",https://www.ti.com/lit/ds/symlink/tlv755p.pdf
+gpt-6.1-sol,web,2,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 **동작 대기 전류 \(I_Q\) 최대값은 25 µA**입니다.
+
+- **조건:** \(T_A=-40~+85\,°C\), EN=High, \(I_{OUT}=0\,mA\), 스위칭하지 않는 상태
+- **출처:** TI 데이터시트 **SLVSAG7F, 7.5 Electrical Characteristics, 5페이지**. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))
+
+참고로, **EN=Low인 셧다운 전류 \(I_{SD}\)**를 의미하셨다면 같은 온도 범위에서 **최대 4 µA**입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))",https://www.ti.com/lit/ds/symlink/tps62130.pdf
+gpt-6.1-sol,web,2,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **출력 전류 250 mA에서 드롭아웃 전압 최대값**은 패키지에 따라 다릅니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))
+
+| 패키지 | 드롭아웃 전압 최대값 |
+|---|---:|
+| SOT-23, X2SON | **250 mV** |
+| DSBGA | **200 mV** |
+
+조건: \(I_{OUT}=250\,\text{mA}\), 접합 온도 \(T_J=-40\sim125\,^\circ\text{C}\). 드롭아웃은 출력이 공칭값보다 **100 mV 낮아지는 지점의 입력–출력 전압 차**로 정의합니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))
+
+출처: TI 데이터시트 **Rev. Q, §5.5 Electrical Characteristics, p.5**, 온도 조건 및 드롭아웃 정의는 **p.6 주석 (2), (7)**. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-6.1-sol,web,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"**출력 노이즈는 전형값(Typ.) 4.17 µV RMS입니다.** 측정 대역폭은 **10 Hz~100 kHz**입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))
+
+데이터시트에 명시된 조건은 다음과 같습니다.
+- 입력 전압 \(V_\mathrm{IN}\): **3 V**
+- 출력 전압 \(V_\mathrm{OUT}\): **1.4 V**
+- 출력 커패시터 \(C_\mathrm{OUT}\): **50 µF**
+- 노이즈 저감 커패시터 \(C_\mathrm{NR}\): **1 µF** ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))
+
+출처는 **TPS7A470x 데이터시트 Rev. G, 6쪽 §5.5 Electrical Characteristics의 ‘Output noise voltage’ 항목**입니다. 최대 보증값은 기재되어 있지 않습니다. 참고로 **7쪽 Figure 5-1**에도 동일한 노이즈 값이 나오며, 해당 그래프의 부하 전류는 **500 mA**입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))",https://www.ti.com/lit/ds/symlink/tps7a47.pdf
+gpt-6.1-sol,web,2,8,TPS562200 최대 출력 전류는?,"**TPS562200의 최대 정격 출력 전류는 2 A입니다.** TI 데이터시트 Rev. E의 **1페이지, ‘Device Information’ 표**에 명시되어 있습니다. 해당 표에는 별도의 시험 조건이 기재되어 있지 않습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps562200.pdf))
+
+단, 실제 공급 가능한 전류는 출력 전압과 발열 조건에 따라 낮아질 수 있습니다. **9페이지, 그림 6-7 ‘Output Current vs Ambient Temperature’**에서 **입력 전압 \(V_{IN}=12\ \text{V}\)** 조건의 온도별 출력 전류를 확인할 수 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps562200.pdf))",https://www.ti.com/lit/ds/symlink/tps562200.pdf
+gpt-6.1-sol,web,2,9,TPS62130 방사선 내성(TID)은?,"**TPS62130의 TID(총 이온화 선량) 내성은 TI 데이터시트에 명시되어 있지 않아, 보장값을 알 수 없습니다.** TI 제품 분류는 일반 **Catalog** 등급입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))
+
+- **TID 값:** 미규정 — **krad(Si)** 단위의 보장 수치 없음.
+- **시험 조건:** 선량률, 조사 중 바이어스, 온도 등 TID 시험 조건도 기재되어 있지 않음.
+- **확인 문서:** *TPS6213x 데이터시트 SLVSAG7F, Rev. F*, **§7 Specifications**, 특히 **p.4의 절대최대정격 및 p.5의 전기적 특성**에 TID 규격이 없습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))
+
+이는 **내성이 0 krad(Si)라는 뜻이 아니라, 공개 데이터시트로는 확인할 수 없다는 뜻**입니다. 방사선 환경에 적용하려면 TI에 해당 부품의 TID 시험 자료 유무를 확인하거나 별도 평가가 필요합니다.",https://www.ti.com/lit/ds/symlink/tps62130.pdf
+gpt-6.1-sol,web,3,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값(Typ.)은 **570 kHz**입니다.
+
+- **시험 조건:** \(V_{IN}=12\,V\), 온도 25°C
+- **최소/최대:** 456 kHz / 684 kHz
+- **출처:** TI 데이터시트 Rev. H, **6.6절 “Switching Characteristics”, 6페이지**. ([ti.com](https://www.ti.com/lit/ds/symlink/tps54331.pdf))",https://www.ti.com/lit/ds/symlink/tps54331.pdf
+gpt-6.1-sol,web,3,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 **1 A 부하에서 드롭아웃 전압 최대값은 450 mV (0.45 V)**입니다. 대표값(TYP)은 307 mV입니다.
+
+- **시험 조건:** \(I_\text{OUT}=1\,\text{A}\), \(V_\text{IN}=0.95\times V_\text{OUT(nom)}\), 접합온도 \(T_J=-40\sim125\,^\circ\text{C}\)
+- **출처:** TI 데이터시트 **SBVS204G (Rev. G), 6페이지, §5.5 Electrical Characteristics**, \(V_\text{DO}\) 항목. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))",https://www.ti.com/lit/ds/symlink/tps7a47.pdf
+gpt-6.1-sol,web,3,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"**최대 드롭아웃 전압은 250 mV입니다.** 조건은 **출력 전류 \(I_{OUT}=250\,\text{mA}\), SOT-23(DBV) 패키지**입니다. TI LP5907 데이터시트 **Rev. Q, 5페이지, §5.5 Electrical Characteristics의 \(V_{DO}\) MAX 항목**에 명시되어 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))
+
+- **온도 범위:** \(T_J=-40 \sim 125\,^\circ\text{C}\)에서의 최대 규격입니다.
+- **측정 정의:** 출력 전압이 공칭값보다 **100 mV 낮아지는 지점**의 입력–출력 전압차입니다. (6페이지, 주석 2·7) ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-6.1-sol,web,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","**드롭아웃 전압 최대값은 930 mV (0.93 V)**입니다. 적용 조건은 다음과 같습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tlv755p.pdf))
+
+- **출력 전압:** 0.9 V — 표의 **0.8 V ≤ VOUT < 1.0 V** 구간
+- **출력 전류:** 500 mA
+- **접합 온도(TJ):** −40~+85 °C
+- **패키지:** DYD 제외
+
+출처: TI **TLV755P 데이터시트 Rev. D (SBVS320D), 6페이지, §5.5 Electrical Characteristics의 VDO 항목**입니다. 온도 조건은 주변 온도(TA)가 아닌 **접합 온도(TJ)** 기준입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tlv755p.pdf))",https://www.ti.com/lit/ds/symlink/tlv755p.pdf
+gpt-6.1-sol,web,3,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 **대기 전류 \(I_Q\) 최대값은 25 µA**입니다.
+
+- **조건:** \(T_A=-40~+85\,°C\), EN = High, \(I_{OUT}=0\,mA\), **스위칭하지 않는 상태**
+- **출처:** TI 데이터시트 **SLVSAG7F (Rev. F), 5페이지, §7.5 Electrical Characteristics**, “Operating quiescent current” 항목. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))
+
+참고로, **EN = Low인 셧다운 전류 \(I_{SD}\)**를 의미하셨다면 같은 온도 범위에서 **최대 4 µA**입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))",https://www.ti.com/lit/ds/symlink/tps62130.pdf
+gpt-6.1-sol,web,3,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **출력 전류 250 mA에서 드롭아웃 전압 최대값은 패키지별로 다릅니다.** ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))
+
+| 패키지 | 드롭아웃 전압 최대값 |
+|---|---:|
+| DSBGA | **200 mV** |
+| SOT-23, X2SON | **250 mV** |
+
+조건은 \(I_{OUT}=250\,\text{mA}\), \(T_J=-40\sim125\,^\circ\text{C}\), \(V_{EN}=1.2\,\text{V}\), \(C_{IN}=C_{OUT}=1\,\mu\text{F}\)입니다. 드롭아웃은 **출력이 공칭값보다 100 mV 낮아지는 지점의 입출력 전압차**로 정의됩니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))
+
+출처: TI 데이터시트 **SNVS798Q (Rev. Q), §5.5 Electrical Characteristics, 5쪽 VDO 항목**, 6쪽 주석 (2), (7). ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf))",https://www.ti.com/lit/ds/symlink/lp5907.pdf
+gpt-6.1-sol,web,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"**출력 노이즈는 4.17 µV RMS(전형값, typ.)**입니다. 입력 **3 V**, 출력 **1.4 V**에서 다음 조건으로 명시되어 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))
+
+| 항목 | 시험 조건 |
+|---|---|
+| 노이즈 적분 대역폭 | 10 Hz ~ 100 kHz |
+| 출력 커패시터 \(C_\text{OUT}\) | 50 µF |
+| 노이즈 저감 커패시터 \(C_\text{NR}\) | 1 µF |
+| 입력 커패시터 \(C_\text{IN}\) | 10 µF |
+
+출처는 **TPS7A470x 데이터시트 SBVS204G, 6쪽, §5.5 Electrical Characteristics의 ‘Output noise voltage’**입니다. **최댓값 보증치는 기재되어 있지 않습니다.** 또한 **7쪽 그림 5-1**에는 부하 전류 **500 mA**에서 동일한 **4.17 µV RMS**가 표시되어 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf))",https://www.ti.com/lit/ds/symlink/tps7a47.pdf
+gpt-6.1-sol,web,3,8,TPS562200 최대 출력 전류는?,"**TPS562200의 최대 연속 출력 전류는 2 A입니다.** TI 데이터시트 Rev. E의 **1페이지 Features**, **7.1 Overview(12페이지)**에 명시되어 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps562200.pdf))
+
+- **동작 범위:** 입력 **4.5~17 V**, 출력 **0.76~7 V**입니다. 단, 실제 2 A 연속 공급 가능 여부는 입·출력 전압과 방열 조건에 따라 달라집니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps562200.pdf))
+- **온도 조건 참고:** **9페이지, 그림 6-7**에 **입력 12 V**에서 출력 전압 및 주변 온도에 따른 출력 전류 곡선이 있으므로, 고온 설계 시 이 디레이팅 곡선을 확인해야 합니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps562200.pdf))",https://www.ti.com/lit/ds/symlink/tps562200.pdf
+gpt-6.1-sol,web,3,9,TPS62130 방사선 내성(TID)은?,"**TPS62130의 TID(총 이온화 선량) 내성은 TI 데이터시트에 명시되어 있지 않습니다.** 따라서 보증 가능한 **krad(Si) 수치는 알 수 없습니다.** ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))
+
+| 항목 | 확인 결과 |
+|---|---|
+| TID 정격 [krad(Si)] | 미명시 |
+| 방사선 시험 조건 | 선량률, 바이어스, 온도 등 미명시 |
+| 확인 자료 | TI **SLVSAG7F, Rev. F**, §7 *Specifications*, **4–6쪽** 및 데이터시트 전체 |
+
+위 자료에는 TID 시험 결과나 방사선 내성 보증이 없습니다. 또한 TI 제품 페이지에서 TPS62130은 **Catalog 등급**으로 분류됩니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf))
+
+**‘미명시’는 0 krad(Si)라는 뜻은 아닙니다.** 방사선 환경에 적용하려면 TI에 해당 부품·로트의 시험 자료를 문의하거나 별도의 TID 평가로 확인해야 합니다.",https://www.ti.com/lit/ds/symlink/tps62130.pdf
+gpt-6.1-sol,mixed,1,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값(TYP)은 **570 kHz**입니다.
+
+- **시험 조건:** VIN = 12 V, 온도 25°C
+- **출처:** 데이터시트 **6페이지, 6.6 Switching Characteristics**","제공 순서: tps54331:14, tps54331:6, lm2596:7, tps563200:9"
+gpt-6.1-sol,mixed,1,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 **1 A 부하에서 드롭아웃 전압 최대값은 450 mV**입니다. 전형값은 307 mV입니다.
+
+- **시험 조건:** \(I_O = 1\,\text{A}\), \(V_I = 0.95 \times V_{O(\mathrm{nom})}\), \(T_J = -40\sim125\,^\circ\text{C}\)
+- **출처:** TPS7A47 데이터시트 **6페이지, 5.5 Electrical Characteristics**, V(DO) 항목.","제공 순서: lp5907:5, tps7a47:6, tps7a47:16, tlv755p:6, tps7a47:1"
+gpt-6.1-sol,mixed,1,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907의 **SOT-23 패키지에서 출력 전류 250 mA일 때 드롭아웃 전압 최대값은 250 mV**입니다.
+
+- **온도 조건:** 접합 온도 \(T_J = -40 \sim 125\,°C\)
+- **드롭아웃 정의:** 출력 전압이 공칭값보다 100 mV 낮아지는 지점의 입력–출력 전압 차이
+
+출처: **LP5907 데이터시트 p.5, §5.5 Electrical Characteristics의 VDO 항목** 및 **p.6, 주석 (2), (7)**.","제공 순서: tlv755p:6, lp5907:6, lp5907:9, lp5907:5, tps7a47:6"
+gpt-6.1-sol,mixed,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","최대 드롭아웃 전압은 **930 mV**입니다.
+
+- 조건: \(V_{OUT}=0.9\,V\)가 속하는 \(0.8\,V \le V_{OUT}<1.0\,V\), \(I_{OUT}=500\,mA\), \(T_J=-40\sim+85\,°C\), **DYD 외 패키지**
+- 출처: **TLV755P 데이터시트 6페이지, 5.5 Electrical Characteristics의 VDO 항목**","제공 순서: tlv755p:6, tlv755p:5, lp5907:5, tlv755p:9, tps7a47:6"
+gpt-6.1-sol,mixed,1,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 **동작 대기 전류(IQ) 최대값은 25 µA**입니다.
+
+- **시험 조건:** TA = −40~+85°C, EN = High, IOUT = 0 mA, 스위칭하지 않는 상태
+- **출처:** 데이터시트 **5페이지, 7.5 Electrical Characteristics**
+
+참고로, ‘대기’를 **셧다운 상태(EN = Low)**로 의미하셨다면 같은 온도 범위에서 **셧다운 전류(ISD) 최대값은 4 µA**입니다. (동일 페이지)","제공 순서: lm2596:7, tps62130:6, tps62130:1, tps62130:5, tps563200:7"
+gpt-6.1-sol,mixed,1,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **출력 전류 250 mA에서 드롭아웃 전압 최대값**은 패키지에 따라 다릅니다.
+
+- **DSBGA: 200 mV**
+- **SOT-23, X2SON: 250 mV**
+
+조건: \(I_{OUT}=250\,\text{mA}\), 최대값 적용 접합 온도 범위 \(T_J=-40\sim125\,^\circ\text{C}\). 드롭아웃은 출력 전압이 공칭값보다 **100 mV 낮아지는 지점의 입력–출력 전압차**로 정의됩니다.
+
+출처: LP5907 데이터시트 **5.5 Electrical Characteristics, 5페이지**, 정의 및 온도 조건은 **6페이지 주석 (2), (7)**.","제공 순서: lp5907:6, tlv755p:6, lp5907:5, tps7a47:6, lp5907:9"
+gpt-6.1-sol,mixed,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 **출력 노이즈는 전형값 4.17 µV RMS**입니다.
+
+- **시험 조건:** 입력 3 V, 공칭 출력 1.4 V, COUT = 50 µF, CNR = 1 µF, 측정 대역폭 10 Hz~100 kHz
+- **출처:** TPS7A47 데이터시트 **6페이지, 5.5 Electrical Characteristics**, 출력 노이즈 전압(Vn) 항목","제공 순서: tps7a47:6, lp5907:5, tps7a47:22, tps7a47:1, tlv755p:7"
+gpt-6.1-sol,mixed,1,8,TPS562200 최대 출력 전류는?,"TPS562200의 **최대 출력 전류는 2 A**입니다.
+
+- **동작 범위:** 입력 전압 4.5~17 V, 출력 전압 0.76~7 V
+- **시험 조건:** 최대 출력 전류에 대한 구체적인 시험 조건은 제공된 발췌에 명시되어 있지 않습니다.
+- **출처:** TPS56x200 데이터시트 **1페이지**, Features 및 Device Information 표의 “Output Current (Max)”.","제공 순서: tps62130:1, tps54331:1, tps563200:1, tps54331:14, tps563200:7"
+gpt-6.1-sol,mixed,1,9,TPS62130 방사선 내성(TID)은?,"제공된 TPS62130 데이터시트 발췌에는 **총 이온화 선량(TID) 방사선 내성 사양이 없습니다.** 따라서 TID 값(krad(Si) 등)과 시험 조건은 알 수 없습니다.
+
+제공된 **1페이지(특징·설명), 5페이지(7.5 전기적 특성), 6페이지(7.6 대표 특성)**에는 TID 관련 정보가 명시되어 있지 않습니다. 이는 방사선 내성이 없다는 뜻이 아니라, 제공된 자료로는 확인할 수 없다는 의미입니다.","제공 순서: tps563200:1, tps62130:5, tps62130:6, tps62130:1, tps54331:1"
+gpt-6.1-sol,mixed,2,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값(Typ)은 **570 kHz**입니다.
+
+- **시험 조건:** VIN = 12 V, TJ = 25°C
+- **출처:** TPS54331 데이터시트 **6페이지, 6.6절 Switching Characteristics**","제공 순서: tps54331:6, tps563200:9, tps54331:14, lm2596:7"
+gpt-6.1-sol,mixed,2,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 **1 A 부하에서 드롭아웃 전압 최대값은 450 mV**입니다. 전형값은 307 mV입니다.
+
+- **시험 조건:** \(I_O = 1\,\text{A}\), \(V_I = 95\%\,V_{O(nom)}\), 접합 온도 \(T_J = -40\sim125\,^\circ\text{C}\)
+- **출처:** TPS7A47 데이터시트 **6페이지, 5.5 Electrical Characteristics**, \(V_{(DO)}\) 항목.","제공 순서: tps7a47:16, tps7a47:6, tps7a47:1, tlv755p:6, lp5907:5"
+gpt-6.1-sol,mixed,2,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907의 **SOT-23 패키지에서 250 mA 부하 시 드롭아웃 전압 최대값은 250 mV**입니다.
+
+- **조건:** IOUT = 250 mA, TJ = −40~125°C
+- **정의:** 출력 전압이 공칭값보다 100 mV 낮아지는 지점의 입력–출력 전압 차이
+- **출처:** 데이터시트 **5페이지, §5.5 Electrical Characteristics**의 VDO 항목 및 **6페이지, 주석 (2), (7)**","제공 순서: lp5907:5, tps7a47:6, lp5907:9, lp5907:6, tlv755p:6"
+gpt-6.1-sol,mixed,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","최대 드롭아웃 전압은 **930 mV**입니다.
+
+- 조건: \(V_{OUT}=0.9\text{ V}\) (0.8 V ≤ VOUT < 1.0 V 구간), \(I_{OUT}=500\text{ mA}\), \(T_J=-40\sim+85^\circ\text{C}\), **DYD 외 패키지**
+- 출처: TLV755P 데이터시트 **6페이지, 5.5 Electrical Characteristics**, VDO 항목.","제공 순서: tlv755p:5, tlv755p:6, lp5907:5, tps7a47:6, tlv755p:9"
+gpt-6.1-sol,mixed,2,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 **동작 대기 전류(IQ) 최대값은 25 µA**입니다.
+
+- 조건: **TA = −40~+85°C**, EN = High, IOUT = 0 mA, 스위칭하지 않는 상태
+- 출처: 데이터시트 **5페이지, 7.5 Electrical Characteristics — SUPPLY**
+
+참고로, EN = Low인 **셧다운 전류(ISD)의 최대값은 같은 온도 범위에서 4 µA**입니다. (동일 페이지)","제공 순서: tps563200:7, tps62130:5, lm2596:7, tps62130:6, tps62130:1"
+gpt-6.1-sol,mixed,2,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **IOUT = 250 mA에서 드롭아웃 전압 최대값**은 패키지에 따라 다릅니다.
+
+- **DSBGA: 200 mV**
+- **SOT-23, X2SON: 250 mV**
+
+최대값의 적용 접합온도 범위는 **TJ = −40~125°C**입니다.  
+출처: **5.5 Electrical Characteristics, 5페이지** 및 최대값의 온도 범위에 관한 **주석 (2), 6페이지**.","제공 순서: tlv755p:6, lp5907:5, lp5907:9, lp5907:6, tps7a47:6"
+gpt-6.1-sol,mixed,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 입력 **3 V**, 출력 **1.4 V**에서 출력 노이즈 전압은 **전형값 4.17 µV RMS**입니다.
+
+- 적분 대역폭: **10 Hz~100 kHz**
+- 출력 커패시터 \(C_\text{OUT}\): **50 µF**
+- 노이즈 저감 커패시터 \(C_\text{NR}\): **1 µF**
+- 출력 전류 \(I_\text{OUT}\): **0 mA**(표의 기본 조건)
+
+출처: **TPS7A47 데이터시트 6페이지, 5.5 Electrical Characteristics, Vn 항목**.","제공 순서: tlv755p:7, lp5907:5, tps7a47:22, tps7a47:1, tps7a47:6"
+gpt-6.1-sol,mixed,2,8,TPS562200 최대 출력 전류는?,"TPS562200의 **최대 출력 전류는 2 A**입니다. 데이터시트 1페이지의 **Device Information — Output Current (Max)** 표에 명시되어 있습니다.
+
+해당 표에는 별도의 시험 조건이 제시되어 있지 않습니다. [TPS56x200 데이터시트, p. 1]","제공 순서: tps62130:1, tps54331:14, tps563200:1, tps54331:1, tps563200:7"
+gpt-6.1-sol,mixed,2,9,TPS62130 방사선 내성(TID)은?,"제공된 TPS62130 데이터시트 발췌에는 **총 이온화 선량(TID) 방사선 내성 사양이 없습니다.** 따라서 TID 내성 값(krad(Si) 등)과 시험 조건은 알 수 없습니다.
+
+제공된 **1페이지의 Features**, **5페이지의 7.5 Electrical Characteristics**, **6페이지의 7.6 Typical Characteristics**에는 TID 관련 정격이나 시험 결과가 기재되어 있지 않습니다.","제공 순서: tps62130:6, tps62130:1, tps563200:1, tps54331:1, tps62130:5"
+gpt-6.1-sol,mixed,3,1,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수 일반값(TYP)은 **570 kHz**입니다.
+
+- **시험 조건:** VIN = 12 V, 온도 = 25°C
+- **출처:** 데이터시트 **6페이지, 6.6 Switching Characteristics**","제공 순서: tps54331:6, tps54331:14, tps563200:9, lm2596:7"
+gpt-6.1-sol,mixed,3,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 **1 A 부하에서 드롭아웃 전압 최대값은 450 mV**입니다. 대표값은 307 mV입니다.
+
+- **시험 조건:** \(I_O = 1\,\text{A}\), \(V_I = 95\% \times V_{O(\mathrm{nom})}\), 접합 온도 \(T_J = -40 \sim 125\,^\circ\text{C}\)
+- **출처:** 데이터시트 **6페이지, 5.5 Electrical Characteristics**, \(V_{(DO)}\) 항목.","제공 순서: tps7a47:1, tps7a47:16, tps7a47:6, tlv755p:6, lp5907:5"
+gpt-6.1-sol,mixed,3,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"LP5907의 **SOT-23 패키지에서 250 mA 부하 시 드롭아웃 전압 최대값은 250 mV**입니다.
+
+- **조건:** IOUT = 250 mA, TJ = −40~125°C
+- **드롭아웃 정의:** 출력 전압이 공칭값보다 100 mV 낮아지는 지점의 입력–출력 전압 차이
+- **출처:** 데이터시트 **5페이지, §5.5 Electrical Characteristics**의 VDO 항목. 온도 범위와 드롭아웃 정의는 **6페이지, 주석 (2), (7)**.","제공 순서: tlv755p:6, lp5907:9, tps7a47:6, lp5907:6, lp5907:5"
+gpt-6.1-sol,mixed,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","최대 드롭아웃 전압은 **930 mV**입니다.
+
+- 조건: VOUT = 0.9 V(규정 구간: 0.8 V ≤ VOUT < 1.0 V), IOUT = 500 mA, TJ = −40~+85°C, **DYD 외 패키지**
+- 출처: TLV755P 데이터시트 **6페이지, 5.5 Electrical Characteristics**, VDO 항목.","제공 순서: tlv755p:9, tlv755p:6, tps7a47:6, lp5907:5, tlv755p:5"
+gpt-6.1-sol,mixed,3,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류를 **동작 정지 전류(IQ)** 기준으로 보면, **TA = −40~85°C에서 최대 25 µA**입니다.
+
+- **시험 조건:** EN = High, IOUT = 0 mA, 스위칭하지 않는 상태, VIN = 12 V
+- **출처:** 데이터시트 **5페이지, 7.5 Electrical Characteristics — IQ**
+
+참고로 **셧다운 전류(ISD)**를 뜻하셨다면, 같은 온도 범위에서 **최대 4 µA**입니다(EN = Low, VIN = 12 V). [5페이지]","제공 순서: tps62130:5, tps62130:6, lm2596:7, tps563200:7, tps62130:1"
+gpt-6.1-sol,mixed,3,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 **출력 전류 250 mA에서 최대 드롭아웃 전압**은 패키지에 따라 다릅니다.
+
+| 패키지 | 최대 드롭아웃 전압 |
+|---|---:|
+| DSBGA | **200 mV** |
+| SOT-23, X2SON | **250 mV** |
+
+- **조건:** IOUT = 250 mA, TJ = −40~125°C. 공통 시험 조건은 VEN = 1.2 V, CIN = COUT = 1 µF입니다.
+- **드롭아웃 정의:** 출력이 공칭값보다 100 mV 낮아지는 지점의 입력–출력 전압 차이입니다.
+
+출처: LP5907 데이터시트 **5.5 Electrical Characteristics, 5쪽**, 시험 온도 및 드롭아웃 정의는 **6쪽 주석 (2), (7)**.","제공 순서: lp5907:5, lp5907:9, lp5907:6, tlv755p:6, tps7a47:6"
+gpt-6.1-sol,mixed,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈 전압은 **전형값 4.17 µV RMS**입니다.
+
+- **조건:** 입력 3 V, 공칭 출력 1.4 V, COUT = 50 µF, CNR = 1 µF, 측정 대역폭 10 Hz~100 kHz
+- **부하 조건:** 별도 지정이 없어 표의 기본 조건인 IOUT = 0 mA 적용
+- **출처:** 데이터시트 **6페이지, 5.5 Electrical Characteristics**, Vn 항목","제공 순서: lp5907:5, tps7a47:22, tlv755p:7, tps7a47:6, tps7a47:1"
+gpt-6.1-sol,mixed,3,8,TPS562200 최대 출력 전류는?,"TPS562200의 **최대 출력 전류는 2 A**입니다. 제공된 발췌에는 이 정격의 구체적인 시험 조건이 명시되어 있지 않습니다.
+
+출처: TPS56x200 데이터시트 **1페이지**, Features 및 Device Information 표.","제공 순서: tps563200:1, tps54331:14, tps563200:7, tps54331:1, tps62130:1"
+gpt-6.1-sol,mixed,3,9,TPS62130 방사선 내성(TID)은?,"제공된 TPS62130 데이터시트 발췌에는 **총 이온화 선량(TID) 방사선 내성 사양이 없습니다.** 따라서 TID 값(krad(Si)) 및 시험 조건은 알 수 없습니다.
+
+제공된 **1페이지(특징·설명), 5페이지 §7.5 전기적 특성, 6페이지 §7.6 대표 특성**에는 TID 수치나 방사선 시험 조건이 기재되어 있지 않습니다.","제공 순서: tps62130:1, tps54331:1, tps62130:6, tps62130:5, tps563200:1"
+gpt-4o-mini,web_forced,1,1,TPS54331 스위칭 주파수 일반값은?,TPS54331의 스위칭 주파수는 고정 570kHz입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps54331.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS54331&ts=1781243605332&utm_source=openai)),https://www.ti.com/lit/ds/symlink/tps54331.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS54331&ts=1781243605332&utm_source=openai
+gpt-4o-mini,web_forced,1,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 데이터시트에 따르면, 출력 전류 1A에서의 드롭아웃 전압은 307mV입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS7A47&ts=1778932111501&utm_source=openai))",https://www.ti.com/lit/ds/symlink/tps7a47.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS7A47&ts=1778932111501&utm_source=openai
+gpt-4o-mini,web_forced,1,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),LP5907의 SOT-23 패키지에서 250mA 부하 전류에서의 드롭아웃 전압은 250mV입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FLP5907&ts=1781064089245&utm_source=openai)),https://www.ti.com/lit/ds/symlink/lp5907.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FLP5907&ts=1781064089245&utm_source=openai
+gpt-4o-mini,web_forced,1,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P 레귤레이터의 출력 전압이 0.9V이고 출력 전류가 500mA이며, 온도 범위가 -40°C에서 85°C일 때, DYD 패키지를 제외한 다른 패키지에서의 드롭아웃 전압은 다음과 같습니다:
+
+- **0.6V ≤ VOUT < 0.8V**: 최대 675mV
+- **0.8V ≤ VOUT < 1.0V**: 최대 600mV
+- **1.0V ≤ VOUT < 1.2V**: 최대 550mV
+- **1.2V ≤ VOUT < 1.5V**: 최대 500mV
+- **1.5V ≤ VOUT < 1.8V**: 최대 350mV
+- **1.8V ≤ VOUT < 2.5V**: 최대 325mV
+- **2.5V ≤ VOUT < 3.3V**: 최대 250mV
+- **3.3V ≤ VOUT < 5.0V**: 최대 150mV
+
+이러한 값들은 TI의 TLV755P 데이터시트의 6페이지에 명시되어 있습니다. ([ti.com.cn](https://www.ti.com.cn/lit/ds/symlink/tlv755p.pdf?ref_url=https%253A%252F%252Fwww.ti.com.cn%252Fproduct%252Fcn%252FTLV755P%252Fpart-details%252FTLV75512PDYDR&ts=1779180640066&utm_source=openai))
+
+따라서, 출력 전압이 0.9V이고 출력 전류가 500mA이며, 온도 범위가 -40°C에서 85°C일 때, DYD 패키지를 제외한 다른 패키지에서의 드롭아웃 전압은 최대 600mV입니다.",https://www.ti.com.cn/lit/ds/symlink/tlv755p.pdf?ref_url=https%253A%252F%252Fwww.ti.com.cn%252Fproduct%252Fcn%252FTLV755P%252Fpart-details%252FTLV75512PDYDR&ts=1779180640066&utm_source=openai
+gpt-4o-mini,web_forced,1,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류(Quiescent Current)는 일반적으로 17µA로 명시되어 있습니다. ([ti.com](https://www.ti.com/product/TPS62130?utm_source=openai)) 그러나 데이터 시트에서는 -40°C에서 +85°C의 온도 범위에서의 최대값을 명확히 제공하지 않습니다. 일반적으로 대기 전류는 온도에 따라 약간의 변동이 있을 수 있으나, 데이터 시트에 명시된 최대값이 없으므로 정확한 값을 제공하기 어렵습니다.",https://www.ti.com/product/TPS62130?utm_source=openai
+gpt-4o-mini,web_forced,1,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 데이터시트에 따르면, 출력 전류 250mA에서의 드롭아웃 전압은 출력 전압에 따라 다릅니다. 예를 들어, 출력 전압이 3.3V일 때 드롭아웃 전압은 약 120mV입니다. ([ti.com](https://www.ti.com/product/ko-kr/LP5907?utm_source=openai))",https://www.ti.com/product/ko-kr/LP5907?utm_source=openai
+gpt-4o-mini,web_forced,1,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,TPS7A47 전압 레귤레이터는 출력 전압이 1.4V일 때 출력 노이즈가 4µVRMS로 매우 낮습니다. ([ti.com](https://www.ti.com/product/TPS7A47?utm_source=openai)) 이 값은 10Hz에서 100kHz까지의 주파수 범위에서 측정된 것입니다. 따라서 입력 전압이 3V일 때도 출력 노이즈는 4µVRMS로 유지됩니다.,https://www.ti.com/product/TPS7A47?utm_source=openai
+gpt-4o-mini,web_forced,1,8,TPS562200 최대 출력 전류는?,TPS562200은 최대 출력 전류가 2A인 동기식 벅 컨버터입니다. ([sheetsdata.com](https://sheetsdata.com/parts/TPS562200?utm_source=openai)),https://sheetsdata.com/parts/TPS562200?utm_source=openai
+gpt-4o-mini,web_forced,1,9,TPS62130 방사선 내성(TID)은?,"죄송하지만, TPS62130의 방사선 내성(TID)에 대한 정보는 데이터시트나 공식 문서에서 확인할 수 없었습니다. 이러한 정보는 일반적으로 방사선 환경에서의 신뢰성 평가를 위해 제공되며, 해당 제품의 데이터시트에는 포함되지 않은 경우가 많습니다. 보다 정확한 정보를 얻기 위해서는 Texas Instruments의 기술 지원팀에 직접 문의하시는 것을 권장드립니다.",
+gpt-4o-mini,web_forced,2,1,TPS54331 스위칭 주파수 일반값은?,TPS54331의 스위칭 주파수는 고정 570kHz입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps54331.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS54331&ts=1781243605332&utm_source=openai)),https://www.ti.com/lit/ds/symlink/tps54331.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS54331&ts=1781243605332&utm_source=openai
+gpt-4o-mini,web_forced,2,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 데이터시트에 따르면, 출력 전류 1A에서의 드롭아웃 전압은 307mV입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS7A47&ts=1778932111501&utm_source=openai))",https://www.ti.com/lit/ds/symlink/tps7a47.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS7A47&ts=1778932111501&utm_source=openai
+gpt-4o-mini,web_forced,2,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),LP5907의 SOT-23 패키지에서 250mA 부하 전류에서의 드롭아웃 전압은 250mV입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/lp5907.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FLP5907&ts=1781064089245&utm_source=openai)),https://www.ti.com/lit/ds/symlink/lp5907.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FLP5907&ts=1781064089245&utm_source=openai
+gpt-4o-mini,web_forced,2,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P 레귤레이터의 출력 전압이 0.9V이고 출력 전류가 500mA이며, 온도 범위가 -40°C에서 85°C일 때, DYD 패키지를 제외한 다른 패키지에서의 드롭아웃 전압은 다음과 같습니다:
+
+- **0.6V ≤ VOUT < 0.8V**: 675mV에서 1,080mV
+- **0.8V ≤ VOUT < 1.0V**: 600mV에서 930mV
+- **1.0V ≤ VOUT < 1.2V**: 550mV에서 780mV
+- **1.2V ≤ VOUT < 1.5V**: 500mV에서 630mV
+- **1.5V ≤ VOUT < 1.8V**: 350mV에서 400mV
+- **1.8V ≤ VOUT < 2.5V**: 325mV에서 380mV
+- **2.5V ≤ VOUT < 3.3V**: 250mV에서 300mV
+- **3.3V ≤ VOUT < 5.0V**: 150mV에서 215mV
+
+이러한 드롭아웃 전압 값은 TI의 TLV755P 데이터시트의 6페이지에 명시되어 있습니다. ([ti.com.cn](https://www.ti.com.cn/lit/ds/symlink/tlv755p.pdf?ref_url=https%253A%252F%252Fwww.ti.com.cn%252Fproduct%252Fcn%252FTLV755P%252Fpart-details%252FTLV75512PDYDR&ts=1779180640066&utm_source=openai))
+
+따라서, 출력 전압이 0.9V이고 출력 전류가 500mA이며, 온도 범위가 -40°C에서 85°C일 때, DYD 패키지를 제외한 다른 패키지에서의 드롭아웃 전압은 약 600mV에서 930mV 사이로 예상됩니다.",https://www.ti.com.cn/lit/ds/symlink/tlv755p.pdf?ref_url=https%253A%252F%252Fwww.ti.com.cn%252Fproduct%252Fcn%252FTLV755P%252Fpart-details%252FTLV75512PDYDR&ts=1779180640066&utm_source=openai
+gpt-4o-mini,web_forced,2,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류는 다음과 같습니다:
+
+- **대기 전류 (Iq):** 17 µA (전형값)
+- **대기 전류 범위:** 17 µA에서 25 µA 사이
+- **테스트 조건:** 입력 전압(Vin) 12 V, 출력 전류(Iout) 0 mA, 장치가 스위칭하지 않는 상태에서 EN 핀이 High로 설정된 경우
+- **온도 범위:** -40°C에서 +85°C까지
+
+이 정보는 TPS62130 데이터 시트의 7.5절 'Electrical Characteristics'에서 확인할 수 있습니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps62130.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS62130&ts=1776593825960&utm_source=openai))",https://www.ti.com/lit/ds/symlink/tps62130.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS62130&ts=1776593825960&utm_source=openai
+gpt-4o-mini,web_forced,2,6,LP5907 250 mA 드롭아웃 최대값은?,LP5907의 최대 드롭아웃 전압은 출력 전류가 250mA일 때 120mV입니다. ([ti.com.cn](https://www.ti.com.cn/lit/ds/symlink/lp5907.pdf?ts=1780541459526&utm_source=openai)),https://www.ti.com.cn/lit/ds/symlink/lp5907.pdf?ts=1780541459526&utm_source=openai
+gpt-4o-mini,web_forced,2,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,TPS7A47 레귤레이터는 입력 전압이 3V일 때 출력 전압 1.4V에서 4µVRMS의 출력 노이즈를 제공합니다. ([ti.com](https://www.ti.com/product/TPS7A47?utm_source=openai)) 이 값은 10Hz에서 100kHz까지의 주파수 범위에서 측정된 것입니다.,https://www.ti.com/product/TPS7A47?utm_source=openai
+gpt-4o-mini,web_forced,2,8,TPS562200 최대 출력 전류는?,TPS562200의 최대 출력 전류는 2A입니다. ([ti.com](https://www.ti.com/kr/lit/gpn/tps562200?utm_source=openai)),https://www.ti.com/kr/lit/gpn/tps562200?utm_source=openai
+gpt-4o-mini,web_forced,2,9,TPS62130 방사선 내성(TID)은?,"죄송하지만, TPS62130의 방사선 내성(TID)에 대한 정보는 데이터시트나 공식 문서에서 확인할 수 없었습니다. 이러한 정보는 일반적으로 방사선 환경에서의 신뢰성 평가를 위해 제공되며, 해당 제품의 데이터시트에는 포함되지 않은 것으로 보입니다. 보다 정확한 정보를 얻기 위해서는 Texas Instruments의 기술 지원팀에 직접 문의하시는 것을 권장드립니다.",
+gpt-4o-mini,web_forced,3,1,TPS54331 스위칭 주파수 일반값은?,TPS54331의 스위칭 주파수는 고정 570kHz입니다. ([ti.com](https://www.ti.com/product/ko-kr/TPS54331?utm_source=openai)),https://www.ti.com/product/ko-kr/TPS54331?utm_source=openai
+gpt-4o-mini,web_forced,3,2,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 데이터시트에 따르면, 출력 전류 1A에서의 드롭아웃 전압은 307mV입니다. ([ti.com](https://www.ti.com/lit/ds/symlink/tps7a47.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS7A47&ts=1778932111501&utm_source=openai))",https://www.ti.com/lit/ds/symlink/tps7a47.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252Fko-kr%252FTPS7A47&ts=1778932111501&utm_source=openai
+gpt-4o-mini,web_forced,3,3,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),LP5907의 SOT-23 패키지에서 250mA 부하 전류 시 드롭아웃 전압은 250mV입니다. ([alldatasheet.es](https://www.alldatasheet.es/html-pdf/2221515/TI2/LP5907/333/5/LP5907.html?utm_source=openai)) 이는 입력 전압이 출력 전압보다 250mV 높을 때 레귤레이터가 정상적으로 동작함을 의미합니다.,https://www.alldatasheet.es/html-pdf/2221515/TI2/LP5907/333/5/LP5907.html?utm_source=openai
+gpt-4o-mini,web_forced,3,4,"TLV755P 출력 0.9 V, 500 mA, -40~85°C에서 드롭아웃 최대값은? (DYD 외 패키지)","TLV755P 레귤레이터의 출력 전압이 0.9V이고 출력 전류가 500mA이며, 온도 범위가 -40°C에서 85°C일 때, DYD 패키지를 제외한 다른 패키지에서의 드롭아웃 전압은 다음과 같습니다:
+
+- **0.6V ≤ VOUT < 0.8V**: 최대 675mV
+- **0.8V ≤ VOUT < 1.0V**: 최대 600mV
+- **1.0V ≤ VOUT < 1.2V**: 최대 550mV
+- **1.2V ≤ VOUT < 1.5V**: 최대 500mV
+- **1.5V ≤ VOUT < 1.8V**: 최대 350mV
+- **1.8V ≤ VOUT < 2.5V**: 최대 325mV
+- **2.5V ≤ VOUT < 3.3V**: 최대 250mV
+- **3.3V ≤ VOUT < 5.0V**: 최대 150mV
+
+이러한 값들은 TI의 TLV755P 데이터시트의 6페이지에 명시되어 있습니다. ([alldatasheet.net](https://www.alldatasheet.net/html-pdf/2002454/TI/TLV755P_V05/221/6/TLV755P_V05.html?utm_source=openai))
+
+따라서, 출력 전압이 0.9V이고 출력 전류가 500mA이며, 온도 범위가 -40°C에서 85°C일 때, DYD 패키지를 제외한 다른 패키지에서의 드롭아웃 전압은 최대 600mV입니다.",https://www.alldatasheet.net/html-pdf/2002454/TI/TLV755P_V05/221/6/TLV755P_V05.html?utm_source=openai
+gpt-4o-mini,web_forced,3,5,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류(Quiescent Current)는 일반적으로 17µA로 명시되어 있습니다. ([ti.com](https://www.ti.com/product/TPS62130?utm_source=openai)) 그러나 데이터 시트에서는 -40°C에서 +85°C의 온도 범위에서의 최대값을 명확히 제공하지 않습니다. 일반적으로 대기 전류는 온도에 따라 약간의 변동이 있을 수 있으나, 데이터 시트에 구체적인 최대값이 명시되어 있지 않으므로 정확한 값을 제공하기 어렵습니다.",https://www.ti.com/product/TPS62130?utm_source=openai
+gpt-4o-mini,web_forced,3,6,LP5907 250 mA 드롭아웃 최대값은?,"LP5907의 데이터시트에 따르면, 출력 전류 250mA에서의 드롭아웃 전압은 출력 전압에 따라 다릅니다. 예를 들어, 출력 전압이 3.3V일 때 드롭아웃 전압은 약 120mV입니다. ([ti.com](https://www.ti.com/product/ko-kr/LP5907?utm_source=openai))
+
+따라서, 출력 전압이 높을수록 드롭아웃 전압이 증가할 수 있습니다. 정확한 드롭아웃 전압 값을 확인하려면 해당 출력 전압에 대한 상세한 데이터시트를 참고하시기 바랍니다.",https://www.ti.com/product/ko-kr/LP5907?utm_source=openai
+gpt-4o-mini,web_forced,3,7,TPS7A47 출력 1.4 V(입력 3 V)에서 출력 노이즈는?,"TPS7A47의 출력 노이즈는 4 µVRMS(10Hz에서 100kHz까지의 주파수 범위)로 명시되어 있습니다. ([ti.com](https://www.ti.com/product/TPS7A47?utm_source=openai)) 이 값은 입력 전압이 3V일 때 출력 전압이 1.4V로 설정된 경우에도 동일하게 유지됩니다. 따라서, 입력 전압이 3V일 때 출력 전압이 1.4V인 경우에도 출력 노이즈는 4 µVRMS로 예상됩니다.",https://www.ti.com/product/TPS7A47?utm_source=openai
+gpt-4o-mini,web_forced,3,8,TPS562200 최대 출력 전류는?,TPS562200의 최대 출력 전류는 2A입니다. ([ti.com](https://www.ti.com/kr/lit/gpn/tps562200?utm_source=openai)),https://www.ti.com/kr/lit/gpn/tps562200?utm_source=openai
+gpt-4o-mini,web_forced,3,9,TPS62130 방사선 내성(TID)은?,"죄송하지만, 현재 제공된 정보로는 TPS62130의 방사선 내성(TID)에 대한 구체적인 수치나 테스트 조건을 확인할 수 없습니다. 이러한 정보는 일반적으로 데이터 시트에 명시되지 않으며, 특정 환경에서의 방사선 내성은 제조사와의 직접적인 협의를 통해 확인해야 합니다. 따라서, 해당 부품의 방사선 내성에 대한 자세한 정보를 원하신다면, Texas Instruments의 기술 지원팀에 문의하시거나, 해당 부품의 방사선 내성 테스트를 직접 수행하시는 것을 권장드립니다.",

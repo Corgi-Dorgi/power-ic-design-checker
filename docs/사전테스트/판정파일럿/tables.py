@@ -1,0 +1,273 @@
+"""표 열 표시: 쪽 텍스트의 표 숫자에 어느 열(MIN·NOM·TYP·MAX)에 있는지 붙인다
+
+쪽 텍스트(get_text)는 칸 위치를 잃어서, 값이 하나뿐인 행(LP5907 드롭아웃 '250')이 MIN·TYP·MAX 중 어디인지 알 수 없다.
+PyMuPDF find_tables는 이 데이터시트들에서 MIN·TYP·MAX 칸을 한 칸으로 합치고 소수점을 떼어 놓아(193.4 → '1934\\n.')
+쓸 수 없었다. 그래서 단어 좌표를 쓴다.
+  1. 같은 줄에 MIN·TYP·MAX(또는 NOM) 머리글이 있는 줄을 표 머리글로 봄
+  2. 머리글 아래부터 다음 머리글(또는 쪽 끝)까지를 그 표의 영역으로 봄
+  3. 영역 안의 숫자 단어가 어느 머리글 열 아래에 있는지(가로 위치) 보고 '250[MAX]'처럼 표시
+  4. 줄 단위로 왼쪽부터 다시 이어 붙임
+"""
+import re
+
+from judge import as_list, as_rows
+
+COLS = ("MIN", "NOM", "TYP", "MAX")
+NUM = re.compile(r"^[–−-]?\d+(\.\d+)?%?$")
+
+
+def _lines(words, tol=2.5):
+    """단어를 줄로 묶음 (세로 중심이 tol 안이면 같은 줄)"""
+    out = []
+    for w in sorted(words, key=lambda w: ((w[1] + w[3]) / 2, w[0])):
+        y = (w[1] + w[3]) / 2
+        if out and abs(out[-1][0] - y) <= tol:
+            out[-1][1].append(w)
+        else:
+            out.append([y, [w]])
+    return [(y, sorted(ws, key=lambda w: w[0])) for y, ws in out]
+
+
+def _headers(lines):
+    """[(y, {열이름: x중심})] — MIN·TYP·MAX 중 둘 이상이 있는 줄"""
+    hs = []
+    for y, ws in lines:
+        cols = {w[4].upper(): (w[0] + w[2]) / 2 for w in ws if w[4].upper() in COLS}
+        if len(cols) >= 2 and ("MAX" in cols or "TYP" in cols):
+            hs.append((y, cols))
+    return hs
+
+
+def _column(x, cols):
+    """x가 들어가는 열. 열 사이 경계는 이웃 머리글 중심의 가운데, 양 끝은 간격의 절반만큼"""
+    names = sorted(cols, key=cols.get)
+    xs = [cols[n] for n in names]
+    gap = min(b - a for a, b in zip(xs, xs[1:])) if len(xs) > 1 else 30
+    for i, n in enumerate(names):
+        lo = (xs[i - 1] + xs[i]) / 2 if i else xs[i] - gap / 2
+        hi = (xs[i] + xs[i + 1]) / 2 if i + 1 < len(xs) else xs[i] + gap / 2
+        if lo <= x < hi:
+            return n
+    return None
+
+
+TAGGED = re.compile(r"([–−-]?\d+(?:\.\d+)?)%?\[(MIN|NOM|TYP|MAX)\]")
+COL = {"MIN": "min", "NOM": "typ", "TYP": "typ", "MAX": "max"}
+# 파라미터마다 표 행 근처에 나오는 이름 (같은 숫자가 여러 열에 있을 때 가장 가까운 쪽을 고르는 데 씀)
+# 시험 조건에도 나오는 기호(VIN, VO =, IOUT =)는 넣지 않음 — 조건 줄에 붙으면 엉뚱한 숫자(TPS56x200 7[TYP] ms)를 고침
+KEYWORDS = {"vin": ["input voltage", "input supply voltage"], "vout": ["output voltage"],
+            "iout": ["output current"], "ta": ["ambient"], "tj": ["junction temperature"],
+            "vdo": ["dropout"], "ton_min": ["on time", "on-time"], "fsw": ["switching frequency"], "dmax": ["duty"]}
+# 값 줄 끝에 적힌 단위 (judge.to_base가 판정 단위로 바꿈)
+UNIT_END = re.compile(r"(?:^|\s)(mV|V|mA|A|µA|μA|uA|ns|µs|μs|us|kHz|MHz)\s*$")
+
+
+NEAR = 20   # 파라미터 이름 줄과 값 줄 사이 최대 거리(줄). TLV755P 드롭아웃 표는 이름 줄이 32행 표의 가운데에 있음
+UNIT_KEYS = {"vin", "vout", "iout", "vdo", "ton_min", "fsw"}   # judge.BASE와 같은 파라미터
+
+
+def fix_columns(spec, tagged_text):
+    """LLM이 뽑은 행의 min/typ/max를 근거 텍스트의 열 표시대로 바로잡음. 반환: (고친 사양, 고친 내역)
+
+    값 v가 근거에서 'v[MAX]'처럼 열 표시와 함께 나오면, 그 파라미터 이름(KEYWORDS)이 나오는 줄에서 가장 가까운 위치의 열로
+    옮김. 같은 숫자가 다른 행에 다른 열로 있어도(LP5907의 250[TYP]·250[MAX]) 가까운 쪽을 고름. 가장 가까워도 NEAR줄보다 멀면
+    다른 파라미터의 숫자로 보고 건드리지 않음(TPS54331 VOUT 0.8과 기준 전압 0.8[TYP]). 옮길 칸에 값이 있으면 건드리지 않음.
+    """
+    lines = tagged_text.splitlines()
+    where = {}   # 숫자 → [(줄 번호, 열)]
+    for i, l in enumerate(lines):
+        for m in TAGGED.finditer(l):
+            where.setdefault(float(m.group(1).replace("–", "-").replace("−", "-")), []).append((i, COL[m.group(2).upper()]))
+    fixed, log = {}, []
+    for key, rs in (spec if isinstance(spec, dict) else {}).items():
+        if key not in KEYWORDS or not isinstance(rs, (list, dict)):
+            fixed[key] = rs
+            continue
+        anchors = [i for i, l in enumerate(lines) if any(k in l.lower() for k in KEYWORDS[key])]
+        out = []
+        for r in ([rs] if isinstance(rs, dict) else rs):
+            if not isinstance(r, dict):
+                continue
+            r = dict(r)
+            for c in ("min", "typ", "max"):
+                v = num(r.get(c))
+                hits = where.get(v) if v is not None else None
+                if not hits:
+                    continue
+                if not anchors:
+                    continue
+                # 행의 조건(출력 전압 구간·패키지)이 적힌 줄을 먼저, 그다음 파라미터 이름에서 가장 가까운 줄의 열을 씀.
+                # NEAR줄보다 멀면 다른 파라미터의 같은 숫자로 보고 건드리지 않음
+                # (TLV755P: 325가 1.8~2.5 V 85°C 행의 TYP과 2.5~3.3 V 125°C 행의 MAX에 모두 있음)
+                conds = _cond_patterns(r)
+                _, dist, want, at = min((-sum(bool(p.search(lines[i])) for p in conds),
+                                         min(abs(i - a) for a in anchors), col, i) for i, col in hits)
+                if dist > NEAR:
+                    continue
+                u = UNIT_END.search(lines[at])
+                if u and key in UNIT_KEYS and r.get("unit") != u.group(1):
+                    log.append(f"{key} {v}: 단위 {r.get('unit')} → {u.group(1)}")
+                    r["unit"] = u.group(1)
+                if want != c and num(r.get(want)) is None:
+                    r[want], r[c] = r[c], None
+                    log.append(f"{key} {v}: {c} → {want}")
+            out.append(r)
+        fixed[key] = out
+    return fixed, log
+
+
+SECTION = re.compile(r"^\d+(\.\d+)+\s+[A-Z]")   # '5.1 Absolute Maximum Ratings' 같은 절 제목 줄
+RANGE_KEYS = ("vin", "vout", "iout", "ta", "tj")
+
+
+def _sections(lines):
+    """줄 번호마다 'abs'(절대 최대 정격) | 'roc'(권장 동작 조건) | None"""
+    out, cur = [], None
+    for l in lines:
+        if SECTION.match(l):
+            low = l.lower()
+            cur = "abs" if "absolute maximum" in low else "roc" if "recommended operating" in low else None
+        out.append(cur)
+    return out
+
+
+def fix_sections(spec, tagged_text):
+    """범위 값(vin·vout·iout·ta·tj)의 min/max가 근거에서 절대 최대 정격 절에만 나오고, 권장 동작 조건 절의 같은 파라미터
+    줄에 그 열의 값이 있으면 그 값으로 바꿈. 반환: (고친 사양, 고친 내역)
+    TLV755P는 절대 최대 정격 표에도 'Operating junction temperature 150'이 있어 LLM이 TJ max를 150으로 뽑음(정답 125)"""
+    lines = tagged_text.splitlines()
+    sec = _sections(lines)
+    fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
+    for key in RANGE_KEYS:
+        rs = as_rows(fixed.get(key))
+        if not rs:
+            continue
+        kw = KEYWORDS[key]
+        found = {"abs": {}, "roc": {}}   # 절 → 열 → 값 목록
+        for l, s in zip(lines, sec):
+            if s and any(k in l.lower() for k in kw):
+                for m in TAGGED.finditer(l):
+                    found[s].setdefault(COL[m.group(2).upper()], []).append(num(m.group(1)))
+        out = []
+        for r in rs:
+            r = dict(r)
+            for c in ("min", "max"):
+                v = num(r.get(c))
+                roc = found["roc"].get(c)
+                if v is not None and v in found["abs"].get(c, []) and v not in (roc or []) and roc and len(set(roc)) == 1:
+                    log.append(f"{key} {c} {v}: 절대 최대 정격 값 → 권장 동작 조건 {roc[0]}")
+                    r[c] = roc[0]
+            out.append(r)
+        fixed[key] = out
+    return fixed, log
+
+
+def _cond_patterns(r):
+    """행의 조건을 근거 줄에서 찾을 정규식: 출력 전압 구간 끝값(0.6V, 2.5 V)과 패키지 이름"""
+    pats = []
+    for k in ("vout_min", "vout_max"):
+        v = num(r.get(k))
+        if v is not None:
+            pats.append(re.compile(rf"(?<![\d.]){re.escape(f'{v:g}')}(?:\.0)?\s?V(?![a-z])", re.I))
+    for p in as_list(r.get("packages")):
+        pats.append(re.compile(re.escape(str(p)), re.I))
+    return pats
+
+
+def num(x):
+    try:
+        return float(str(x).replace("–", "-").replace("−", "-"))
+    except (TypeError, ValueError):
+        return None
+
+
+def has_spec_table(page):
+    """MIN·TYP·MAX 머리글이 있는 사양 표가 있는 쪽인지"""
+    return bool(_headers(_lines(page.get_text("words"))))
+
+
+PKG_CODE = re.compile(r"^[A-Z]{1,4}$")
+PKG_STOP = {"UNIT", "PCB", "EVM", "MIN", "MAX", "TYP", "NOM", "PINS", "PIN"}
+
+
+def _pkg_headers(lines):
+    """[(y, {패키지 코드: x중심})] — 열 정보 표('THERMAL METRIC' 줄) 근처에서 패키지 코드가 늘어선 줄"""
+    hs = []
+    for i, (_, ws) in enumerate(lines):
+        if "THERMAL METRIC" not in " ".join(w[4] for w in ws).upper():
+            continue
+        for y, cand in lines[max(0, i - 2):i + 3]:
+            cols = {w[4]: (w[0] + w[2]) / 2 for w in cand if PKG_CODE.match(w[4]) and w[4] not in PKG_STOP}
+            if cols:
+                hs.append((y, cols))
+                break
+    return hs
+
+
+def tagged_lines(page, packages=False):
+    """[[(단어, 열 또는 None), ...], ...] — 줄마다 왼쪽부터. 단어는 get_text("words")의 튜플(x0, y0, x1, y1, 글자, ...)
+    packages: 열 정보 표의 숫자에 MIN·TYP·MAX 대신 패키지 열(DBV 등)을 붙임"""
+    lines = _lines(page.get_text("words"))
+    heads = _headers(lines)
+    if packages:
+        heads = sorted(heads + _pkg_headers(lines), key=lambda h: h[0])
+    foot = page.rect.height * 0.93   # 쪽 아래 머리말·저작권 줄(연도 숫자)에는 표시하지 않음
+    out = []
+    for y, ws in lines:
+        h = None if y > foot else next((cols for hy, cols in reversed(heads) if hy < y - 1), None)
+        if packages and any(w[4].upper() in ("PINS", "PIN") for w in ws):
+            h = None   # 열 정보 표의 핀 수 줄(5 PINS)은 값이 아님 — 패키지 표시를 붙이면 RθJA로 읽힘
+        out.append([(w, _column((w[0] + w[2]) / 2, h) if h and NUM.match(w[4]) else None) for w in ws])
+    return out
+
+
+def annotate_page(page, packages=False):
+    """표 숫자에 [MIN]·[TYP]·[MAX] 표시(packages면 열 정보 표에 [DBV] 같은 패키지 표시도)를 붙인 쪽 텍스트"""
+    return "\n".join(" ".join(f"{w[4]}[{c}]" if c else w[4] for w, c in line) for line in tagged_lines(page, packages))
+
+
+PKG_TAGGED = re.compile(r"(\d+(?:\.\d+)?)\[([A-Z]{1,4})\]")
+
+
+def fix_packages(spec, tagged_text):
+    """rtheta_ja 행의 packages를 근거 텍스트의 패키지 열 표시대로 바로잡음. 반환: (고친 사양, 고친 내역)
+    'junction-to-ambient' 줄에서 값 v가 한 패키지 열에만 있으면 그 패키지로 함. LLM이 빈칸(지운 값, N/A)을 건너뛰고
+    옆 열 값을 앞 패키지에 붙이는 오류를 고치려는 것.
+    RθJA 줄이 하나뿐인 표(보드 구분 없음)는 LLM이 빠뜨린 패키지 값도 JEDEC 행으로 채움. 줄이 둘 이상이면(EVM·JEDEC)
+    어느 줄이 어느 보드인지 코드로 알 수 없어 채우지 않음.
+    근거에 패키지 열 표시가 붙은 열 정보 표가 있는데 값이 RθJA 줄 어디에도 없으면 그 행은 버림(지운 칸에 핀 수 20 등을
+    지어내는 오류)"""
+    where, n_lines, on_line = {}, 0, set()
+    has_table = any(m.group(2) not in COLS for m in PKG_TAGGED.finditer(tagged_text))
+    for l in tagged_text.splitlines():
+        if "junction-to-ambient" not in l.lower():
+            continue
+        n_lines += bool(PKG_TAGGED.search(l))
+        on_line |= {num(x) for x in re.findall(r"(?<![\w.])\d+(?:\.\d+)?", l)}
+        for m in PKG_TAGGED.finditer(l):
+            if m.group(2) not in COLS:
+                where.setdefault(float(m.group(1)), set()).add(m.group(2))
+    rs = spec.get("rtheta_ja") if isinstance(spec, dict) else None
+    if rs is None or not (where or has_table):
+        return spec, []
+    fixed, log = [], []
+    for r in ([rs] if isinstance(rs, dict) else rs if isinstance(rs, list) else []):
+        if not isinstance(r, dict):
+            continue
+        r = dict(r)
+        v = num(r.get("typ") if r.get("typ") is not None else r.get("max"))
+        if has_table and v not in on_line:
+            log.append(f"rtheta_ja {v}: RθJA 줄에 없는 값 → 버림")
+            continue
+        codes = where.get(v)
+        if codes and len(codes) == 1 and r.get("packages") != list(codes):
+            log.append(f"rtheta_ja {r.get('typ')}: 패키지 {r.get('packages')} → {sorted(codes)}")
+            r["packages"] = sorted(codes)
+        fixed.append(r)
+    if n_lines == 1:
+        have = {num(r.get("typ")) for r in fixed}
+        for v, codes in where.items():
+            if v not in have and len(codes) == 1:
+                fixed.append({"packages": sorted(codes), "board": "JEDEC", "typ": v})
+                log.append(f"rtheta_ja {v}: 빠진 행 채움 {sorted(codes)}")
+    return {**spec, "rtheta_ja": fixed}, log

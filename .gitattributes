@@ -1,0 +1,6 @@
+# 줄 끝 변환 없이 그대로 저장 (CSV·JSON은 결과 파일이라 바이트 그대로 유지)
+* -text
+*.sqlite binary
+*.npy binary
+*.pdf binary
+*.png binary

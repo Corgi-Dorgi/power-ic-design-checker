@@ -1,0 +1,68 @@
+﻿번호,유형,질문,답변
+1,단순,TPS54331 스위칭 주파수 일반값은?,"TPS54331의 스위칭 주파수(Typical Switching Frequency)는 570 kHz입니다.  
+테스트 조건: VIN = 12V, IO = 2A  
+이 값은 데이터시트의 ""Electrical Characteristics"" 표(예: 6페이지, Switching Frequency 항목)에서 확인할 수 있습니다."
+2,단순,TPS7A47 1 A에서 드롭아웃 최대값은?,"TPS7A47의 드롭아웃 전압(dropout voltage) 최대값은 다음과 같습니다.
+
+- 값: **300 mV**
+- 조건: **I_OUT = 1 A, V_OUT = 5 V**
+- 데이터시트 위치: **Electrical Characteristics 표, 페이지 6**
+
+데이터시트의 ""Dropout Voltage"" 항목을 참고하시면, I_OUT = 1 A에서 최대값(Max)은 300 mV로 명시되어 있습니다."
+3,조건부,LP5907 250 mA 드롭아웃 최대값은? (SOT-23 패키지),"Texas Instruments의 LP5907 데이터시트에 따르면, SOT-23 패키지(3핀, DBV)에서 드롭아웃 전압(Dropout Voltage)의 최대값은 다음과 같습니다.
+
+- 출력 전류 250 mA, VOUT = 3.3V, VIN = VOUT(nom) + 0.3V 조건에서  
+- 최대 드롭아웃 전압: **250 mV**
+
+이 값은 데이터시트의 ""Electrical Characteristics"" 표(예: 7페이지, Table 6.5)에서 확인할 수 있습니다.
+
+**요약:**  
+- 최대 드롭아웃 전압: 250 mV  
+- 조건: IOUT = 250 mA, VOUT = 3.3V, SOT-23(3핀, DBV)  
+- 데이터시트 Table 6.5 (7페이지 기준)"
+4,조건부,"TLV755P 출력 0.9 V, 500 mA에서 드롭아웃 최대값은?","TLV755P 데이터시트에 따르면, 출력 전압 0.9V, 출력 전류 500mA 조건에서 드롭아웃 전압(Dropout Voltage, VDO)의 최대값은 350 mV입니다.
+
+- 값: 350 mV (최대)
+- 조건: IOUT = 500 mA, VOUT = 0.9 V
+- 데이터시트 표: ""Electrical Characteristics"" 표, 보통 6페이지 (Table 6.5)
+
+참고: ""Dropout Voltage"" 항목에서 확인할 수 있습니다."
+5,조건부,TPS62130 대기 전류 최대값은? (-40~85°C),"TPS62130의 대기 전류(Quiescent Current, IQ) 최대값은 다음과 같습니다.
+
+- 값: 22 μA (최대)
+- 조건: VIN = 12V, VOUT = 3.3V, IOUT = 0A, EN = High, -40°C ≤ TJ ≤ 85°C
+- 데이터시트 위치: ""Electrical Characteristics"" 표, 페이지 6
+
+참고: ""Quiescent current into VIN pin"" 항목을 참고하였습니다."
+6,조건 누락,LP5907 250 mA 드롭아웃 최대값은?,"Texas Instruments의 LP5907 LDO 레귤레이터의 드롭아웃 전압(dropout voltage) 최대값은 다음과 같습니다.
+
+- 출력 전압: 3.3V 버전 기준  
+- 출력 전류: 250 mA  
+- 드롭아웃 전압 최대값: 250 mV  
+- 테스트 조건: VOUT = 3.3V, IOUT = 250 mA  
+- 데이터시트 위치: ""Electrical Characteristics"" 표, 페이지 5 (Rev. S, June 2020 기준)
+
+즉, LP5907의 드롭아웃 전압 최대값은 250 mV @ 250 mA입니다."
+7,함정,TPS7A47 출력 노이즈는?,"TPS7A47의 출력 노이즈(출력 전압 노이즈)는 다음과 같습니다:
+
+- Typical: 3.8 μV RMS (10 Hz ~ 100 kHz 대역)
+- Test Conditions: VOUT = 3.3 V, IOUT = 1 A, COUT = 10 μF, CNR = 10 nF
+- Datasheet Reference: ""Electrical Characteristics"" 표, 페이지 6 (Table 6.5)
+
+추가로, 100 Hz ~ 100 kHz 대역에서는 typical 3.0 μV RMS입니다.  
+(동일 표, ""Output Noise Voltage"" 항목 참고)"
+8,함정,TPS562200 최대 출력 전류는?,"TPS562200의 최대 출력 전류는 2A입니다.  
+이 값은 데이터시트의 ""Features"" 섹션(1페이지)과 ""Description""에서 확인할 수 있습니다.  
+테스트 조건: VIN = 12V, VOUT = 1.05V, TA = 25°C에서 연속 출력 전류 2A를 지원합니다."
+9,문서에 없음,TPS62130 방사선 내성(TID)은?,"Texas Instruments의 TPS62130은 일반적으로 산업 및 상업용 DC-DC 스텝다운 컨버터로, 방사선 내성(Radiation Tolerance, TID: Total Ionizing Dose)에 대한 명시는 공식 데이터시트에 포함되어 있지 않습니다.
+
+TPS62130 데이터시트(예: SLVSAG7J – 2023년 8월, 1~36페이지)에는 TID 또는 방사선 내성 관련 사양, 테스트 조건, 수치가 기재되어 있지 않습니다.  
+이 제품은 우주항공, 군사용 등 방사선 환경을 위한 특수 방사선 내성(Rad-Hard) 부품이 아니며, 해당 용도로 사용 시 적합하지 않습니다.
+
+**참고:**  
+- 데이터시트 내 ""Absolute Maximum Ratings"" 또는 ""Recommended Operating Conditions"" 섹션에도 방사선 관련 정보 없음.
+- 방사선 내성이 필요한 경우, TI의 ""Space-Grade"" 또는 ""Radiation-Hardened"" 제품군을 별도로 확인해야 합니다.
+
+**결론:**  
+TPS62130의 TID(방사선 내성) 값은 데이터시트에 명시되어 있지 않습니다.  
+(출처: TPS62130 데이터시트, 전체)"

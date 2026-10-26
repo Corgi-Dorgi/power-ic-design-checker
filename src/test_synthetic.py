@@ -1,0 +1,110 @@
+"""가상 부품·문항 생성 검사. virtual_parts.py, make_questions.py를 실행한 뒤 돌림"""
+import copy
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "docs" / "사전테스트" / "판정파일럿"))
+from judge import as_rows, judge, num, sane  # noqa: E402
+from pilot_data import SPEC  # noqa: E402
+
+from leakage import mixing  # noqa: E402
+from make_questions import MAX_PER_PKG, limits, load_parts, mid_band, near_edge  # noqa: E402
+from virtual_parts import MIN_DIFF, OUT, values  # noqa: E402
+
+SPECS = json.loads((OUT / "virtual_specs.json").read_text(encoding="utf-8"))
+REPORT = json.loads((OUT / "virtual_report.json").read_text(encoding="utf-8"))
+QS = json.loads((ROOT / "data" / "questions.json").read_text(encoding="utf-8"))
+
+
+def test_pdf_checks_pass():
+    for name, rep in REPORT.items():
+        assert rep["문제"] == [], (name, rep["문제"])
+        assert rep["부품 번호 바꾼 곳"] > 50, name
+        assert (OUT / f"{SPECS[name]['doc']}.pdf").exists(), name
+
+
+def test_values_changed_consistently():
+    for name, s in SPECS.items():
+        orig = SPEC[s["origin"]]["rows"]
+        for key, f in s["factors"].items():
+            old, new = values(as_rows(orig[key])), values(as_rows(s["rows"][key]))
+            assert not (old & new), (name, key)                                  # 원래 값과 겹치지 않음
+            if key in s["deleted"]:                                                 # 행이 빠져 순서가 안 맞음
+                continue
+            for r0, r1 in zip(as_rows(orig[key]), as_rows(s["rows"][key])):
+                for c in ("min", "typ", "max"):
+                    if c in r1:
+                        assert abs(r1[c] - r0[c]) / r0[c] >= MIN_DIFF, (name, key, r0, r1)
+        for key, rs in s["rows"].items():
+            for r in as_rows(rs):
+                assert key == "package_names" or sane(key, r), (name, key, r)       # min ≤ typ ≤ max, 범위
+        if s["kind"] == "값변경":
+            assert {k: len(v) for k, v in s["rows"].items()} == {k: len(v) for k, v in orig.items()}, name
+
+
+def test_order_kept():
+    # 같은 배율이라 드롭아웃의 온도 행 순서(85°C 행 ≤ 125°C 행)가 유지되는지 — TLV755P 사본
+    for name, s in SPECS.items():
+        if s["origin"] != "TLV755P":
+            continue
+        rs = s["rows"]["vdo"]
+        for r85 in rs:
+            if r85.get("tj_max_C") != 85 or "max" not in r85:
+                continue
+            r125 = next(r for r in rs if r.get("tj_max_C") == 125 and r["vout_min"] == r85["vout_min"]
+                        and r.get("packages") == r85.get("packages"))
+            assert r85["max"] <= r125["max"], (name, r85, r125)
+
+
+def test_deleted_copies():
+    for name, s in SPECS.items():
+        if s["kind"] != "값삭제":
+            continue
+        for key, vals in s["deleted"].items():
+            assert not (values(as_rows(s["rows"].get(key))) & {float(v) for v in vals}), name
+        qs = [q for q in QS if q["part"] == name]
+        assert qs and all(q["gold"]["판정"] == "판정 불가" for q in qs), name
+        assert all(set(q["gold"]["없는값"]) <= set(s["deleted"]) for q in qs), name
+
+
+def test_questions():
+    parts = load_parts()
+    assert max(Counter((q["part"], q["pkg"]) for q in QS).values()) <= MAX_PER_PKG
+    for q in QS:
+        p = parts[q["part"]]
+        cond = {"type": p["type"], "part": q["part"], "pkg": q["pkg"], **q["cond"]}
+        ans = judge(p["rows"], cond)
+        for k, v in q["gold"].items():
+            assert ans[k] == v, (q["id"], k)                                       # 저장한 정답 = 판정 엔진
+        lim = limits(p["rows"], cond)
+        assert not near_edge(cond, ans, lim), q["id"]                              # 기준선 ±2% 밖
+        if q["gold"]["판정"] == "경계":
+            assert mid_band(ans, q["gold"]["경계항목"][0], lim), q["id"]
+    kinds = Counter(q["kind"] for q in QS)
+    assert kinds["공개 원본"] and kinds["가상 값변경"] and kinds["가상 값삭제"]
+
+
+def test_leakage():
+    for name, s in SPECS.items():                                                  # 촘촘한 TLV755P 드롭아웃 표 포함
+        o = SPEC[s["origin"]]["rows"]
+        assert mixing(s, s["rows"])["혼입률"] == 0, name
+        if s["kind"] == "값변경":
+            assert mixing(s, o)["혼입률"] == 1, name                                 # 원본 행을 그대로 뽑으면 전부 원래 값
+    s = SPECS["HL5927"]
+    assert mixing(s, s["rows"])["혼입률"] == 0
+    assert mixing(s, SPEC["LP5907"]["rows"])["혼입률"] == 1
+    half = copy.deepcopy(s["rows"])
+    half["vdo"] = SPEC["LP5907"]["rows"]["vdo"]                                    # 드롭아웃만 원래 값
+    m = mixing(s, half)
+    assert m["원래 값"] == len([1 for r in half["vdo"] for c in ("min", "typ", "max") if num(r.get(c)) is not None])
+    assert 0 < m["혼입률"] < 1
+
+
+if __name__ == "__main__":
+    for f in [test_pdf_checks_pass, test_values_changed_consistently, test_order_kept, test_deleted_copies,
+              test_questions, test_leakage]:
+        f()
+    print("모든 테스트 통과")

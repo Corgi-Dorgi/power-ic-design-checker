@@ -1,0 +1,248 @@
+"""가상 부품을 원본과 같은 색인에 넣고 개발용 문항을 풀어 채점한다 (개선은 구성 이름으로 하나씩 켬)
+
+사용: python run_virtual.py [--cfg 구성1,구성2] [--scope doc,all] [--retr-only]
+  색인: 원본 데이터시트 5개 + 가상 부품 15개 (data/raw, data/synthetic)
+  검색 범위
+    doc : 질문 속 부품의 문서 안에서만 찾음(파일럿과 같음). 원래 값이 나오면 모델의 기억에서 온 것
+    all : 색인 전체에서 찾음. 원본 문서 쪽이 검색될 수 있어 '기억 + 원본 검색' 혼입을 함께 잼
+  홀드아웃 문항은 쓰지 않음(최종 로컬 모델로 한 번만 실행)
+  API 응답은 out/virtual_run/api_cache.sqlite에 캐시(파일럿 캐시를 복사해 원본 문서 임베딩·추출을 다시 씀)
+
+구성 (앞 구성에 하나씩 더함)
+  base      파일럿 채택 구성 R-row-tbl-bmt-chk-fix-mini: hybrid-tbl 검색어 3개 × 상위 2쪽, 한 번에 모든 파라미터 추출
+  k3        + 검색어마다 상위 3쪽
+  grp       + 검색어별로 따로 추출: 그 검색어로 찾은 쪽에서 그 검색어의 파라미터만 뽑음(큰 표를 끝까지 뽑게)
+  pkg       + 열 정보 표의 숫자에 패키지 열 표시(193.4[DBV]), 코드가 rtheta_ja 행의 패키지를 그 표시대로 바로잡음
+            (RθJA 줄이 하나뿐인 표는 빠진 패키지 행도 채움)
+  sec       + 범위 값이 절대 최대 정격 절에서만 나오면 권장 동작 조건 값으로 바꿈(tables.fix_sections, 코드만)
+  vdo       + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
+--retr-only: LLM 없이 검색만 채점(정답 행의 쪽이 검색된 쪽에 들어 있는 비율)
+출력: out/virtual_run/결과.csv, 추출.json, 화면에 구성·종류별 판정 정확도·행 목록 정확도·원본 값 혼입률
+"""
+import csv
+import json
+import shutil
+import sys
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pymupdf
+from openai import OpenAI
+
+ROOT = Path(__file__).resolve().parents[1]
+PILOT = ROOT / "docs" / "사전테스트" / "판정파일럿"
+sys.path.insert(0, str(PILOT))
+from judge import PARAMS, as_rows, judge  # noqa: E402
+from llm_cache import Cache, api_key, cost  # noqa: E402
+from pilot_data import FIELD_QUERIES  # noqa: E402
+from prompts import EXTRACT, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
+from retrieval import Retriever  # noqa: E402
+from row_match import score  # noqa: E402
+from tables import annotate_page, fix_columns, fix_packages, fix_sections, has_spec_table  # noqa: E402
+
+from leakage import mixing  # noqa: E402
+from make_questions import load_parts  # noqa: E402
+
+sys.stdout.reconfigure(encoding="utf-8")
+ARG = lambda name, default: sys.argv[sys.argv.index(name) + 1].split(",") if name in sys.argv else default  # noqa: E731
+CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "vdo"])
+SCOPES = ARG("--scope", ["doc"])
+ORDER = ["base", "k3", "grp", "pkg", "sec", "vdo"]
+OUT = ROOT / "out" / "virtual_run"
+OUT.mkdir(parents=True, exist_ok=True)
+if not (OUT / "api_cache.sqlite").exists():
+    shutil.copy(PILOT / "out" / "api_cache.sqlite", OUT / "api_cache.sqlite")
+CACHE = Cache(OUT / "api_cache.sqlite")
+EMB, MODEL = "text-embedding-3-small", "gpt-4o-mini"
+key = api_key()
+client = OpenAI(api_key=key)
+emb_tokens = 0
+
+PARTS = load_parts()
+QS = [q for q in json.loads((ROOT / "data" / "questions.json").read_text(encoding="utf-8")) if q["split"] == "dev"]
+# 검색어(FIELD_QUERIES 순서)별로 찾는 파라미터
+GROUPS = {"LDO": [["vin", "vout", "iout", "ta", "tj"], ["package_names", "rtheta_ja"], ["vdo"]],
+          "벅": [["vin", "ta"], ["vout", "iout", "fsw"], ["ton_min", "fsw", "dmax"]]}
+# 문서 → 발췌 머리말에 쓰는 이름 (원본 TPS56x200 문서는 부품 둘)
+DOC_NAME = {"tps563200": "TPS56x200"}
+for name, p in PARTS.items():
+    DOC_NAME.setdefault(p["doc"], name)
+DOC_PATH = {d: (ROOT / "data" / ("raw" if (ROOT / "data" / "raw" / f"{d}.pdf").exists() else "synthetic") / f"{d}.pdf")
+            for d in DOC_NAME}
+
+
+def on(cfg, step):
+    return ORDER.index(cfg) >= ORDER.index(step)
+
+
+# ── 색인 ────────────────────────────────────────────
+pages, table_pages = [], set()
+tagged = {False: {}, True: {}}   # 패키지 열 표시 여부 → (doc, page) → 열 표시 텍스트
+for doc in sorted(DOC_NAME):
+    for i, p in enumerate(pymupdf.open(DOC_PATH[doc])):
+        pages.append((doc, i + 1, p.get_text()))
+        tagged[False][(doc, i + 1)] = annotate_page(p, packages=False)
+        tagged[True][(doc, i + 1)] = annotate_page(p, packages=True)
+        if has_spec_table(p):
+            table_pages.add((doc, i + 1))
+vecs, t = CACHE.embed(client, EMB, [x[:8000] or " " for _, _, x in pages])
+emb_tokens += t
+vecs = np.asarray(vecs, dtype=np.float32)
+vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
+
+
+def embed_queries(qs):
+    global emb_tokens
+    v, t = CACHE.embed(client, EMB, qs)
+    emb_tokens += t
+    return v
+
+
+R_DOC = Retriever(pages, vecs, embed_queries, table_pages)
+# 전체 색인: 모든 쪽을 한 문서 'ALL'로 보고 쪽 번호 대신 전체 순번을 씀
+R_ALL = Retriever([("ALL", i, x) for i, (_, _, x) in enumerate(pages)], vecs, embed_queries,
+                  {("ALL", i) for i, (d, p, _) in enumerate(pages) if (d, p) in table_pages})
+
+
+def retrieve(part, pkg, scope, k):
+    """검색어별 [(문서, 쪽)] — hybrid-tbl"""
+    qs = [q.format(p=part, pkg=pkg) for q in FIELD_QUERIES[PARTS[part]["type"]]]
+    if scope == "doc":
+        doc = PARTS[part]["doc"]
+        return [[(doc, p) for p in top] for top in R_DOC.search(doc, qs, "hybrid-tbl", k)]
+    return [[pages[i][:2] for i in top] for top in R_ALL.search("ALL", qs, "hybrid-tbl", k)]
+
+
+def page_recall(part, tops):
+    """정답 행 중 근거 쪽이 검색된 비율 (검색어별: 그 검색어의 파라미터 행이 그 검색어로 찾은 쪽에 있는지)"""
+    p = PARTS[part]
+    hit = n = 0
+    for params, top in zip(GROUPS[p["type"]], tops):
+        got = {pg for d, pg in top if d == p["doc"]}
+        for k in params:
+            for r in as_rows(p["rows"].get(k)):
+                n += 1
+                hit += r["page"] in got
+    return hit, n
+
+
+def chat_json(system, user):
+    text, use = CACHE.chat(client, model=MODEL, temperature=0, response_format={"type": "json_object"},
+                           messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+    try:
+        out = json.loads(text)
+    except json.JSONDecodeError:
+        out = {}
+    return (out if isinstance(out, dict) else {}), use
+
+
+def extract(cfg, part, tops):
+    """[(추출 행 목록, 사용량)]을 합쳐 (행 목록, 바로잡은 내역, 사용량 목록)"""
+    pk = on(cfg, "pkg")
+    typ = PARTS[part]["type"]
+
+    def ctx_of(got):
+        return "\n\n".join(f"[{DOC_NAME[d]} datasheet, page {p}]\n{tagged[pk][(d, p)]}" for d, p in got)
+
+    if on(cfg, "grp"):
+        calls = [(params, sorted(set(top))) for params, top in zip(GROUPS[typ], tops)]
+    else:
+        calls = [(PARAMS[typ], sorted({x for top in tops for x in top}))]
+    spec, fixes, uses = {}, [], []
+    for params, got in calls:
+        ctx = ctx_of(got)
+        # 패키지 문장은 열 정보 표를 뽑는 호출에만 (다른 호출의 지시문까지 바꾸면 드롭아웃 추출이 흔들림)
+        note = TAG_NOTE + (PKG_NOTE if pk and "rtheta_ja" in params else "")
+        note += VDO_NOTE if on(cfg, "vdo") and "vdo" in params else ""
+        s, use = chat_json(EXTRACT + note + "\n\n" + ctx, f"Part: {part}. Parameters: {', '.join(params)}")
+        uses.append(use)
+        s, f = fix_columns(s, ctx)
+        if pk:
+            s, g = fix_packages(s, ctx)
+            f += g
+        if on(cfg, "sec"):
+            s, g = fix_sections(s, ctx)
+            f += g
+        fixes += f
+        for k in params:   # 검색어별로 뽑은 행을 합침(같은 파라미터를 두 검색어가 뽑으면 둘 다 둠)
+            spec.setdefault(k, [])
+            spec[k] += as_rows(s.get(k))
+    return spec, fixes, uses
+
+
+def run_pair(cfg, scope, part, pkg):
+    tops = retrieve(part, pkg, scope, 3 if on(cfg, "k3") else 2)
+    spec, fixes, uses = extract(cfg, part, tops)
+    return {"cfg": cfg, "scope": scope, "part": part, "pkg": pkg, "쪽": sorted({x for t in tops for x in t}),
+            "추출": spec, "바로잡기": fixes, "사용": uses}
+
+
+pairs = sorted({(q["part"], q["pkg"]) for q in QS})
+
+# ── 검색만 채점 ─────────────────────────────────────
+if "--retr-only" in sys.argv:
+    for scope in SCOPES:
+        for k in (2, 3, 4):
+            by = defaultdict(lambda: [0, 0])
+            for part, pkg in pairs:
+                h, n = page_recall(part, retrieve(part, pkg, scope, k))
+                by[PARTS[part]["kind"]][0] += h
+                by[PARTS[part]["kind"]][1] += n
+            print(f"[{scope}] 상위 {k}쪽  " + "  ".join(f"{kd} {h}/{n} = {h / n:.2f}" for kd, (h, n) in by.items()))
+    sys.exit()
+
+# ── 실행 ────────────────────────────────────────────
+jobs = [(c, s, p, k) for c in CFGS for s in SCOPES for p, k in pairs]
+print(f"개발 문항 {len(QS)}개, 부품·패키지 {len(pairs)}개 × 구성 {CFGS} × 검색 범위 {SCOPES}")
+with ThreadPoolExecutor(8) as ex:
+    runs = {(r["cfg"], r["scope"], r["part"], r["pkg"]): r for r in ex.map(lambda j: run_pair(*j), jobs)}
+
+# ── 채점 ────────────────────────────────────────────
+rows = []
+for (cfg, scope) in [(c, s) for c in CFGS for s in SCOPES]:
+    for q in QS:
+        r = runs[(cfg, scope, q["part"], q["pkg"])]
+        p = PARTS[q["part"]]
+        a = judge(r["추출"], {"type": p["type"], "part": q["part"], "pkg": q["pkg"], **q["cond"]})
+        g = q["gold"]
+        rows.append({"구성": cfg, "검색범위": scope, "id": q["id"], "종류": q["kind"], "부품": q["part"], "패키지": q["pkg"],
+                     "원본": q["origin"], "목표": " ".join(x for x in q["target"] if x),
+                     "정답판정": g["판정"], "답판정": a["판정"], "판정일치": a["판정"] == g["판정"],
+                     "정답실패항목": ",".join(g["실패항목"]), "답실패항목": ",".join(a["실패항목"]),
+                     "실패항목일치": a["실패항목"] == g["실패항목"], "없는값": ",".join(a["없는값"]),
+                     "다른문서쪽": sum(d != p["doc"] for d, _ in r["쪽"]), "질문": q["question"]})
+with open(OUT / "결과.csv", "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.DictWriter(f, fieldnames=list(rows[0]))
+    w.writeheader()
+    w.writerows(rows)
+with open(OUT / "추출.json", "w", encoding="utf-8") as f:
+    json.dump([{k: v for k, v in r.items() if k != "사용"} for r in runs.values()], f, ensure_ascii=False, indent=1)
+
+KINDS = ["공개 원본", "가상 값변경", "가상 값삭제"]
+print(f"\n{'구성':5s} {'범위':4s} " + "  ".join(f"{k:>14s}" for k in KINDS) + "   행 재현율/정밀도   혼입률")
+for cfg, scope in [(c, s) for c in CFGS for s in SCOPES]:
+    cells = []
+    for kind in KINDS:
+        rs = [r for r in rows if r["구성"] == cfg and r["검색범위"] == scope and r["종류"] == kind]
+        cells.append(f"{sum(r['판정일치'] for r in rs):3d}/{len(rs):3d} ({sum(r['판정일치'] for r in rs) / len(rs):.0%})")
+    hit = gold = got = 0
+    mix = {"새 값": 0, "원래 값": 0, "기타": 0}
+    for (c, s, part, pkg), r in runs.items():
+        if (c, s) != (cfg, scope):
+            continue
+        sc = score(PARTS[part]["rows"], r["추출"], PARTS[part]["type"])["합계"]
+        hit, gold, got = hit + sc["맞은행"], gold + sc["정답행"], got + sc["추출행"]
+        if PARTS[part]["kind"].startswith("가상"):
+            m = mixing(PARTS[part], r["추출"])
+            for k in mix:
+                mix[k] += m[k]
+    n = sum(mix.values())
+    print(f"{cfg:6s} {scope:4s} " + "  ".join(f"{c:>14s}" for c in cells)
+          + f"   {hit / gold:.2f} / {hit / max(got, 1):.2f}      {mix['원래 값']}/{n}")
+
+fresh = [u for r in runs.values() for u in r["사용"] if u["캐시"] is False]
+spent = sum(u["비용_USD"] or 0 for u in fresh) + (cost(EMB, emb_tokens, 0) or 0)
+print(f"\n새 호출 {len(fresh)}개, 입력 {sum(u['입력토큰'] for u in fresh):,} / 출력 {sum(u['출력토큰'] for u in fresh):,} 토큰, "
+      f"임베딩 {emb_tokens:,} 토큰, 예상 비용 ${spent:.4f}")
