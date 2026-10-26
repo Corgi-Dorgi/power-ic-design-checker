@@ -17,7 +17,12 @@
   sec       + 범위 값이 절대 최대 정격 절에서만 나오면 권장 동작 조건 값으로 바꿈(tables.fix_sections, 코드만)
   vdo       + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
 --retr-only: LLM 없이 검색만 채점(정답 행의 쪽이 검색된 쪽에 들어 있는 비율)
-출력: out/virtual_run/결과.csv, 추출.json, 화면에 구성·종류별 판정 정확도·행 목록 정확도·원본 값 혼입률
+모델 (구성 단계와 따로 하나씩 바꿈)
+  --llm mini|q7|q14|...  추출 모델. mini = gpt-4o-mini(개발용 대역), 나머지는 Ollama 로컬 모델(LLMS)
+  --emb oa|bge           임베딩. oa = text-embedding-3-small(캐시), bge = Ollama bge-m3
+  로컬 모델은 http://localhost:11434 의 Ollama를 씀. 컨텍스트가 짧으면 발췌가 조용히 잘리므로
+  Ollama 서버를 OLLAMA_CONTEXT_LENGTH=12288 로 띄우고, 호출당 최대 입력+출력 토큰을 함께 보고함
+출력: out/virtual_run/결과.csv, 추출.json(로컬 모델은 결과_q14-oa.csv처럼 모델 이름을 붙임), 화면에 구성·종류별 판정 정확도·행 목록 정확도·원본 값 혼입률
 """
 import csv
 import json
@@ -55,9 +60,15 @@ OUT.mkdir(parents=True, exist_ok=True)
 if not (OUT / "api_cache.sqlite").exists():
     shutil.copy(PILOT / "out" / "api_cache.sqlite", OUT / "api_cache.sqlite")
 CACHE = Cache(OUT / "api_cache.sqlite")
-EMB, MODEL = "text-embedding-3-small", "gpt-4o-mini"
-key = api_key()
-client = OpenAI(api_key=key)
+# 이름 → (모델, 로컬 여부)
+LLMS = {"mini": ("gpt-4o-mini", False), "q7": ("qwen2.5:7b", True), "q14": ("qwen2.5:14b", True)}
+EMBS = {"oa": ("text-embedding-3-small", False), "bge": ("bge-m3", True)}
+LLM_NAME, EMB_NAME = ARG("--llm", ["mini"])[0], ARG("--emb", ["oa"])[0]
+(MODEL, llm_local), (EMB, emb_local) = LLMS[LLM_NAME], EMBS[EMB_NAME]
+NUM_CTX = 12288   # Ollama 서버의 OLLAMA_CONTEXT_LENGTH
+local = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama") if llm_local or emb_local else None
+remote = None if llm_local and emb_local else OpenAI(api_key=api_key())
+client, emb_client = (local if llm_local else remote), (local if emb_local else remote)
 emb_tokens = 0
 
 PARTS = load_parts()
@@ -87,7 +98,7 @@ for doc in sorted(DOC_NAME):
         tagged[True][(doc, i + 1)] = annotate_page(p, packages=True)
         if has_spec_table(p):
             table_pages.add((doc, i + 1))
-vecs, t = CACHE.embed(client, EMB, [x[:8000] or " " for _, _, x in pages])
+vecs, t = CACHE.embed(emb_client, EMB, [x[:8000] or " " for _, _, x in pages])
 emb_tokens += t
 vecs = np.asarray(vecs, dtype=np.float32)
 vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
@@ -95,7 +106,7 @@ vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
 
 def embed_queries(qs):
     global emb_tokens
-    v, t = CACHE.embed(client, EMB, qs)
+    v, t = CACHE.embed(emb_client, EMB, qs)
     emb_tokens += t
     return v
 
@@ -195,6 +206,7 @@ if "--retr-only" in sys.argv:
 
 # ── 실행 ────────────────────────────────────────────
 jobs = [(c, s, p, k) for c in CFGS for s in SCOPES for p, k in pairs]
+print(f"모델 {MODEL} / 임베딩 {EMB}")
 print(f"개발 문항 {len(QS)}개, 부품·패키지 {len(pairs)}개 × 구성 {CFGS} × 검색 범위 {SCOPES}")
 with ThreadPoolExecutor(8) as ex:
     runs = {(r["cfg"], r["scope"], r["part"], r["pkg"]): r for r in ex.map(lambda j: run_pair(*j), jobs)}
@@ -207,17 +219,18 @@ for (cfg, scope) in [(c, s) for c in CFGS for s in SCOPES]:
         p = PARTS[q["part"]]
         a = judge(r["추출"], {"type": p["type"], "part": q["part"], "pkg": q["pkg"], **q["cond"]})
         g = q["gold"]
-        rows.append({"구성": cfg, "검색범위": scope, "id": q["id"], "종류": q["kind"], "부품": q["part"], "패키지": q["pkg"],
+        rows.append({"구성": cfg, "모델": f"{LLM_NAME}/{EMB_NAME}", "검색범위": scope, "id": q["id"], "종류": q["kind"], "부품": q["part"], "패키지": q["pkg"],
                      "원본": q["origin"], "목표": " ".join(x for x in q["target"] if x),
                      "정답판정": g["판정"], "답판정": a["판정"], "판정일치": a["판정"] == g["판정"],
                      "정답실패항목": ",".join(g["실패항목"]), "답실패항목": ",".join(a["실패항목"]),
                      "실패항목일치": a["실패항목"] == g["실패항목"], "없는값": ",".join(a["없는값"]),
                      "다른문서쪽": sum(d != p["doc"] for d, _ in r["쪽"]), "질문": q["question"]})
-with open(OUT / "결과.csv", "w", newline="", encoding="utf-8-sig") as f:
+TAG = "" if (LLM_NAME, EMB_NAME) == ("mini", "oa") else f"_{LLM_NAME}-{EMB_NAME}"   # 개발용 대역 결과를 덮지 않음
+with open(OUT / f"결과{TAG}.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
     w.writerows(rows)
-with open(OUT / "추출.json", "w", encoding="utf-8") as f:
+with open(OUT / f"추출{TAG}.json", "w", encoding="utf-8") as f:
     json.dump([{k: v for k, v in r.items() if k != "사용"} for r in runs.values()], f, ensure_ascii=False, indent=1)
 
 KINDS = ["공개 원본", "가상 값변경", "가상 값삭제"]
@@ -243,6 +256,7 @@ for cfg, scope in [(c, s) for c in CFGS for s in SCOPES]:
           + f"   {hit / gold:.2f} / {hit / max(got, 1):.2f}      {mix['원래 값']}/{n}")
 
 fresh = [u for r in runs.values() for u in r["사용"] if u["캐시"] is False]
-spent = sum(u["비용_USD"] or 0 for u in fresh) + (cost(EMB, emb_tokens, 0) or 0)
+spent = sum(u["비용_USD"] or 0 for u in fresh) + (cost(EMB, emb_tokens, 0) or 0)   # 로컬 모델은 비용 0
+peak = max(u["입력토큰"] + u["출력토큰"] for r in runs.values() for u in r["사용"])
 print(f"\n새 호출 {len(fresh)}개, 입력 {sum(u['입력토큰'] for u in fresh):,} / 출력 {sum(u['출력토큰'] for u in fresh):,} 토큰, "
-      f"임베딩 {emb_tokens:,} 토큰, 예상 비용 ${spent:.4f}")
+      f"임베딩 {emb_tokens:,} 토큰, 예상 비용 ${spent:.4f}" + (f", 호출당 최대 입력+출력 {peak:,} / 컨텍스트 {NUM_CTX:,} 토큰" if llm_local else ""))
