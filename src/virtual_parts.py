@@ -28,7 +28,7 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "docs" / "사전테스트" / "판정파일럿"))
 from judge import as_rows, num, sane  # noqa: E402
-from pilot_data import SPEC  # noqa: E402
+from parts import ALL_SPEC as SPEC  # noqa: E402  (공개 원본 12개)
 from tables import COL, NUM, tagged_lines  # noqa: E402
 
 RAW = ROOT / "data" / "raw"

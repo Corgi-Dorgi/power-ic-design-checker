@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "docs" / "사전테스트" / "판정파일럿"))
 from judge import as_rows, judge, num, sane  # noqa: E402
-from pilot_data import SPEC  # noqa: E402
+from parts import ALL_SPEC as SPEC  # noqa: E402  (공개 원본 12개)
 
 from leakage import mixing  # noqa: E402
 from make_questions import MAX_PER_PKG, limits, load_parts, mid_band, near_edge  # noqa: E402
@@ -24,6 +24,25 @@ def test_pdf_checks_pass():
         assert rep["문제"] == [], (name, rep["문제"])
         assert rep["부품 번호 바꾼 곳"] > 50, name
         assert (OUT / f"{SPECS[name]['doc']}.pdf").exists(), name
+
+
+def test_public_gold_on_page():
+    """공개 원본 정답 행의 값이 적어 둔 쪽에 실제로 있는지 (단위를 바꿔 적은 값은 ×1000, ÷1000도 봄). 손으로 옮긴 정답 검사"""
+    import re
+
+    import pymupdf
+    for part, s in SPEC.items():
+        doc = pymupdf.open(ROOT / "data" / "raw" / f"{s['doc']}.pdf")
+        for key, rs in s["rows"].items():
+            for r in as_rows(rs):
+                assert key == "package_names" or sane(key, r), (part, key, r)
+                text = doc[r["page"] - 1].get_text().replace("–", "-").replace("−", "-")
+                nums = {float(x) for x in re.findall(r"\d+(?:\.\d+)?", text)}
+                for c in ("min", "typ", "max"):
+                    if c in r:
+                        v = abs(r[c])
+                        assert any(abs(v * k - n) < 1e-6 * max(1, n) for n in nums for k in (1, 1000, 0.001)), \
+                            (part, key, c, v, r["page"])
 
 
 def test_values_changed_consistently():

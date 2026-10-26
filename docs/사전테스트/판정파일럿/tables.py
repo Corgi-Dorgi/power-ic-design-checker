@@ -271,3 +271,67 @@ def fix_packages(spec, tagged_text):
                 fixed.append({"packages": sorted(codes), "board": "JEDEC", "typ": v})
                 log.append(f"rtheta_ja {v}: 빠진 행 채움 {sorted(codes)}")
     return {**spec, "rtheta_ja": fixed}, log
+
+
+NUM_ANY = re.compile(r"(?<![\w.])\d+(?:\.\d+)?")
+SCALES = (1, 1000, 0.001)   # 단위를 바꿔 적은 값(250 mA → 0.25 A, 2.1 MHz → 2100 kHz)
+
+
+def ground_values(spec, tagged_text):
+    """근거 확인: 행의 min/typ/max가 근거 텍스트에 숫자로 없으면 그 칸을 지우고, 값이 하나도 안 남은 행은 버림.
+    반환: (고친 사양, 고친 내역). LLM이 근거에 없는 값을 지어내는 오류(LP2985 드롭아웃 표 쪽이 검색되지 않았는데
+    '1 A에서 200/250 mV' 행을 만듦)를 막으려는 것"""
+    nums = {float(x) for x in NUM_ANY.findall(tagged_text)}
+    if not isinstance(spec, dict):
+        return spec, []
+    out, log = {}, []
+    for key, rs in spec.items():
+        if key == "package_names" or not isinstance(rs, (list, dict)):
+            out[key] = rs
+            continue
+        kept = []
+        for r in as_rows(rs):
+            r = dict(r)
+            for c in ("min", "typ", "max"):
+                v = num(r.get(c))
+                if v is not None and not any(abs(abs(v) * k - n) <= 1e-6 * max(1.0, n) for n in nums for k in SCALES):
+                    log.append(f"{key} {c} {v}: 근거에 없는 값 → 지움")
+                    r[c] = None
+            if any(num(r.get(c)) is not None for c in ("min", "typ", "max")):
+                kept.append(r)
+            else:
+                log.append(f"{key}: 값이 남지 않은 행 버림")
+        out[key] = kept
+    return out, log
+
+
+ROW_PKG = re.compile(r"\b([A-Z][A-Z0-9]{1,4}) package\b")   # 'RNX package', 'DDA package' (복수 'packages' 목록은 제외)
+
+
+def fix_row_packages(spec, tagged_text):
+    """행 패키지 복원: 패키지가 없는 행의 열 표시 값이 모두 한 줄에 있고, 그 줄에 'XXX package'가 하나만 적혀 있으면
+    그 패키지를 채움. 반환: (고친 사양, 고친 내역). LMR33630 'tON-MIN … RNX package 68[NOM] 80[MAX]'에서 LLM이
+    패키지 조건을 빠뜨려 RNX에 DDA 값(108 ns)까지 쓰던 오류를 막으려는 것"""
+    lines = tagged_text.splitlines()
+    tags = [{round(num(m.group(1)), 6) for m in TAGGED.finditer(l)} for l in lines]
+    if not isinstance(spec, dict):
+        return spec, []
+    out, log = dict(spec), []
+    for key, rs in spec.items():
+        if key not in KEYWORDS or not isinstance(rs, (list, dict)):
+            continue
+        anchors = [i for i, l in enumerate(lines) if any(k in l.lower() for k in KEYWORDS[key])]
+        fixed = []
+        for r in as_rows(rs):
+            r = dict(r)
+            vals = {num(r.get(c)) for c in ("min", "typ", "max")} - {None}
+            if not as_list(r.get("packages")) and vals and anchors:
+                hit = [i for i, t in enumerate(tags) if min(abs(i - a) for a in anchors) <= NEAR
+                       and any({round(v * k, 6) for v in vals} <= t for k in SCALES)]   # 표는 MHz, 행은 kHz일 수 있음
+                codes = {m.group(1) for i in hit for m in ROW_PKG.finditer(lines[i])}
+                if len(hit) == 1 and len(codes) == 1:
+                    r["packages"] = sorted(codes)
+                    log.append(f"{key} {sorted(vals)}: 패키지 없음 → {sorted(codes)}")
+            fixed.append(r)
+        out[key] = fixed
+    return out, log

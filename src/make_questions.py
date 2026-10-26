@@ -17,14 +17,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "docs" / "사전테스트" / "판정파일럿"))
 from judge import as_rows, judge, num, pick, pkg_aliases, rows  # noqa: E402
-from pilot_data import SPEC  # noqa: E402
+from parts import ALL_SPEC as SPEC, BUCK_PKG  # noqa: E402
 
 SYN = ROOT / "data" / "synthetic"
 OUT = ROOT / "data" / "questions.json"
 MAX_PER_PKG, EDGE, HOLDOUT = 4, 0.02, 0.2
 
-# 벅은 정답 행 목록에 패키지 표가 없음 → 원본 부품별 패키지(코드, 이름)
-BUCK_PKG = {"TPS54331": [("D", "SOIC-8")], "TPS562200": [("DDC", "SOT-23-6")]}
 
 TARGETS = {
     "LDO": [("적합", None), ("경계", "드롭아웃"), ("경계", "열"), ("부적합", "드롭아웃"), ("부적합", "열"),
@@ -55,8 +53,9 @@ def packages(name, part):
                 if str(r.get("board", "JEDEC")).upper() == "JEDEC"} - \
                {p for r in rs["rtheta_ja"] for p in r.get("packages", []) if str(r.get("board", "JEDEC")).upper() == "JEDEC"}
         return [(p, names.get(p)) for p in sorted(gone)]
-    return [(p, names.get(p)) for r in rs["rtheta_ja"] if str(r.get("board", "JEDEC")).upper() == "JEDEC"
-            for p in r.get("packages", [])]
+    # 같은 패키지의 JEDEC 행이 여럿일 수 있음(LP2985·TPS736 신형/구형 실리콘) → 한 번만
+    return list(dict.fromkeys((p, names.get(p)) for r in rs["rtheta_ja"]
+                              if str(r.get("board", "JEDEC")).upper() == "JEDEC" for p in r.get("packages", [])))
 
 
 def limits(spec, cond):
@@ -209,9 +208,9 @@ def text(name, pkg, pkg_name, c):
 
 
 def main(seed=7):
-    rng = random.Random(seed)
     parts, qs, short = load_parts(), [], []
     for name, part in parts.items():
+        rng = random.Random(f"{seed}:{name}")   # 부품마다 따로: 부품을 더해도 다른 부품의 문항이 바뀌지 않음
         deleted = part["deleted"]
         for pkg, pkg_name in packages(name, part):
             if deleted:   # 값을 지운 사본: 판정 불가 문항 2개 (지운 값 말고는 실패가 없는 조건)
