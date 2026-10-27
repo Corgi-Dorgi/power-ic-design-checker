@@ -176,6 +176,17 @@ def test_fix_milliamps():
     assert fix_milliamps({"iout": [{"max": 3}]}, text)[1] == []                   # 이미 A면 그대로
 
 
+def test_fix_dropout_vout():
+    from tables import fix_dropout_vout
+    text = "VDO Dropout voltage 0.6 V ≤ VOUT < 0.8 V, IOUT = 500 mA 1100[TYP] 1300[MAX] mV\n3.3 V ≤ VOUT < 5.0 V 250[TYP]\n"
+    fixed, log = fix_dropout_vout({"vdo": [{"vout_min": 600, "vout_max": 800, "max": 1300},
+                                           {"vout_min": 3300, "vout_max": 5000, "typ": 250}]}, text)
+    assert fixed["vdo"][0]["vout_min"] == 0.6 and fixed["vdo"][0]["vout_max"] == 0.8 and fixed["vdo"][0]["max"] == 1300, log
+    assert fixed["vdo"][1]["vout_max"] == 5.0 and fixed["vdo"][1]["typ"] == 250   # 드롭아웃 값(mV)은 그대로
+    assert fix_dropout_vout({"vdo": [{"vout_min": 250, "vout_max": 5000}]}, text)[1] == []  # 250이 근거에 그대로 있으면 그대로
+    assert fix_dropout_vout({"vdo": [{"vout_min": 0.6, "vout_max": 0.8}]}, text)[1] == []   # 이미 V면 그대로
+
+
 def test_ground_and_row_packages():
     from tables import fix_row_packages, ground_values
     text = ("tON-MIN Minimum switch on-time RNX package 68[NOM] 80[MAX] ns\n"
@@ -205,4 +216,4 @@ def test_row_score():
 
 if __name__ == "__main__":
     test_gold(); test_row_selection(); test_temperature_row_follows_computed_tj(); test_missing_value_policy()
-    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_row_score(); print("모든 테스트 통과")
+    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_row_score(); print("모든 테스트 통과")

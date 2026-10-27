@@ -148,20 +148,31 @@ def fix_milliamps(spec, tagged_text):
     """iout 행을 LLM이 mA로 적었으면(2 A → 2000) A로 되돌림. 반환: (고친 사양, 고친 내역)
     fix_millivolts와 같은 규칙이지만 1쪽 특징 줄('3-A output current')은 열 표시가 없어서 근거의 모든 숫자와 대조함.
     단위를 'mA'로 적은 행은 judge.to_base가 바꾸므로 건드리지 않음(qwen2.5:14b 오류)"""
+    return _from_milli(spec, tagged_text, "iout", ("min", "typ", "max"), "mA → A", lambda r: not r.get("unit"))
+
+
+def fix_dropout_vout(spec, tagged_text):
+    """vdo 행의 출력 전압 구간(vout_min·vout_max)을 LLM이 mV로 적었으면(0.6 V → 600) V로 되돌림. 반환: (고친 사양, 고친 내역)
+    구간은 'VOUT = 0.6 V to 0.8 V' 같은 조건 문장이라 열 표시가 없어서 근거의 모든 숫자와 대조함(qwen2.5:14b 오류)"""
+    return _from_milli(spec, tagged_text, "vdo", ("vout_min", "vout_max"), "출력 전압 구간 mV → V", lambda r: True)
+
+
+def _from_milli(spec, tagged_text, key, cols, what, ok):
+    """key 행의 cols 값이 근거의 숫자에 하나도 없고 1000으로 나눈 값은 모두 있으면 1000으로 나눔"""
     seen = {round(float(m.group()), 6) for m in NUMBER.finditer(tagged_text)}
     fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
-    rs = as_rows(fixed.get("iout"))
+    rs = as_rows(fixed.get(key))
     if not rs:
         return fixed, log
     out = []
     for r in rs:
-        vals = {c: num(r.get(c)) for c in ("min", "typ", "max") if num(r.get(c)) is not None}
-        if (vals and not r.get("unit") and not any(round(v, 6) in seen for v in vals.values())
+        vals = {c: num(r.get(c)) for c in cols if num(r.get(c)) is not None}
+        if (vals and ok(r) and not any(round(v, 6) in seen for v in vals.values())
                 and all(round(v / 1000, 6) in seen for v in vals.values())):
             r = {**r, **{c: v / 1000 for c, v in vals.items()}}
-            log.append(f"iout {sorted(vals.values())}: mA → A")
+            log.append(f"{key} {sorted(vals.values())}: {what}")
         out.append(r)
-    fixed["iout"] = out
+    fixed[key] = out
     return fixed, log
 
 
