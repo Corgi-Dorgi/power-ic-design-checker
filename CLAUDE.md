@@ -66,14 +66,16 @@ cd src && ..\.venv\Scripts\python test_synthetic.py && ..\.venv\Scripts\python r
 - `mv` 단계(`tables.fix_millivolts`): qwen2.5:14b가 vin·vout을 mV로 적는 오류를 근거와 대조해 고친다. gpt-4o-mini에서는 변화가 없다.
 - `ma` 단계(`tables.fix_milliamps`): 단위 없이 iout을 mA로 적은 행(2 A → 2000)을 근거의 모든 숫자와 대조해 A로 되돌린다(1쪽 특징 줄은 열 표시가 없어서). 단위를 'mA'로 적은 행은 `to_base`가 처리하므로 그대로 둔다. TPS7A47 1000은 근거에 1000이 있어서 고치지 않는다(보수적 규칙).
 - `dmv` 단계(`tables.fix_dropout_vout`): 드롭아웃 행의 출력 전압 구간(vout_min·vout_max)을 mV로 적은 것(0.6 → 600)을 같은 방식으로 V로 되돌린다. `ma`와 함께 `tables._from_milli`를 쓴다.
-- 개발 178문항 결과: qwen2.5:14b `prow` 79 → `mv` 120 → `ma` 129 → `dmv` 133(75%), gpt-4o-mini는 156(`ma`·`dmv`로도 변화 없음).
+- `brd` 단계(`tables.fix_boards`): TLV755P 계열 열 정보 표는 보드 이름(EVM·JEDEC)이 왼쪽 칸 세로 가운데에 있어 텍스트에서 블록 중간 줄에 끼어 나온다. 한 열 정보 절에서 RθJA 줄 수와 보드 이름 수가 같으면 순서대로 짝지어 board를 바로잡는다. HBL795P DYD(JEDEC 값 삭제)도 판정 불가로 돌아왔다.
+- 개발 178문항 결과: qwen2.5:14b `prow` 79 → `mv` 120 → `ma` 129 → `dmv` 133 → `brd` **152(85%)**, gpt-4o-mini는 156(네 단계 모두 변화 없음). `brd` 뒤 오답 26개 중 틀린 '적합'은 0개.
+  - 남은 오답: 드롭아웃 없음(TPS736·LP2985·TPS7A20·TPS7A16·HL5937), TPS7A47·TPS7A16 iout(1000이 근거에 있음 / 400을 뽑음), 경계 → 부적합 6개.
 - 예전 132문항 `sec` 기준 비교: q7 60, g12 54, q3 71(혼입 4건), q14 69. 드롭아웃 블록 누락은 모델 크기로 풀리지 않았다.
 - 임베딩은 아직 OpenAI 캐시다. 모델 효과만 떼어 보려고 그렇게 했다.
 
 ## 다음 할 일
 1. **로컬 모델 이어서(데스크탑).**
    - (끝남) 형식 오류 바로잡기: iout mA는 `ma`, vdo 조건 칸 vout mV는 `dmv`.
-   - RθJA 보드 착오(EVM ↔ JEDEC)를 고친다. HBL795P DYD에서 지운 값을 다른 칸 값으로 채운다.
+   - (끝남) RθJA 보드 착오(EVM ↔ JEDEC)는 `brd`.
    - `--emb bge`로 완전 로컬을 잰다. 그 뒤 반복 측정으로 최종 모델을 고르고 홀드아웃을 1회 실행한다.
 2. **새 부품 7개의 가상 부품 만들기**(`virtual_parts.NAMES`/`DELETE`에 추가). 넣으면 문항이 늘어나니 홀드아웃은 데이터 구축이 끝난 뒤 동결한다.
 3. **사내 설계 기준서 초안과 사내 기준 문항, 제안서 반영.** 반영할 것은 PDF 단계 가상 부품과 실제 개선 단계다.

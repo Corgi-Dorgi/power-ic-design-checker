@@ -187,6 +187,22 @@ def test_fix_dropout_vout():
     assert fix_dropout_vout({"vdo": [{"vout_min": 0.6, "vout_max": 0.8}]}, text)[1] == []   # 이미 V면 그대로
 
 
+def test_fix_boards():
+    from tables import fix_boards
+    text = ("5.4 Thermal Information\nPCB THERMAL METRIC(1) UNIT\n"
+            "RθJA Junction-to-ambient thermal resistance 60.3[DYD] N/A 100.8[DBV] N/A\n"
+            "EVM ψJT Junction-to-top characterization parameter 14.2[DYD] N/A 23.3[DBV] N/A °C/W\n"
+            "RθJA Junction-to-ambient thermal resistance 92.5[DYD] 168.4[DQN] 231.1[DBV] 100.2[DRV]\n"
+            "JEDEC °C/W\nψJB Junction-to-board characterization parameter 44.9[DYD] 101.7[DQN]\n"
+            "5.5 Electrical Characteristics\n")
+    got = {"rtheta_ja": [{"packages": ["DYD"], "board": "JEDEC", "typ": 60.3}, {"packages": ["DQN"], "board": "EVM", "typ": 168.4},
+                         {"packages": ["DYD"], "board": "JEDEC", "typ": 92.5}]}
+    fixed, log = fix_boards(got, text)
+    assert [r["board"] for r in fixed["rtheta_ja"]] == ["EVM", "JEDEC", "JEDEC"] and len(log) == 2, log
+    one = text.replace("JEDEC °C/W\n", "°C/W\n")   # 보드 이름 수와 RθJA 줄 수가 다르면 그대로
+    assert fix_boards(got, one)[1] == []
+
+
 def test_ground_and_row_packages():
     from tables import fix_row_packages, ground_values
     text = ("tON-MIN Minimum switch on-time RNX package 68[NOM] 80[MAX] ns\n"
@@ -216,4 +232,4 @@ def test_row_score():
 
 if __name__ == "__main__":
     test_gold(); test_row_selection(); test_temperature_row_follows_computed_tj(); test_missing_value_policy()
-    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_row_score(); print("모든 테스트 통과")
+    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_fix_boards(); test_row_score(); print("모든 테스트 통과")

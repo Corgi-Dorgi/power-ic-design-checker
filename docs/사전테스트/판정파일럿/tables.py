@@ -333,7 +333,41 @@ def fix_packages(spec, tagged_text):
     return {**spec, "rtheta_ja": fixed}, log
 
 
-NUM_ANY = re.compile(r"(?<![\w.])\d+(?:\.\d+)?")
+BOARD = re.compile(r"^(EVM|JEDEC)(?:\s|$)")
+
+
+def fix_boards(spec, tagged_text):
+    """rtheta_ja 행의 board를 열 정보 표의 보드 이름 순서대로 바로잡음. 반환: (고친 사양, 고친 내역)
+    TLV755P처럼 보드 이름(EVM·JEDEC)이 표 왼쪽 칸에 세로 가운데로 적힌 표는 텍스트에서 이름이 블록 중간 줄에 끼어 나옴.
+    이름 줄과 RθJA 줄의 순서는 같으므로, 한 열 정보 절 안에서 RθJA 줄 수와 보드 이름 수가 같으면 k번째 RθJA 줄의 값을
+    k번째 보드로 봄. 값이 한 보드 줄에만 있을 때만 고침(qwen2.5:14b가 EVM과 JEDEC을 뒤바꿔 붙이는 오류)"""
+    lines, board_of = tagged_text.splitlines(), {}   # (값, 패키지) → {보드}
+    starts = [i for i, l in enumerate(lines) if "thermal information" in l.lower()]
+    for s in starts:
+        end = next((j for j in range(s + 1, len(lines)) if SECTION.match(lines[j])), len(lines))
+        seg = lines[s + 1:end]
+        boards = [BOARD.match(l).group(1) for l in seg if BOARD.match(l)]
+        rows = [l for l in seg if "junction-to-ambient" in l.lower() and PKG_TAGGED.search(l)]
+        if len(boards) < 2 or len(boards) != len(rows):
+            continue
+        for b, l in zip(boards, rows):
+            for m in PKG_TAGGED.finditer(l):
+                board_of.setdefault((float(m.group(1)), m.group(2)), set()).add(b)
+    rs = as_rows(spec.get("rtheta_ja")) if isinstance(spec, dict) else []
+    if not board_of or not rs:
+        return spec, []
+    fixed, log = [], []
+    for r in rs:
+        v = num(r.get("typ") if r.get("typ") is not None else r.get("max"))
+        got = set().union(*[board_of.get((v, p), set()) for p in (r.get("packages") or [])] or [set()])
+        if len(got) == 1 and r.get("board") not in got:
+            log.append(f"rtheta_ja {v}: 보드 {r.get('board')} → {next(iter(got))}")
+            r = {**r, "board": next(iter(got))}
+        fixed.append(r)
+    return {**spec, "rtheta_ja": fixed}, log
+
+
+NUM_ANY =re.compile(r"(?<![\w.])\d+(?:\.\d+)?")
 SCALES = (1, 1000, 0.001)   # 단위를 바꿔 적은 값(250 mA → 0.25 A, 2.1 MHz → 2100 kHz)
 
 
