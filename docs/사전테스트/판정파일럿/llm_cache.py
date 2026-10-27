@@ -58,9 +58,10 @@ class Cache:
     def key(kind, req):
         return hashlib.sha256((kind + json.dumps(req, ensure_ascii=False, sort_keys=True)).encode("utf-8")).hexdigest()
 
-    def chat(self, client, **req):
-        """chat.completions 호출. 반환: (본문, {"모델", "입력토큰", "출력토큰", "비용_USD", "캐시"})"""
-        k = self.key("chat", req)
+    def chat(self, client, rep=0, **req):
+        """chat.completions 호출. 반환: (본문, {"모델", "입력토큰", "출력토큰", "비용_USD", "캐시"})
+        rep: 반복 측정 번호. 0이 아니면 캐시 열쇠에만 넣어(요청에는 안 보냄) 같은 요청도 반복마다 새로 호출하고 따로 기록함"""
+        k = self.key("chat", {**req, "_rep": rep} if rep else req)
         with self.lock:
             busy = self.busy.setdefault(k, threading.Lock())
         with busy:

@@ -51,15 +51,16 @@ def mixing(vspec, extracted):
         all_new, all_old = _vals(vrows, key), _vals(orows, key)
         for x in as_rows((extracted or {}).get(key)):
             x = to_base(key, x)
-            o = next((r for r in orows if _same_cond(r, x, names)), None)
-            v = next((r for r in vrows if _same_cond(r, x, {})), None)
+            # 같은 조건의 행이 여럿일 수 있음(TPS736·LP2985 구형/신형 칩) → 그 행들을 모두 봄
+            os_ = [r for r in orows if _same_cond(r, x, names)]
+            vs = [r for r in vrows if _same_cond(r, x, {})]
             for c in COLS:
                 val = num(x.get(c))
                 if val is None:
                     continue
-                if o is not None or v is not None:   # 같은 조건의 행끼리 (지운 값은 v에 없음)
-                    new = [num(v[c])] if v is not None and num(v.get(c)) is not None else []
-                    old = [num(o[c])] if o is not None and num(o.get(c)) is not None else []
+                if os_ or vs:   # 같은 조건의 행끼리 (지운 값은 vs에 없음)
+                    new = [num(r[c]) for r in vs if num(r.get(c)) is not None]
+                    old = [num(r[c]) for r in os_ if num(r.get(c)) is not None]
                 else:
                     new, old = all_new, all_old
                 out["새 값" if _has(val, new) else "원래 값" if _has(val, old) else "기타"] += 1

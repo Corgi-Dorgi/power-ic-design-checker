@@ -228,6 +228,107 @@ def drop_current_limit(spec, tagged_text):
     return {**spec, "iout": fixed}, log
 
 
+# ── {값, 단위} 추출(vu 구성) ─────────────────────────
+# 파라미터별 허용 단위(JSON 스키마의 enum). 조건 칸은 {value, unit}
+VU_UNITS = {"vin": ["V", "mV"], "vout": ["V", "mV"], "iout": ["A", "mA"], "ta": ["°C"], "tj": ["°C"],
+            "rtheta_ja": ["°C/W"], "vdo": ["mV", "V"], "ton_min": ["ns", "µs"], "fsw": ["kHz", "MHz", "Hz"], "dmax": ["%"]}
+VU_FIELDS = {"vin": ["min", "max"], "vout": ["min", "max"], "iout": ["max", "source"], "ta": ["max"], "tj": ["max"],
+             "rtheta_ja": ["packages", "board", "typ"], "vdo": ["packages", "iout", "vout_min", "vout_max", "tj_max_C",
+                                                             "typ", "max"],
+             "ton_min": ["typ", "max"], "fsw": ["min", "typ", "max"], "dmax": ["min", "typ"]}
+VU_COND = {"iout": ["A", "mA"], "vout_min": ["V", "mV"], "vout_max": ["V", "mV"]}   # vdo 행의 조건 칸
+BIGGER = {"mV": "V", "mA": "A", "µA": "mA", "ns": "µs", "Hz": "kHz", "kHz": "MHz"}   # 1000배 큰 단위
+SMALLER = {b: s for s, b in BIGGER.items()}
+
+
+def vu_schema(params):
+    """추출 호출 하나의 JSON 스키마: {파라미터: [행]}. 단위 칸은 허용 목록으로 묶음"""
+    n = {"type": ["number", "null"]}
+    txt = {"type": ["string", "null"]}
+    lst = {"type": ["array", "null"], "items": {"type": "string"}}
+
+    def row(key):
+        if key == "package_names":
+            return {"type": "object", "properties": {"code": txt, "name": txt, "page": n}, "required": ["code", "name"]}
+        props = {"page": n, "parts": lst}
+        for f in VU_FIELDS[key]:
+            if f in VU_COND and key == "vdo":
+                props[f] = {"type": ["object", "null"], "required": ["value", "unit"],
+                            "properties": {"value": n, "unit": {"type": "string", "enum": VU_COND[f]}}}
+            elif f == "packages":
+                props[f] = lst
+            elif f == "board":
+                props[f] = {"type": "string", "enum": ["JEDEC", "EVM"]}
+            elif f == "source":
+                props[f] = {"type": "string", "enum": ["roc", "features"]}
+            else:
+                props[f] = n
+        props["unit"] = {"type": "string", "enum": VU_UNITS[key]}
+        return {"type": "object", "properties": props, "required": VU_FIELDS[key] + ["unit"]}
+    return {"type": "object", "properties": {k: {"type": "array", "items": row(k)} for k in params}, "required": list(params)}
+
+
+def _rescale(vals, unit, seen, allowed):
+    """값 묶음(한 단위를 함께 쓰는 값들)이 근거 숫자에 하나도 없고 ×1000 또는 ÷1000 한 값은 모두 있으면 (새 값들, 새 단위).
+    단위는 물리량이 맞게 따라감: 1450 mV(근거 1.45 V) → 1.45 V, 1450 V → 1.45 V, 0.25 A(근거 250 mA) → 250 mA"""
+    if not vals or any(round(v, 6) in seen for v in vals.values()):
+        return None
+    for f, swap in ((0.001, BIGGER), (1000, SMALLER)):
+        if all(round(v * f, 6) in seen for v in vals.values()):
+            u = swap.get(unit, unit) if swap.get(unit) in allowed else unit
+            return {c: round(v * f, 6) for c, v in vals.items()}, u
+    return None
+
+
+def fix_scale(spec, tagged_text):
+    """모든 파라미터의 값과 조건 칸에 '근거 숫자와 대조해 ×1000/÷1000' 규칙 하나를 적용. 반환: (고친 사양, 고친 내역)
+    vu 구성에서 단위를 허용 목록으로 묶은 뒤에 남는 배율 오류(1.45 V를 1450으로)를 고침. 근거에 그대로 있는 숫자는 건드리지 않음"""
+    seen = {round(float(m.group()), 6) for m in NUMBER.finditer(tagged_text)}
+    fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
+    for key, allowed in VU_UNITS.items():
+        out = []
+        for r in as_rows(fixed.get(key)):
+            r = dict(r)
+            vals = {c: num(r.get(c)) for c in ("min", "typ", "max") if num(r.get(c)) is not None}
+            got = _rescale(vals, r.get("unit"), seen, allowed)
+            if got:
+                log.append(f"{key} {sorted(vals.values())} {r.get('unit')}: → {sorted(got[0].values())} {got[1]}")
+                r.update(got[0])
+                r["unit"] = got[1]
+            for f, cu in VU_COND.items():
+                c = r.get(f)
+                if key == "vdo" and isinstance(c, dict) and num(c.get("value")) is not None:
+                    g = _rescale({"value": num(c["value"])}, c.get("unit"), seen, cu)
+                    if g:
+                        log.append(f"{key} {f} {c['value']} {c.get('unit')}: → {g[0]['value']} {g[1]}")
+                        r[f] = {"value": g[0]["value"], "unit": g[1]}
+            out.append(r)
+        if key in fixed:
+            fixed[key] = out
+    return fixed, log
+
+
+TO_BASE = {"A": 1, "mA": 1e-3, "V": 1, "mV": 1e-3}
+
+
+def flatten_vu(spec):
+    """vu 행을 기존 형식으로: vdo 조건 칸 {value, unit} → iout_A(A), vout_min·vout_max(V).
+    min/typ/max는 근거 단위 그대로 두고 unit 칸을 남김(judge.to_base가 판정 단위로 바꿈)"""
+    fixed = dict(spec) if isinstance(spec, dict) else {}
+    rs = []
+    for r in as_rows(fixed.get("vdo")):
+        r = dict(r)
+        for f, new in (("iout", "iout_A"), ("vout_min", "vout_min"), ("vout_max", "vout_max")):
+            c = r.pop(f, None)
+            v = num(c.get("value")) if isinstance(c, dict) else num(c)
+            u = c.get("unit") if isinstance(c, dict) else None
+            r[new] = None if v is None else round(v * TO_BASE.get(u, 1), 9)
+        rs.append(r)
+    if "vdo" in fixed:
+        fixed["vdo"] = rs
+    return fixed
+
+
 def _from_milli(spec, tagged_text, key, cols, what, ok):
     """key 행의 cols 값이 근거의 숫자에 하나도 없고 1000으로 나눈 값은 모두 있으면 1000으로 나눔"""
     seen = {round(float(m.group()), 6) for m in NUMBER.finditer(tagged_text)}

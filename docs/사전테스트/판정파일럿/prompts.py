@@ -31,6 +31,31 @@ EXTRACT_UNIT = (EXTRACT
                 .replace("minimum controllable on time, ns.", "minimum controllable on time.")
                 .replace("switching frequency, kHz.", "switching frequency."))
 assert EXTRACT_UNIT.count("as printed") == 1 and "values in mV" not in EXTRACT_UNIT
+# {값, 단위} 구성(src/run_virtual.py의 vu): 숫자는 근거에 적힌 그대로, 단위는 허용 목록(JSON 스키마)에서 고름.
+# 조건 칸(iout, vout_min, vout_max)도 {value, unit}. 판정 단위 변환은 코드가 함
+EXTRACT_VU = ("You extract datasheet table rows for a design check. Use only the excerpts. Do NOT choose rows for any "
+              "condition: for each parameter return EVERY row the excerpts give, with the conditions written on that row. "
+              "If a parameter is not in the excerpts, return an empty list. Never guess, compute or convert values.\n"
+              "Write every number exactly as printed in the excerpt and give the unit printed with it: \"unit\" is the "
+              "unit of the row's min/typ/max; condition fields are {value, unit}. Use null for an empty column; never move "
+              "a typ value into max. Each row also has \"page\" (from the excerpt header).\n"
+              "Optional on any row: parts (part numbers the row applies to, only if the row names them), packages (package "
+              "codes or names written on the row, only if the row names them).\n"
+              "package_names: {code, name} for each package column of the thermal table (e.g. DBV, SOT-23).\n"
+              "vin, vout: {min, max, unit} from Recommended Operating Conditions, or from Features if not there.\n"
+              "iout: {max, unit, source} maximum output current; source \"roc\" (Recommended Operating Conditions) or "
+              "\"features\". Not the current limit.\n"
+              "ta: {max, unit} ambient temperature from Recommended Operating Conditions. tj: {max, unit} operating junction "
+              "temperature (not the absolute maximum rating).\n"
+              "rtheta_ja: {packages, board, typ, unit} junction-to-ambient thermal resistance for every package column; "
+              "board \"JEDEC\" or \"EVM\" (JEDEC if the table has no board split).\n"
+              "vdo: {packages, iout, vout_min, vout_max, tj_max_C, typ, max, unit} every dropout voltage row; iout the "
+              "row's output current condition; vout_min/vout_max the output voltage range of the row (null if none); "
+              "tj_max_C the upper end of the row's junction temperature range (85 or 125), null if the rows are not split "
+              "by temperature.\n"
+              "ton_min: {typ, max, unit} minimum controllable on time. fsw: {min, typ, max, unit} switching frequency. "
+              "dmax: {min, typ, unit} maximum duty ratio.\n"
+              "Return JSON only: {parameter: [rows], ...}")
 TAG_NOTE = ("\nIn the excerpts, table numbers carry their column in brackets, e.g. 250[MAX] or 105[TYP]. "
             "Put each number in the column its tag names.")
 # 열 정보 표 패키지 열 표시 (src/run_virtual.py의 pkg 구성)

@@ -25,6 +25,8 @@
   tmp       + ta·tj 값이 근거의 표 칸(열 표시 숫자)에 없으면 버림(tables.drop_untagged_temps, 코드만. k4로 끌려온 응용 예시 문장)
   vio       + 드롭아웃 행의 조건 전류가 근거의 전류 표기에 없으면 버림(tables.ground_dropout_current, 코드만. LP2985 GND 전류 표)
   lim       + iout 값이 근거에서 'current limit' 줄에만 나오면 버림(tables.drop_current_limit, 코드만. TPS62130 4.9 A)
+  vu        + 추출을 {값, 단위}로: 단위는 JSON 스키마 허용 목록, 배율은 근거 대조 ×1000/÷1000 규칙 하나(tables.fix_scale),
+            변환은 코드. mv·ma·dmv 대신 씀(prompts.EXTRACT_VU라 새 캐시)
   vdo       (채택 안 함, 맨 뒤) + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
 --retr-only: LLM 없이 검색만 채점(정답 행의 쪽이 검색된 쪽에 들어 있는 비율)
 모델 (구성 단계와 따로 하나씩 바꿈)
@@ -38,7 +40,7 @@ import csv
 import json
 import shutil
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -49,13 +51,13 @@ from openai import OpenAI
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "docs" / "사전테스트" / "판정파일럿"
 sys.path.insert(0, str(PILOT))
-from judge import PARAMS, as_rows, judge  # noqa: E402
+from judge import PARAMS, RULES, as_rows, judge  # noqa: E402
 from llm_cache import Cache, api_key, cost  # noqa: E402
 from pilot_data import FIELD_QUERIES  # noqa: E402
-from prompts import EXTRACT, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
+from prompts import EXTRACT, EXTRACT_VU, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
 from retrieval import Retriever  # noqa: E402
 from row_match import score  # noqa: E402
-from tables import (annotate_page, drop_current_limit, drop_untagged_temps, fix_boards, fix_columns, fix_dropout_vout, fix_milliamps, fix_millivolts, fix_packages, fix_row_packages, fix_sections, ground_dropout_current, ground_values,  # noqa: E402
+from tables import (annotate_page, drop_current_limit, fix_scale, flatten_vu, vu_schema, drop_untagged_temps, fix_boards, fix_columns, fix_dropout_vout, fix_milliamps, fix_millivolts, fix_packages, fix_row_packages, fix_sections, ground_dropout_current, ground_values,  # noqa: E402
                     has_spec_table)  # noqa: E402
 
 from leakage import mixing  # noqa: E402
@@ -63,9 +65,11 @@ from make_questions import load_parts  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 ARG = lambda name, default: sys.argv[sys.argv.index(name) + 1].split(",") if name in sys.argv else default  # noqa: E731
-CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim"])
+CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim", "vu"])
 SCOPES = ARG("--scope", ["doc"])
-ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim", "vdo"]
+# 반복 측정: --rep N이면 캐시 열쇠에 회차를 넣어 새로 호출(기록은 남아 다시 채점 가능), --temp는 샘플링 온도(기본 0)
+REP, TEMP = int(ARG("--rep", ["0"])[0]), float(ARG("--temp", ["0"])[0])
+ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim", "vu", "vdo"]
 OUT = ROOT / "out" / "virtual_run"
 OUT.mkdir(parents=True, exist_ok=True)
 if not (OUT / "api_cache.sqlite").exists():
@@ -152,9 +156,13 @@ def page_recall(part, tops):
     return hit, n
 
 
-def chat_json(system, user):
-    text, use = CACHE.chat(client, model=MODEL, temperature=0, response_format={"type": "json_object"},
-                           messages=[{"role": "system", "content": system}, {"role": "user", "content": user}], **LLM_OPTS)
+def chat_json(system, user, schema=None):
+    fmt = {"type": "json_schema", "json_schema": {"name": "rows", "schema": schema}} if schema else {"type": "json_object"}
+    extra = {"seed": REP} if TEMP else {}   # 온도를 올린 반복은 회차마다 다른 씨앗
+    # 온도 0은 정수로(예전 캐시 열쇠가 temperature=0이라 0.0이면 모두 다시 호출됨)
+    text, use = CACHE.chat(client, rep=REP, model=MODEL, temperature=TEMP or 0, response_format=fmt,
+                           messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                           **LLM_OPTS, **extra)
     try:
         out = json.loads(text)
     except json.JSONDecodeError:
@@ -180,17 +188,23 @@ def extract(cfg, part, tops):
         # 패키지 문장은 열 정보 표를 뽑는 호출에만 (다른 호출의 지시문까지 바꾸면 드롭아웃 추출이 흔들림)
         note = TAG_NOTE + (PKG_NOTE if pk and "rtheta_ja" in params else "")
         note += VDO_NOTE if on(cfg, "vdo") and "vdo" in params else ""
-        s, use = chat_json(EXTRACT + note + "\n\n" + ctx, f"Part: {part}. Parameters: {', '.join(params)}")
-        uses.append(use)
+        user = f"Part: {part}. Parameters: {', '.join(params)}"
         f = []
-        if on(cfg, "mv"):   # fix_columns가 값을 근거에서 찾으므로 단위부터 되돌림
-            s, f = fix_millivolts(s, ctx)
-        if on(cfg, "ma"):
-            s, g = fix_milliamps(s, ctx)
-            f += g
-        if on(cfg, "dmv"):
-            s, g = fix_dropout_vout(s, ctx)
-            f += g
+        if on(cfg, "vu"):   # {값, 단위}: 단위는 스키마 허용 목록, 배율은 규칙 하나(fix_scale), 변환은 코드
+            s, use = chat_json(EXTRACT_VU + note + "\n\n" + ctx, user, vu_schema(params))
+            s, f = fix_scale(s, ctx)
+            s = flatten_vu(s)
+        else:
+            s, use = chat_json(EXTRACT + note + "\n\n" + ctx, user)
+            if on(cfg, "mv"):   # fix_columns가 값을 근거에서 찾으므로 단위부터 되돌림
+                s, f = fix_millivolts(s, ctx)
+            if on(cfg, "ma"):
+                s, g = fix_milliamps(s, ctx)
+                f += g
+            if on(cfg, "dmv"):
+                s, g = fix_dropout_vout(s, ctx)
+                f += g
+        uses.append(use)
         s, g = fix_columns(s, ctx)
         f += g
         if pk:
@@ -245,8 +259,52 @@ if "--retr-only" in sys.argv:
             print(f"[{scope}] 상위 {k}쪽  " + "  ".join(f"{kd} {h}/{n} = {h / n:.2f}" for kd, (h, n) in by.items()))
     sys.exit()
 
+RANK = {"적합": 0, "경계": 1, "부적합": 2}   # 엄격한 정도
+OUTCOMES = ["정답", "안전한 포기", "보수적 오답", "위험한 오답"]
+
+
+def outcome(gold, ans):
+    """정답 / 안전한 포기(판정 불가로 답함) / 보수적 오답(실제보다 엄격) /
+    위험한 오답(실제보다 관대하거나, 판정 불가여야 하는데 판정함)"""
+    if ans == gold:
+        return "정답"
+    if ans == "판정 불가":
+        return "안전한 포기"
+    if gold == "판정 불가" or RANK[ans] < RANK[gold]:
+        return "위험한 오답"
+    return "보수적 오답"
+
+
+# ── 빈손: 검색 없이 판정 규칙과 질문만 (run_pilot.py의 B 구성과 같은 지시문) ──
+BLIND_FORMAT = ('반드시 다음 JSON 하나로만 답함: {"판정": "적합|경계|부적합|판정 불가", "실패항목": [항목 이름...], '
+                '"접합온도_C": 숫자 또는 null, "드롭아웃여유_mV": 숫자 또는 null, "필요on_time_ns": 숫자 또는 null, '
+                '"근거": [{"값": "이름", "값과단위": "...", "쪽": 숫자 또는 null}], "설명": "한두 문장"}')
+BLIND_SYSTEM = ("You are a power-supply design reviewer. Decide whether the part can be used under the given conditions, "
+                "following the rules exactly. Answer in Korean.\n" + RULES + "\n" + BLIND_FORMAT)
+if "--blind" in sys.argv:
+    with ThreadPoolExecutor(8) as ex:
+        got = list(ex.map(lambda q: chat_json(BLIND_SYSTEM, q["question"]), QS))
+    rows = [{"구성": "빈손", "모델": LLM_NAME, "id": q["id"], "종류": q["kind"], "부품": q["part"], "패키지": q["pkg"],
+             "정답판정": q["gold"]["판정"], "답판정": a.get("판정"),
+             "결과분류": outcome(q["gold"]["판정"], a.get("판정") if a.get("판정") in (*RANK, "판정 불가") else "판정 불가"),
+             "질문": q["question"]} for q, (a, _) in zip(QS, got)]
+    with open(OUT / f"결과_빈손_{LLM_NAME}.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    print(f"모델 {MODEL} 빈손, 개발 문항 {len(QS)}개")
+    for kind in ["공개 원본", "가상 값변경", "가상 값삭제"]:
+        rs = [r for r in rows if r["종류"] == kind]
+        oc = Counter(r["결과분류"] for r in rs)
+        print(f"  {kind:8s} 정답 {oc['정답']:3d}/{len(rs):3d}  " + "  ".join(f"{k} {oc[k]}" for k in OUTCOMES[1:]))
+    oc = Counter(r["결과분류"] for r in rows)
+    print(f"  {'합계':8s} 정답 {oc['정답']:3d}/{len(rows):3d}  " + "  ".join(f"{k} {oc[k]}" for k in OUTCOMES[1:]))
+    fresh = [u for _, u in got if u["캐시"] is False]
+    print(f"새 호출 {len(fresh)}개, 예상 비용 ${sum(u['비용_USD'] or 0 for u in fresh):.4f}")
+    sys.exit()
+
 # ── 실행 ────────────────────────────────────────────
-jobs = [(c, s, p, k) for c in CFGS for s in SCOPES for p, k in pairs]
+jobs =[(c, s, p, k) for c in CFGS for s in SCOPES for p, k in pairs]
 print(f"모델 {MODEL} / 임베딩 {EMB}")
 print(f"개발 문항 {len(QS)}개, 부품·패키지 {len(pairs)}개 × 구성 {CFGS} × 검색 범위 {SCOPES}")
 with ThreadPoolExecutor(8) as ex:
@@ -263,10 +321,12 @@ for (cfg, scope) in [(c, s) for c in CFGS for s in SCOPES]:
         rows.append({"구성": cfg, "모델": f"{LLM_NAME}/{EMB_NAME}", "검색범위": scope, "id": q["id"], "종류": q["kind"], "부품": q["part"], "패키지": q["pkg"],
                      "원본": q["origin"], "목표": " ".join(x for x in q["target"] if x),
                      "정답판정": g["판정"], "답판정": a["판정"], "판정일치": a["판정"] == g["판정"],
+                     "결과분류": outcome(g["판정"], a["판정"]),
                      "정답실패항목": ",".join(g["실패항목"]), "답실패항목": ",".join(a["실패항목"]),
                      "실패항목일치": a["실패항목"] == g["실패항목"], "없는값": ",".join(a["없는값"]),
                      "다른문서쪽": sum(d != p["doc"] for d, _ in r["쪽"]), "질문": q["question"]})
 TAG = "" if (LLM_NAME, EMB_NAME) == ("mini", "oa") else f"_{LLM_NAME}-{EMB_NAME}"   # 개발용 대역 결과를 덮지 않음
+TAG += f"_r{REP}" + (f"_t{TEMP:g}" if TEMP else "") if REP else ""
 with open(OUT / f"결과{TAG}.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
@@ -295,6 +355,8 @@ for cfg, scope in [(c, s) for c in CFGS for s in SCOPES]:
     n = sum(mix.values())
     print(f"{cfg:6s} {scope:4s} " + "  ".join(f"{c:>14s}" for c in cells)
           + f"   {hit / gold:.2f} / {hit / max(got, 1):.2f}      {mix['원래 값']}/{n}")
+    oc = Counter(r["결과분류"] for r in rows if r["구성"] == cfg and r["검색범위"] == scope)
+    print(f"{'':11s} " + "  ".join(f"{k} {oc[k]}" for k in OUTCOMES))
 
 fresh = [u for r in runs.values() for u in r["사용"] if u["캐시"] is False]
 spent = sum(u["비용_USD"] or 0 for u in fresh) + (cost(EMB, emb_tokens, 0) or 0)   # 로컬 모델은 비용 0

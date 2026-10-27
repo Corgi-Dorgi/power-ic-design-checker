@@ -2267,5 +2267,3024 @@
    ],
    "dmax": []
   }
+ },
+ "HB7D20": {
+  "doc": "hb7d20",
+  "type": "LDO",
+  "origin": "TPS7A20",
+  "kind": "값변경",
+  "rename": {
+   "TPS7A20": "HB7D20"
+  },
+  "factors": {
+   "rtheta_ja": 1.307,
+   "vdo": 0.833
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 6
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON",
+     "page": 6
+    },
+    {
+     "code": "YCJ",
+     "name": "DSBGA",
+     "page": 6
+    },
+    {
+     "code": "YCK",
+     "name": "DSBGA",
+     "page": 6
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.0,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.3,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 244.5,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 217.1,
+     "page": 6
+    },
+    {
+     "packages": [
+      "YCJ"
+     ],
+     "board": "JEDEC",
+     "typ": 260.8,
+     "page": 6
+    },
+    {
+     "packages": [
+      "YCK"
+     ],
+     "board": "JEDEC",
+     "typ": 263.2,
+     "page": 6
+    }
+   ],
+   "vdo": [
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 0.8,
+     "vout_max": 1.0,
+     "max": 575.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "max": 408.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "max": 296.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.5,
+     "vout_max": 2.5,
+     "max": 167.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.5,
+     "vout_max": 2.5,
+     "max": 171.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 2.5,
+     "vout_max": 5.5,
+     "max": 117.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 2.5,
+     "vout_max": 5.5,
+     "max": 121.0,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HB7D30": {
+  "doc": "hb7d30",
+  "type": "LDO",
+  "origin": "TPS7A20",
+  "kind": "값변경",
+  "rename": {
+   "TPS7A20": "HB7D30"
+  },
+  "factors": {
+   "rtheta_ja": 1.177,
+   "vdo": 1.161
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 6
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON",
+     "page": 6
+    },
+    {
+     "code": "YCJ",
+     "name": "DSBGA",
+     "page": 6
+    },
+    {
+     "code": "YCK",
+     "name": "DSBGA",
+     "page": 6
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.0,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.3,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 220.2,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 195.5,
+     "page": 6
+    },
+    {
+     "packages": [
+      "YCJ"
+     ],
+     "board": "JEDEC",
+     "typ": 234.9,
+     "page": 6
+    },
+    {
+     "packages": [
+      "YCK"
+     ],
+     "board": "JEDEC",
+     "typ": 237.0,
+     "page": 6
+    }
+   ],
+   "vdo": [
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 0.8,
+     "vout_max": 1.0,
+     "max": 801.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "max": 569.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "max": 412.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.5,
+     "vout_max": 2.5,
+     "max": 232.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.5,
+     "vout_max": 2.5,
+     "max": 238.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 2.5,
+     "vout_max": 5.5,
+     "max": 163.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 2.5,
+     "vout_max": 5.5,
+     "max": 168.0,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HB7D90": {
+  "doc": "hb7d90",
+  "type": "LDO",
+  "origin": "TPS7A20",
+  "kind": "값삭제",
+  "rename": {
+   "TPS7A20": "HB7D90"
+  },
+  "factors": {
+   "rtheta_ja": 0.679,
+   "vdo": 0.818
+  },
+  "deleted": {
+   "rtheta_ja": [
+    166.1
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 6
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON",
+     "page": 6
+    },
+    {
+     "code": "YCJ",
+     "name": "DSBGA",
+     "page": 6
+    },
+    {
+     "code": "YCK",
+     "name": "DSBGA",
+     "page": 6
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.0,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.3,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 127.1,
+     "page": 6
+    },
+    {
+     "packages": [
+      "YCJ"
+     ],
+     "board": "JEDEC",
+     "typ": 135.6,
+     "page": 6
+    },
+    {
+     "packages": [
+      "YCK"
+     ],
+     "board": "JEDEC",
+     "typ": 136.8,
+     "page": 6
+    }
+   ],
+   "vdo": [
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 0.8,
+     "vout_max": 1.0,
+     "max": 564.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.0,
+     "vout_max": 1.2,
+     "max": 401.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.2,
+     "vout_max": 1.5,
+     "max": 290.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.5,
+     "vout_max": 2.5,
+     "max": 164.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 1.5,
+     "vout_max": 2.5,
+     "max": 168.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN",
+      "YCJ",
+      "YCK"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 2.5,
+     "vout_max": 5.5,
+     "max": 114.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "iout_A": 0.3,
+     "vout_min": 2.5,
+     "vout_max": 5.5,
+     "max": 119.0,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HL7326": {
+  "doc": "hl7326",
+  "type": "LDO",
+  "origin": "TPS736",
+  "kind": "값변경",
+  "rename": {
+   "TPS736": "HL7326"
+  },
+  "factors": {
+   "rtheta_ja": 0.731,
+   "vdo": 1.15
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DRB",
+     "name": "VSON",
+     "page": 4
+    },
+    {
+     "code": "DCQ",
+     "name": "SOT-223",
+     "page": 4
+    },
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 4
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.7,
+     "max": 5.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.204,
+     "max": 5.5,
+     "page": 6
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.4,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 36.1,
+     "page": 4
+    },
+    {
+     "packages": [
+      "DCQ"
+     ],
+     "board": "JEDEC",
+     "typ": 56.0,
+     "page": 4
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 135.4,
+     "page": 4
+    },
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 38.6,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DCQ"
+     ],
+     "board": "JEDEC",
+     "typ": 86.8,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 162.3,
+     "page": 5
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 0.4,
+     "typ": 86.0,
+     "max": 230.0,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HL7336": {
+  "doc": "hl7336",
+  "type": "LDO",
+  "origin": "TPS736",
+  "kind": "값변경",
+  "rename": {
+   "TPS736": "HL7336"
+  },
+  "factors": {
+   "rtheta_ja": 0.789,
+   "vdo": 1.339
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DRB",
+     "name": "VSON",
+     "page": 4
+    },
+    {
+     "code": "DCQ",
+     "name": "SOT-223",
+     "page": 4
+    },
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 4
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.7,
+     "max": 5.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.204,
+     "max": 5.5,
+     "page": 6
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.4,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 39.0,
+     "page": 4
+    },
+    {
+     "packages": [
+      "DCQ"
+     ],
+     "board": "JEDEC",
+     "typ": 60.0,
+     "page": 4
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 146.2,
+     "page": 4
+    },
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 41.7,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DCQ"
+     ],
+     "board": "JEDEC",
+     "typ": 93.7,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 175.2,
+     "page": 5
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 0.4,
+     "typ": 100.0,
+     "max": 268.0,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HL7396": {
+  "doc": "hl7396",
+  "type": "LDO",
+  "origin": "TPS736",
+  "kind": "값삭제",
+  "rename": {
+   "TPS736": "HL7396"
+  },
+  "factors": {
+   "rtheta_ja": 1.315,
+   "vdo": 1.153
+  },
+  "deleted": {
+   "rtheta_ja": [
+    76,
+    118.7
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DRB",
+     "name": "VSON",
+     "page": 4
+    },
+    {
+     "code": "DCQ",
+     "name": "SOT-223",
+     "page": 4
+    },
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 4
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.7,
+     "max": 5.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.204,
+     "max": 5.5,
+     "page": 6
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.4,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 65.0,
+     "page": 4
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 243.6,
+     "page": 4
+    },
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 69.5,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 291.9,
+     "page": 5
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 0.4,
+     "typ": 86.0,
+     "max": 231.0,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HB7E26": {
+  "doc": "hb7e26",
+  "type": "LDO",
+  "origin": "TPS7A16",
+  "kind": "값변경",
+  "rename": {
+   "TPS7A16": "HB7E26"
+  },
+  "factors": {
+   "rtheta_ja": 1.22,
+   "vdo": 0.795
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DGN",
+     "name": "HVSSOP",
+     "page": 6
+    },
+    {
+     "code": "DRB",
+     "name": "VSON",
+     "page": 6
+    }
+   ],
+   "vin": [
+    {
+     "min": 3,
+     "max": 60,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.169,
+     "max": 18.5,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.1,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DGN"
+     ],
+     "board": "JEDEC",
+     "typ": 80.8,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 54.3,
+     "page": 6
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 0.02,
+     "typ": 48.0,
+     "page": 6
+    },
+    {
+     "iout_A": 0.1,
+     "typ": 211.0,
+     "max": 398.0,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HB7E36": {
+  "doc": "hb7e36",
+  "type": "LDO",
+  "origin": "TPS7A16",
+  "kind": "값변경",
+  "rename": {
+   "TPS7A16": "HB7E36"
+  },
+  "factors": {
+   "rtheta_ja": 0.652,
+   "vdo": 1.257
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DGN",
+     "name": "HVSSOP",
+     "page": 6
+    },
+    {
+     "code": "DRB",
+     "name": "VSON",
+     "page": 6
+    }
+   ],
+   "vin": [
+    {
+     "min": 3,
+     "max": 60,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.169,
+     "max": 18.5,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.1,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DGN"
+     ],
+     "board": "JEDEC",
+     "typ": 43.2,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 29.0,
+     "page": 6
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 0.02,
+     "typ": 75.0,
+     "page": 6
+    },
+    {
+     "iout_A": 0.1,
+     "typ": 333.0,
+     "max": 628.0,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HB7E96": {
+  "doc": "hb7e96",
+  "type": "LDO",
+  "origin": "TPS7A16",
+  "kind": "값삭제",
+  "rename": {
+   "TPS7A16": "HB7E96"
+  },
+  "factors": {
+   "rtheta_ja": 1.283,
+   "vdo": 0.77
+  },
+  "deleted": {
+   "rtheta_ja": [
+    66.2
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DGN",
+     "name": "HVSSOP",
+     "page": 6
+    },
+    {
+     "code": "DRB",
+     "name": "VSON",
+     "page": 6
+    }
+   ],
+   "vin": [
+    {
+     "min": 3,
+     "max": 60,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.169,
+     "max": 18.5,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.1,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 57.1,
+     "page": 6
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 0.02,
+     "typ": 46.0,
+     "page": 6
+    },
+    {
+     "iout_A": 0.1,
+     "typ": 204.0,
+     "max": 385.0,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HL2925": {
+  "doc": "hl2925",
+  "type": "LDO",
+  "origin": "LP2985",
+  "kind": "값변경",
+  "rename": {
+   "LP2985": "HL2925"
+  },
+  "factors": {
+   "rtheta_ja": 0.783,
+   "vdo": 1.189
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 5
+    }
+   ],
+   "vin": [
+    {
+     "min": 2.2,
+     "max": 16,
+     "page": 4
+    },
+    {
+     "min": 2.5,
+     "max": 16,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.2,
+     "max": 10.0,
+     "page": 4
+    },
+    {
+     "min": 1.2,
+     "max": 5.0,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.15,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 160.8,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 139.8,
+     "page": 5
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 0,
+     "tj_max_C": 25,
+     "typ": 1.2,
+     "max": 3.6,
+     "page": 6
+    },
+    {
+     "iout_A": 0,
+     "tj_max_C": 25,
+     "typ": 1.2,
+     "max": 3.27,
+     "page": 6
+    },
+    {
+     "iout_A": 0,
+     "tj_max_C": 125,
+     "max": 5.9,
+     "page": 6
+    },
+    {
+     "iout_A": 0,
+     "tj_max_C": 125,
+     "max": 3.6,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 25,
+     "typ": 8.3,
+     "max": 11.9,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 25,
+     "typ": 13.67,
+     "max": 16.6,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 125,
+     "max": 17.8,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 125,
+     "max": 20.2,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 25,
+     "typ": 47.6,
+     "max": 71.3,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 25,
+     "typ": 116.5,
+     "max": 136.7,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 125,
+     "max": 107.0,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 125,
+     "max": 176.0,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 25,
+     "typ": 142.7,
+     "max": 178.4,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 25,
+     "typ": 142.7,
+     "max": 172.4,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 125,
+     "max": 267.5,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 125,
+     "max": 218.8,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 25,
+     "typ": 332.9,
+     "max": 416.2,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 25,
+     "typ": 214.0,
+     "max": 235.4,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 125,
+     "max": 683.7,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 125,
+     "max": 302.0,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HL2935": {
+  "doc": "hl2935",
+  "type": "LDO",
+  "origin": "LP2985",
+  "kind": "값변경",
+  "rename": {
+   "LP2985": "HL2935"
+  },
+  "factors": {
+   "rtheta_ja": 0.801,
+   "vdo": 1.268
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 5
+    }
+   ],
+   "vin": [
+    {
+     "min": 2.2,
+     "max": 16,
+     "page": 4
+    },
+    {
+     "min": 2.5,
+     "max": 16,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.2,
+     "max": 10.0,
+     "page": 4
+    },
+    {
+     "min": 1.2,
+     "max": 5.0,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.15,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 164.5,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 143.1,
+     "page": 5
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 0,
+     "tj_max_C": 25,
+     "typ": 1.3,
+     "max": 3.8,
+     "page": 6
+    },
+    {
+     "iout_A": 0,
+     "tj_max_C": 25,
+     "typ": 1.3,
+     "max": 3.488,
+     "page": 6
+    },
+    {
+     "iout_A": 0,
+     "tj_max_C": 125,
+     "max": 6.3,
+     "page": 6
+    },
+    {
+     "iout_A": 0,
+     "tj_max_C": 125,
+     "max": 3.8,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 25,
+     "typ": 8.9,
+     "max": 12.7,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 25,
+     "typ": 14.59,
+     "max": 17.8,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 125,
+     "max": 19.0,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 125,
+     "max": 21.6,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 25,
+     "typ": 50.7,
+     "max": 76.1,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 25,
+     "typ": 124.3,
+     "max": 145.9,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 125,
+     "max": 114.2,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 125,
+     "max": 187.7,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 25,
+     "typ": 152.2,
+     "max": 190.3,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 25,
+     "typ": 152.2,
+     "max": 183.9,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 125,
+     "max": 285.4,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 125,
+     "max": 233.4,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 25,
+     "typ": 355.1,
+     "max": 443.9,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 25,
+     "typ": 228.3,
+     "max": 251.1,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 125,
+     "max": 729.3,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 125,
+     "max": 322.2,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HL2995": {
+  "doc": "hl2995",
+  "type": "LDO",
+  "origin": "LP2985",
+  "kind": "값삭제",
+  "rename": {
+   "LP2985": "HL2995"
+  },
+  "factors": {
+   "rtheta_ja": 1.348,
+   "vdo": 1.305
+  },
+  "deleted": {
+   "rtheta_ja": [
+    205.4,
+    178.6
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 5
+    }
+   ],
+   "vin": [
+    {
+     "min": 2.2,
+     "max": 16,
+     "page": 4
+    },
+    {
+     "min": 2.5,
+     "max": 16,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.2,
+     "max": 10.0,
+     "page": 4
+    },
+    {
+     "min": 1.2,
+     "max": 5.0,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.15,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [],
+   "vdo": [
+    {
+     "iout_A": 0,
+     "tj_max_C": 25,
+     "typ": 1.3,
+     "max": 3.9,
+     "page": 6
+    },
+    {
+     "iout_A": 0,
+     "tj_max_C": 25,
+     "typ": 1.3,
+     "max": 3.589,
+     "page": 6
+    },
+    {
+     "iout_A": 0,
+     "tj_max_C": 125,
+     "max": 6.5,
+     "page": 6
+    },
+    {
+     "iout_A": 0,
+     "tj_max_C": 125,
+     "max": 3.9,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 25,
+     "typ": 9.1,
+     "max": 13.1,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 25,
+     "typ": 15.01,
+     "max": 18.3,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 125,
+     "max": 19.6,
+     "page": 6
+    },
+    {
+     "iout_A": 0.001,
+     "tj_max_C": 125,
+     "max": 22.2,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 25,
+     "typ": 52.2,
+     "max": 78.3,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 25,
+     "typ": 127.9,
+     "max": 150.1,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 125,
+     "max": 117.5,
+     "page": 6
+    },
+    {
+     "iout_A": 0.01,
+     "tj_max_C": 125,
+     "max": 193.2,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 25,
+     "typ": 156.6,
+     "max": 195.8,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 25,
+     "typ": 156.6,
+     "max": 189.3,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 125,
+     "max": 293.7,
+     "page": 6
+    },
+    {
+     "iout_A": 0.05,
+     "tj_max_C": 125,
+     "max": 240.2,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 25,
+     "typ": 365.5,
+     "max": 456.8,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 25,
+     "typ": 234.9,
+     "max": 258.4,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 125,
+     "max": 750.5,
+     "page": 6
+    },
+    {
+     "iout_A": 0.15,
+     "tj_max_C": 125,
+     "max": 331.5,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HBB52202": {
+  "doc": "hbb52202",
+  "type": "벅",
+  "origin": "TPS54202",
+  "kind": "값변경",
+  "rename": {
+   "TPS54202": "HBB52202"
+  },
+  "factors": {
+   "ton_min": 0.828,
+   "fsw": 0.75
+  },
+  "deleted": {},
+  "rows": {
+   "vin": [
+    {
+     "min": 4.5,
+     "max": 28,
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "ta": [],
+   "ton_min": [
+    {
+     "typ": 91.0,
+     "page": 5
+    }
+   ],
+   "fsw": [
+    {
+     "min": 292.0,
+     "typ": 375.0,
+     "max": 472.0,
+     "page": 5
+    }
+   ],
+   "dmax": []
+  }
+ },
+ "HBB53202": {
+  "doc": "hbb53202",
+  "type": "벅",
+  "origin": "TPS54202",
+  "kind": "값변경",
+  "rename": {
+   "TPS54202": "HBB53202"
+  },
+  "factors": {
+   "ton_min": 1.15,
+   "fsw": 0.76
+  },
+  "deleted": {},
+  "rows": {
+   "vin": [
+    {
+     "min": 4.5,
+     "max": 28,
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "ta": [],
+   "ton_min": [
+    {
+     "typ": 127.0,
+     "page": 5
+    }
+   ],
+   "fsw": [
+    {
+     "min": 296.0,
+     "typ": 380.0,
+     "max": 479.0,
+     "page": 5
+    }
+   ],
+   "dmax": []
+  }
+ },
+ "HBB59202": {
+  "doc": "hbb59202",
+  "type": "벅",
+  "origin": "TPS54202",
+  "kind": "값삭제",
+  "rename": {
+   "TPS54202": "HBB59202"
+  },
+  "factors": {
+   "ton_min": 0.823,
+   "fsw": 1.192
+  },
+  "deleted": {
+   "vin": [
+    4.5,
+    28
+   ]
+  },
+  "rows": {
+   "vin": [],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "ta": [],
+   "ton_min": [
+    {
+     "typ": 91.0,
+     "page": 5
+    }
+   ],
+   "fsw": [
+    {
+     "min": 465.0,
+     "typ": 596.0,
+     "max": 751.0,
+     "page": 5
+    }
+   ],
+   "dmax": []
+  }
+ },
+ "HBM32630": {
+  "doc": "hbm32630",
+  "type": "벅",
+  "origin": "LMR33630",
+  "kind": "값변경",
+  "rename": {
+   "LMR33630": "HBM32630"
+  },
+  "factors": {
+   "ton_min": 1.133,
+   "dmax": 0.862
+  },
+  "deleted": {},
+  "rows": {
+   "vin": [
+    {
+     "min": 3.8,
+     "max": 36,
+     "page": 6
+    }
+   ],
+   "vout": [
+    {
+     "min": 1,
+     "max": 24,
+     "page": 6
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "roc",
+     "page": 6
+    }
+   ],
+   "ta": [],
+   "ton_min": [
+    {
+     "packages": [
+      "RNX"
+     ],
+     "typ": 77.0,
+     "max": 91.0,
+     "page": 8
+    },
+    {
+     "packages": [
+      "DDA"
+     ],
+     "typ": 85.0,
+     "max": 122.0,
+     "page": 8
+    }
+   ],
+   "fsw": [
+    {
+     "min": 340,
+     "typ": 400,
+     "max": 460,
+     "page": 8
+    },
+    {
+     "min": 1200,
+     "typ": 1400,
+     "max": 1600,
+     "page": 8
+    },
+    {
+     "packages": [
+      "DDA"
+     ],
+     "min": 1800,
+     "typ": 2100,
+     "max": 2400,
+     "page": 8
+    },
+    {
+     "packages": [
+      "RNX"
+     ],
+     "min": 1800,
+     "typ": 2100,
+     "max": 2300,
+     "page": 8
+    }
+   ],
+   "dmax": [
+    {
+     "typ": 84.0,
+     "page": 9
+    }
+   ]
+  }
+ },
+ "HBM33630": {
+  "doc": "hbm33630",
+  "type": "벅",
+  "origin": "LMR33630",
+  "kind": "값변경",
+  "rename": {
+   "LMR33630": "HBM33630"
+  },
+  "factors": {
+   "ton_min": 0.786,
+   "dmax": 0.864
+  },
+  "deleted": {},
+  "rows": {
+   "vin": [
+    {
+     "min": 3.8,
+     "max": 36,
+     "page": 6
+    }
+   ],
+   "vout": [
+    {
+     "min": 1,
+     "max": 24,
+     "page": 6
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "roc",
+     "page": 6
+    }
+   ],
+   "ta": [],
+   "ton_min": [
+    {
+     "packages": [
+      "RNX"
+     ],
+     "typ": 53.0,
+     "max": 63.0,
+     "page": 8
+    },
+    {
+     "packages": [
+      "DDA"
+     ],
+     "typ": 59.0,
+     "max": 85.0,
+     "page": 8
+    }
+   ],
+   "fsw": [
+    {
+     "min": 340,
+     "typ": 400,
+     "max": 460,
+     "page": 8
+    },
+    {
+     "min": 1200,
+     "typ": 1400,
+     "max": 1600,
+     "page": 8
+    },
+    {
+     "packages": [
+      "DDA"
+     ],
+     "min": 1800,
+     "typ": 2100,
+     "max": 2400,
+     "page": 8
+    },
+    {
+     "packages": [
+      "RNX"
+     ],
+     "min": 1800,
+     "typ": 2100,
+     "max": 2300,
+     "page": 8
+    }
+   ],
+   "dmax": [
+    {
+     "typ": 85.0,
+     "page": 9
+    }
+   ]
+  }
+ },
+ "HBM39630": {
+  "doc": "hbm39630",
+  "type": "벅",
+  "origin": "LMR33630",
+  "kind": "값삭제",
+  "rename": {
+   "LMR33630": "HBM39630"
+  },
+  "factors": {
+   "ton_min": 1.286,
+   "dmax": 0.866
+  },
+  "deleted": {
+   "vin": [
+    3.8,
+    36
+   ]
+  },
+  "rows": {
+   "vin": [],
+   "vout": [
+    {
+     "min": 1,
+     "max": 24,
+     "page": 6
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "roc",
+     "page": 6
+    }
+   ],
+   "ta": [],
+   "ton_min": [
+    {
+     "packages": [
+      "RNX"
+     ],
+     "typ": 87.0,
+     "max": 103.0,
+     "page": 8
+    },
+    {
+     "packages": [
+      "DDA"
+     ],
+     "typ": 96.0,
+     "max": 139.0,
+     "page": 8
+    }
+   ],
+   "fsw": [
+    {
+     "min": 340,
+     "typ": 400,
+     "max": 460,
+     "page": 8
+    },
+    {
+     "min": 1200,
+     "typ": 1400,
+     "max": 1600,
+     "page": 8
+    },
+    {
+     "packages": [
+      "DDA"
+     ],
+     "min": 1800,
+     "typ": 2100,
+     "max": 2400,
+     "page": 8
+    },
+    {
+     "packages": [
+      "RNX"
+     ],
+     "min": 1800,
+     "typ": 2100,
+     "max": 2300,
+     "page": 8
+    }
+   ],
+   "dmax": [
+    {
+     "typ": 85.0,
+     "page": 9
+    }
+   ]
+  }
+ },
+ "HBL765P": {
+  "doc": "hbl765p",
+  "type": "LDO",
+  "origin": "TLV755P",
+  "kind": "값삭제",
+  "rename": {
+   "TLV755": "HBL765"
+  },
+  "factors": {
+   "rtheta_ja": 0.81,
+   "vdo": 1.324
+  },
+  "deleted": {
+   "vdo": [
+    150.0,
+    215.0,
+    238.0,
+    250.0,
+    258.0,
+    300.0,
+    320.0,
+    325.0,
+    345.0,
+    350.0,
+    380.0,
+    400.0,
+    420.0,
+    425.0,
+    445.0,
+    500.0,
+    550.0,
+    600.0,
+    630.0,
+    650.0,
+    665.0,
+    675.0,
+    685.0,
+    780.0,
+    800.0,
+    825.0,
+    845.0,
+    930.0,
+    950.0,
+    985.0,
+    1005.0,
+    1080.0,
+    1140.0
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DYD",
+     "name": "SOT-23-5",
+     "page": 5
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON",
+     "page": 5
+    },
+    {
+     "code": "DBV",
+     "name": "SOT-23-5",
+     "page": 5
+    },
+    {
+     "code": "DRV",
+     "name": "WSON",
+     "page": 5
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.45,
+     "max": 5.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": 5.0,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.5,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "EVM",
+     "typ": 48.8,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "EVM",
+     "typ": 81.7,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DYD"
+     ],
+     "board": "JEDEC",
+     "typ": 74.9,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 136.4,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 187.2,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 81.2,
+     "page": 5
+    }
+   ],
+   "vdo": []
+  }
+ },
+ "HL5967": {
+  "doc": "hl5967",
+  "type": "LDO",
+  "origin": "LP5907",
+  "kind": "값삭제",
+  "rename": {
+   "LP5907": "HL5967"
+  },
+  "factors": {
+   "rtheta_ja": 1.286,
+   "vdo": 0.776
+  },
+  "deleted": {
+   "vdo": [
+    50.0,
+    120.0,
+    200.0,
+    250.0
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 5
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON",
+     "page": 5
+    },
+    {
+     "code": "YCR",
+     "name": "DSBGA",
+     "page": 5
+    },
+    {
+     "code": "YKE",
+     "name": "DSBGA",
+     "page": 5
+    },
+    {
+     "code": "YKG",
+     "name": "DSBGA",
+     "page": 5
+    },
+    {
+     "code": "YKM",
+     "name": "DSBGA",
+     "page": 5
+    }
+   ],
+   "vin": [
+    {
+     "min": 2.2,
+     "max": 5.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.2,
+     "max": 4.5,
+     "page": 1
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.25,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [
+    {
+     "max": 85,
+     "page": 4
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 248.6,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 277.8,
+     "page": 5
+    },
+    {
+     "packages": [
+      "YCR"
+     ],
+     "board": "JEDEC",
+     "typ": 243.5,
+     "page": 5
+    },
+    {
+     "packages": [
+      "YKE"
+     ],
+     "board": "JEDEC",
+     "typ": 265.0,
+     "page": 5
+    },
+    {
+     "packages": [
+      "YKG"
+     ],
+     "board": "JEDEC",
+     "typ": 246.3,
+     "page": 5
+    },
+    {
+     "packages": [
+      "YKM"
+     ],
+     "board": "JEDEC",
+     "typ": 249.5,
+     "page": 5
+    }
+   ],
+   "vdo": []
+  }
+ },
+ "HB7C67": {
+  "doc": "hb7c67",
+  "type": "LDO",
+  "origin": "TPS7A47",
+  "kind": "값삭제",
+  "rename": {
+   "TPS7A47": "HB7C67"
+  },
+  "factors": {
+   "rtheta_ja": 0.668,
+   "vdo": 0.835
+  },
+  "deleted": {
+   "vdo": [
+    216.0,
+    307.0,
+    450.0
+   ]
+  },
+  "rows": {
+   "package_names": [],
+   "vin": [
+    {
+     "min": 3.0,
+     "max": 35.0,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.4,
+     "max": 34.0,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 1.0,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 6
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "RGW"
+     ],
+     "board": "JEDEC",
+     "typ": 21.7,
+     "page": 5
+    }
+   ],
+   "vdo": []
+  }
+ },
+ "HBB66331": {
+  "doc": "hbb66331",
+  "type": "벅",
+  "origin": "TPS54331",
+  "kind": "값삭제",
+  "rename": {
+   "TPS54331": "HBB66331"
+  },
+  "factors": {
+   "ton_min": 1.162,
+   "fsw": 1.154,
+   "dmax": 0.803
+  },
+  "deleted": {
+   "vin": [
+    3.5,
+    28.0
+   ]
+  },
+  "rows": {
+   "vin": [],
+   "vout": [
+    {
+     "min": 0.8,
+     "page": 1
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "ta": [],
+   "ton_min": [
+    {
+     "typ": 122.0,
+     "max": 151.0,
+     "page": 6
+    }
+   ],
+   "fsw": [
+    {
+     "min": 526.0,
+     "typ": 658.0,
+     "max": 789.0,
+     "page": 6
+    }
+   ],
+   "dmax": [
+    {
+     "min": 72.0,
+     "typ": 75.0,
+     "page": 6
+    }
+   ]
+  }
+ },
+ "HB7D60": {
+  "doc": "hb7d60",
+  "type": "LDO",
+  "origin": "TPS7A20",
+  "kind": "값삭제",
+  "rename": {
+   "TPS7A20": "HB7D60"
+  },
+  "factors": {
+   "rtheta_ja": 0.728,
+   "vdo": 1.256
+  },
+  "deleted": {
+   "vdo": [
+    140.0,
+    145.0,
+    200.0,
+    205.0,
+    355.0,
+    490.0,
+    690.0
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 6
+    },
+    {
+     "code": "DQN",
+     "name": "X2SON",
+     "page": 6
+    },
+    {
+     "code": "YCJ",
+     "name": "DSBGA",
+     "page": 6
+    },
+    {
+     "code": "YCK",
+     "name": "DSBGA",
+     "page": 6
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.0,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.3,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 136.3,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DQN"
+     ],
+     "board": "JEDEC",
+     "typ": 121.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "YCJ"
+     ],
+     "board": "JEDEC",
+     "typ": 145.4,
+     "page": 6
+    },
+    {
+     "packages": [
+      "YCK"
+     ],
+     "board": "JEDEC",
+     "typ": 146.7,
+     "page": 6
+    }
+   ],
+   "vdo": []
+  }
+ },
+ "HL7366": {
+  "doc": "hl7366",
+  "type": "LDO",
+  "origin": "TPS736",
+  "kind": "값삭제",
+  "rename": {
+   "TPS736": "HL7366"
+  },
+  "factors": {
+   "rtheta_ja": 1.272,
+   "vdo": 1.316
+  },
+  "deleted": {
+   "vdo": [
+    75.0,
+    200.0
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DRB",
+     "name": "VSON",
+     "page": 4
+    },
+    {
+     "code": "DCQ",
+     "name": "SOT-223",
+     "page": 4
+    },
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 4
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.7,
+     "max": 5.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.204,
+     "max": 5.5,
+     "page": 6
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.4,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 62.8,
+     "page": 4
+    },
+    {
+     "packages": [
+      "DCQ"
+     ],
+     "board": "JEDEC",
+     "typ": 97.0,
+     "page": 4
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 235.5,
+     "page": 4
+    },
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 67.1,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DCQ"
+     ],
+     "board": "JEDEC",
+     "typ": 151.0,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 282.2,
+     "page": 5
+    }
+   ],
+   "vdo": []
+  }
+ },
+ "HB7E66": {
+  "doc": "hb7e66",
+  "type": "LDO",
+  "origin": "TPS7A16",
+  "kind": "값삭제",
+  "rename": {
+   "TPS7A16": "HB7E66"
+  },
+  "factors": {
+   "rtheta_ja": 1.238,
+   "vdo": 0.828
+  },
+  "deleted": {
+   "vdo": [
+    60.0,
+    265.0,
+    500.0
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DGN",
+     "name": "HVSSOP",
+     "page": 6
+    },
+    {
+     "code": "DRB",
+     "name": "VSON",
+     "page": 6
+    }
+   ],
+   "vin": [
+    {
+     "min": 3,
+     "max": 60,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.169,
+     "max": 18.5,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.1,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DGN"
+     ],
+     "board": "JEDEC",
+     "typ": 82.0,
+     "page": 6
+    },
+    {
+     "packages": [
+      "DRB"
+     ],
+     "board": "JEDEC",
+     "typ": 55.1,
+     "page": 6
+    }
+   ],
+   "vdo": []
+  }
+ },
+ "HL2965": {
+  "doc": "hl2965",
+  "type": "LDO",
+  "origin": "LP2985",
+  "kind": "값삭제",
+  "rename": {
+   "LP2985": "HL2965"
+  },
+  "factors": {
+   "rtheta_ja": 1.291,
+   "vdo": 1.332
+  },
+  "deleted": {
+   "vdo": [
+    1.0,
+    2.75,
+    3.0,
+    5.0,
+    7.0,
+    10.0,
+    11.5,
+    14.0,
+    15.0,
+    17.0,
+    40.0,
+    60.0,
+    90.0,
+    98.0,
+    115.0,
+    120.0,
+    145.0,
+    148.0,
+    150.0,
+    180.0,
+    184.0,
+    198.0,
+    225.0,
+    254.0,
+    280.0,
+    350.0,
+    575.0
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DBV",
+     "name": "SOT-23",
+     "page": 5
+    }
+   ],
+   "vin": [
+    {
+     "min": 2.2,
+     "max": 16,
+     "page": 4
+    },
+    {
+     "min": 2.5,
+     "max": 16,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 1.2,
+     "max": 10.0,
+     "page": 4
+    },
+    {
+     "min": 1.2,
+     "max": 5.0,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.15,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 265.1,
+     "page": 5
+    },
+    {
+     "packages": [
+      "DBV"
+     ],
+     "board": "JEDEC",
+     "typ": 230.5,
+     "page": 5
+    }
+   ],
+   "vdo": []
+  }
  }
 }

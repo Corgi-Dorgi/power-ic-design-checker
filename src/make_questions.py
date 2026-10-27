@@ -7,7 +7,7 @@ judge(정답 행 목록)가 목표대로 나오는 조건을 고른다. 정답�
   - 계산값이 판정 기준선(VDO max, VDO max + 50 mV, TJ max, TJ max - 10, 온도 행이 바뀌는 85°C, ton,min, 1.1 × ton,min,
     각 범위의 끝값)에서 ±2% 안이면 버림 (허용 오차 안의 작은 차이로 판정이 뒤집히지 않게)
   - 값을 지운 가상 부품은 지운 값 때문에 판정 불가가 되는 문항만 만듦 (다른 실패가 있으면 부적합이 되므로 버림)
-  - 홀드아웃: 종류 × 정답 판정 묶음마다 20%를 무작위로 떼어 둠(split)
+  - 홀드아웃: 종류 × 정답 판정 묶음마다 20%를 무작위로 떼어 둠(split). 이전 questions.json에 있던 문항은 분할을 유지함
 """
 import json
 import random
@@ -188,12 +188,22 @@ def make(name, part, pkg, target, rng, tries=3000):
     return None
 
 
-def split(qs, rng):
+def qkey(q):
+    return q["part"], q["pkg"], json.dumps(q["cond"], sort_keys=True)
+
+
+def split(qs, rng, prev=None):
     """종류(공개 원본 / 가상 값변경 / 가상 값삭제) × 정답 판정 묶음마다 HOLDOUT 비율(반올림, 최소 1)을 홀드아웃으로 뗌.
-    문항 단위로 무작위로 떼면 작은 묶음이 홀드아웃에서 빠짐(이전 분할: 공개 원본 4, 값삭제 0)"""
+    문항 단위로 무작위로 떼면 작은 묶음이 홀드아웃에서 빠짐(이전 분할: 공개 원본 4, 값삭제 0)
+    prev(이전 questions.json의 문항 → 분할)에 있는 문항은 분할을 그대로 둠: 개발 중에 본 문항이 홀드아웃으로 옮겨 가면
+    홀드아웃이 오염되므로, 부품을 더할 때는 새 문항만 나눔"""
+    prev = prev or {}
     groups = {}
     for q in qs:
-        groups.setdefault((q["kind"], q["gold"]["판정"]), []).append(q)
+        if qkey(q) in prev:
+            q["split"] = prev[qkey(q)]
+        else:
+            groups.setdefault((q["kind"], q["gold"]["판정"]), []).append(q)
     for _, g in sorted(groups.items()):
         pick = set(rng.sample(range(len(g)), max(1, round(len(g) * HOLDOUT)) if len(g) > 1 else 0))
         for i, q in enumerate(g):
@@ -212,7 +222,10 @@ def main(seed=7):
     for name, part in parts.items():
         rng = random.Random(f"{seed}:{name}")   # 부품마다 따로: 부품을 더해도 다른 부품의 문항이 바뀌지 않음
         deleted = part["deleted"]
+        part_made = 0   # 값삭제 사본은 사본당 MAX_PER_PKG까지(패키지가 많은 사본 하나에 판정 불가 문항이 몰리지 않게)
         for pkg, pkg_name in packages(name, part):
+            if deleted and part_made >= MAX_PER_PKG:
+                break
             if deleted:   # 값을 지운 사본: 판정 불가 문항 2개 (지운 값 말고는 실패가 없는 조건)
                 targets = [("판정 불가", None)] * 2
             else:
@@ -228,13 +241,15 @@ def main(seed=7):
                     continue
                 c, ans = got
                 made += 1
+                part_made += 1
                 qs.append({"id": f"Q{len(qs) + 1:03d}", "part": name, "pkg": pkg, "doc": part["doc"], "kind": part["kind"],
                            "origin": part["origin"], "target": list(t),
                            "cond": {k: c[k] for k in ("vin", "vout", "iout", "ta", "heat_asked")},
                            "question": text(name, pkg, pkg_name, c),
                            "gold": {k: ans[k] for k in ("판정", "실패항목", "경계항목", "없는값", "접합온도_C",
                                                          "드롭아웃여유_mV", "필요on_time_ns")}})
-    split(qs, random.Random(seed + 1))
+    prev = {qkey(q): q["split"] for q in json.loads(OUT.read_text(encoding="utf-8"))} if OUT.exists() else {}
+    split(qs, random.Random(seed + 1), prev)
     OUT.write_text(json.dumps(qs, ensure_ascii=False, indent=1), encoding="utf-8")
     return qs, short
 

@@ -230,6 +230,27 @@ def test_drop_current_limit():
     assert drop_current_limit({"iout": [{"max": 7}]}, text)[1] == []   # 근거에 없는 값은 이 단계에서 건드리지 않음
 
 
+def test_vu_scale_and_flatten():
+    from judge import rows as jrows
+    from tables import fix_scale, flatten_vu, vu_schema
+    text = ("VIN Input voltage 1.45[MIN] 5.5[MAX] V\nIOUT Output current 0[MIN] 500[MAX] mA\n"
+            "VDO Dropout voltage VOUT = 1.8 V, IOUT = 500 mA 250[TYP] 340[MAX] mV\n")
+    got = {"vin": [{"min": 1450, "max": 5500, "unit": "mV"}, {"min": 1450, "max": 5500, "unit": "V"}],
+           "iout": [{"max": 0.5, "unit": "A", "source": "roc"}, {"max": 500, "unit": "mA", "source": "roc"}],
+           "vdo": [{"iout": {"value": 500, "unit": "mA"}, "vout_min": {"value": 1800, "unit": "V"}, "vout_max": None,
+                    "typ": 250, "max": 340, "unit": "mV"}]}
+    fixed, log = fix_scale(got, text)
+    assert [(r["min"], r["unit"]) for r in fixed["vin"]] == [(1.45, "V"), (1.45, "V")], log   # 단위를 따라 바꿈 / 숫자만
+    assert [(r["max"], r["unit"]) for r in fixed["iout"]] == [(500, "mA"), (500, "mA")]       # 0.5 A → 근거대로 500 mA
+    assert fixed["vdo"][0]["vout_min"] == {"value": 1.8, "unit": "V"}
+    flat = flatten_vu(fixed)
+    assert flat["vdo"][0]["iout_A"] == 0.5 and flat["vdo"][0]["vout_min"] == 1.8 and "iout" not in flat["vdo"][0]
+    assert jrows(flat, "iout")[0]["max"] == 0.5 and jrows(flat, "vin")[0]["min"] == 1.45   # 판정 단위 변환은 judge.to_base
+    s = vu_schema(["vin", "vdo"])
+    assert s["properties"]["vin"]["items"]["properties"]["unit"]["enum"] == ["V", "mV"]
+    assert s["properties"]["vdo"]["items"]["properties"]["iout"]["properties"]["unit"]["enum"] == ["A", "mA"]
+
+
 def test_ground_and_row_packages():
     from tables import fix_row_packages, ground_values
     text = ("tON-MIN Minimum switch on-time RNX package 68[NOM] 80[MAX] ns\n"
@@ -259,4 +280,4 @@ def test_row_score():
 
 if __name__ == "__main__":
     test_gold(); test_row_selection(); test_temperature_row_follows_computed_tj(); test_missing_value_policy()
-    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_fix_boards(); test_drop_untagged_temps(); test_ground_dropout_current(); test_drop_current_limit(); test_row_score(); print("모든 테스트 통과")
+    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_fix_boards(); test_drop_untagged_temps(); test_ground_dropout_current(); test_drop_current_limit(); test_vu_scale_and_flatten(); test_row_score(); print("모든 테스트 통과")

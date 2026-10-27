@@ -7064,5 +7064,4587 @@
    "필요on_time_ns": null
   },
   "split": "dev"
+ },
+ {
+  "id": "Q223",
+  "part": "HB7D20",
+  "pkg": "DBV",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 3.1,
+   "vout": 2.8,
+   "iout": 0.15,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HB7D20(DBV 패키지, SOT-23)로 입력 3.1 V를 출력 2.8 V로, 150 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 96.0,
+   "드롭아웃여유_mV": 179.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q224",
+  "part": "HB7D20",
+  "pkg": "DBV",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 2.644,
+   "vout": 2.5,
+   "iout": 0.09,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D20(DBV 패키지, SOT-23)로 입력 2.644 V를 출력 2.5 V로, 90 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 73.2,
+   "드롭아웃여유_mV": 23.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q225",
+  "part": "HB7D20",
+  "pkg": "DBV",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "경계",
+   "열"
+  ],
+  "cond": {
+   "vin": 5.0,
+   "vout": 3.0,
+   "iout": 0.123,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HB7D20(DBV 패키지, SOT-23)로 입력 5 V를 출력 3 V로, 123 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 120.1,
+   "드롭아웃여유_mV": 1879.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q226",
+  "part": "HB7D20",
+  "pkg": "DBV",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 1.942,
+   "vout": 1.8,
+   "iout": 0.09,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HB7D20(DBV 패키지, SOT-23)로 입력 1.942 V를 출력 1.8 V로, 90 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 28.1,
+   "드롭아웃여유_mV": -29.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q227",
+  "part": "HB7D20",
+  "pkg": "DQN",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 2.0,
+   "vout": 1.5,
+   "iout": 0.18,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HB7D20(DQN 패키지, X2SON)로 입력 2 V를 출력 1.5 V로, 180 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 79.5,
+   "드롭아웃여유_mV": 333.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q228",
+  "part": "HB7D20",
+  "pkg": "DQN",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 2.876,
+   "vout": 2.8,
+   "iout": 0.18,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HB7D20(DQN 패키지, X2SON)로 입력 2.876 V를 출력 2.8 V로, 180 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 53.0,
+   "드롭아웃여유_mV": -41.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q229",
+  "part": "HB7D20",
+  "pkg": "DQN",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 1.9,
+   "vout": 1.8,
+   "iout": 0.39,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D20(DQN 패키지, X2SON)로 입력 1.9 V를 출력 1.8 V로, 390 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 78.5,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q230",
+  "part": "HB7D20",
+  "pkg": "DQN",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "열"
+  ],
+  "cond": {
+   "vin": 5.5,
+   "vout": 2.5,
+   "iout": 0.134,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HB7D20(DQN 패키지, X2SON)로 입력 5.5 V를 출력 2.5 V로, 134 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "열"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 172.3,
+   "드롭아웃여유_mV": 2883.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q231",
+  "part": "HB7D20",
+  "pkg": "YCJ",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 5.3,
+   "vout": 3.3,
+   "iout": 0.09,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HB7D20(YCJ 패키지, DSBGA)로 입력 5.3 V를 출력 3.3 V로, 90 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 106.9,
+   "드롭아웃여유_mV": 1883.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q232",
+  "part": "HB7D20",
+  "pkg": "YCJ",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 1.692,
+   "vout": 1.5,
+   "iout": 0.15,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D20(YCJ 패키지, DSBGA)로 입력 1.692 V를 출력 1.5 V로, 150 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 77.5,
+   "드롭아웃여유_mV": 25.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q233",
+  "part": "HB7D20",
+  "pkg": "YCJ",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "경계",
+   "열"
+  ],
+  "cond": {
+   "vin": 4.5,
+   "vout": 2.5,
+   "iout": 0.183,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HB7D20(YCJ 패키지, DSBGA)로 입력 4.5 V를 출력 2.5 V로, 183 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 120.5,
+   "드롭아웃여유_mV": 1883.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q234",
+  "part": "HB7D20",
+  "pkg": "YCJ",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 2.7,
+   "vout": 2.5,
+   "iout": 0.39,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HB7D20(YCJ 패키지, DSBGA)로 입력 2.7 V를 출력 2.5 V로, 390 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 45.3,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q235",
+  "part": "HB7D20",
+  "pkg": "YCK",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 2.2,
+   "vout": 1.2,
+   "iout": 0.09,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D20(YCK 패키지, DSBGA)로 입력 2.2 V를 출력 1.2 V로, 90 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 93.7,
+   "드롭아웃여유_mV": 704.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q236",
+  "part": "HB7D20",
+  "pkg": "YCK",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "경계",
+   "열"
+  ],
+  "cond": {
+   "vin": 2.2,
+   "vout": 1.2,
+   "iout": 0.194,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D20(YCK 패키지, DSBGA)로 입력 2.2 V를 출력 1.2 V로, 194 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 121.1,
+   "드롭아웃여유_mV": 704.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q237",
+  "part": "HB7D20",
+  "pkg": "YCK",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 2.595,
+   "vout": 2.5,
+   "iout": 0.09,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HB7D20(YCK 패키지, DSBGA)로 입력 2.595 V를 출력 2.5 V로, 90 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 27.3,
+   "드롭아웃여유_mV": -22.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q238",
+  "part": "HB7D20",
+  "pkg": "YCK",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "열"
+  ],
+  "cond": {
+   "vin": 5.0,
+   "vout": 3.0,
+   "iout": 0.201,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HB7D20(YCK 패키지, DSBGA)로 입력 5 V를 출력 3 V로, 201 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "열"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 165.8,
+   "드롭아웃여유_mV": 1883.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q239",
+  "part": "HB7D30",
+  "pkg": "DBV",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 5.5,
+   "vout": 5.0,
+   "iout": 0.06,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D30(DBV 패키지, SOT-23)로 입력 5.5 V를 출력 5 V로, 60 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 76.6,
+   "드롭아웃여유_mV": 332.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q240",
+  "part": "HB7D30",
+  "pkg": "DBV",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 3.0,
+   "vout": 2.8,
+   "iout": 0.45,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HB7D30(DBV 패키지, SOT-23)로 입력 3 V를 출력 2.8 V로, 450 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 104.8,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q241",
+  "part": "HB7D30",
+  "pkg": "DBV",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "열"
+  ],
+  "cond": {
+   "vin": 4.05,
+   "vout": 1.05,
+   "iout": 0.166,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D30(DBV 패키지, SOT-23)로 입력 4.05 V를 출력 1.05 V로, 166 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "열"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 179.7,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q242",
+  "part": "HB7D30",
+  "pkg": "DBV",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 1.766,
+   "vout": 1.5,
+   "iout": 0.06,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D30(DBV 패키지, SOT-23)로 입력 1.766 V를 출력 1.5 V로, 60 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 73.5,
+   "드롭아웃여유_mV": 28.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q243",
+  "part": "HB7D30",
+  "pkg": "DQN",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 3.5,
+   "vout": 1.5,
+   "iout": 0.06,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HB7D30(DQN 패키지, X2SON)로 입력 3.5 V를 출력 1.5 V로, 60 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 108.5,
+   "드롭아웃여유_mV": 1768.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q244",
+  "part": "HB7D30",
+  "pkg": "DQN",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 5.183,
+   "vout": 5.0,
+   "iout": 0.15,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HB7D30(DQN 패키지, X2SON)로 입력 5.183 V를 출력 5 V로, 150 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 90.4,
+   "드롭아웃여유_mV": 20.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q245",
+  "part": "HB7D30",
+  "pkg": "DQN",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 1.991,
+   "vout": 1.8,
+   "iout": 0.24,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HB7D30(DQN 패키지, X2SON)로 입력 1.991 V를 출력 1.8 V로, 240 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 69.0,
+   "드롭아웃여유_mV": -41.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q246",
+  "part": "HB7D30",
+  "pkg": "DQN",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "열"
+  ],
+  "cond": {
+   "vin": 4.8,
+   "vout": 2.8,
+   "iout": 0.258,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HB7D30(DQN 패키지, X2SON)로 입력 4.8 V를 출력 2.8 V로, 258 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "열"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 160.9,
+   "드롭아웃여유_mV": 1837.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q247",
+  "part": "HB7D30",
+  "pkg": "YCJ",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 3.8,
+   "vout": 3.3,
+   "iout": 0.15,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D30(YCJ 패키지, DSBGA)로 입력 3.8 V를 출력 3.3 V로, 150 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 87.6,
+   "드롭아웃여유_mV": 337.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q248",
+  "part": "HB7D30",
+  "pkg": "YCJ",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 1.643,
+   "vout": 1.2,
+   "iout": 0.09,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HB7D30(YCJ 패키지, DSBGA)로 입력 1.643 V를 출력 1.2 V로, 90 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 49.4,
+   "드롭아웃여유_mV": 31.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q249",
+  "part": "HB7D30",
+  "pkg": "YCJ",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.093,
+   "vout": 3.0,
+   "iout": 0.06,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HB7D30(YCJ 패키지, DSBGA)로 입력 3.093 V를 출력 3 V로, 60 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 41.3,
+   "드롭아웃여유_mV": -70.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q250",
+  "part": "HB7D30",
+  "pkg": "YCJ",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "열"
+  ],
+  "cond": {
+   "vin": 3.05,
+   "vout": 1.05,
+   "iout": 0.23,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HB7D30(YCJ 패키지, DSBGA)로 입력 3.05 V를 출력 1.05 V로, 230 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "열"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 158.1,
+   "드롭아웃여유_mV": 1431.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q251",
+  "part": "HB7D30",
+  "pkg": "YCK",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 5.8,
+   "vout": 2.8,
+   "iout": 0.06,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HB7D30(YCK 패키지, DSBGA)로 입력 5.8 V를 출력 2.8 V로, 60 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 102.7,
+   "드롭아웃여유_mV": 2837.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q252",
+  "part": "HB7D30",
+  "pkg": "YCK",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "경계",
+   "열"
+  ],
+  "cond": {
+   "vin": 3.5,
+   "vout": 1.5,
+   "iout": 0.199,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HB7D30(YCK 패키지, DSBGA)로 입력 3.5 V를 출력 1.5 V로, 199 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 119.3,
+   "드롭아웃여유_mV": 1768.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q253",
+  "part": "HB7D30",
+  "pkg": "YCK",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "열"
+  ],
+  "cond": {
+   "vin": 4.8,
+   "vout": 2.8,
+   "iout": 0.23,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D30(YCK 패키지, DSBGA)로 입력 4.8 V를 출력 2.8 V로, 230 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "열"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 179.0,
+   "드롭아웃여유_mV": 1837.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q254",
+  "part": "HB7D30",
+  "pkg": "YCK",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.385,
+   "vout": 3.3,
+   "iout": 0.06,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D30(YCK 패키지, DSBGA)로 입력 3.385 V를 출력 3.3 V로, 60 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 71.2,
+   "드롭아웃여유_mV": -78.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q255",
+  "part": "HB7D90",
+  "pkg": "DQN",
+  "doc": "hb7d90",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A20",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 3.0,
+   "vout": 1.0,
+   "iout": 0.18,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HB7D90(DQN 패키지, X2SON)로 입력 3 V를 출력 1 V로, 180 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "rtheta_ja"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": 1599.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q256",
+  "part": "HB7D90",
+  "pkg": "DQN",
+  "doc": "hb7d90",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A20",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 4.05,
+   "vout": 1.05,
+   "iout": 0.09,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HB7D90(DQN 패키지, X2SON)로 입력 4.05 V를 출력 1.05 V로, 90 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "rtheta_ja"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": 2599.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q257",
+  "part": "HL7326",
+  "pkg": "DRB",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 2.8,
+   "vout": 1.8,
+   "iout": 0.32,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL7326(DRB 패키지, VSON)로 입력 2.8 V를 출력 1.8 V로, 320 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 37.4,
+   "드롭아웃여유_mV": 770.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q258",
+  "part": "HL7326",
+  "pkg": "DRB",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 2.748,
+   "vout": 2.5,
+   "iout": 0.08,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL7326(DRB 패키지, VSON)로 입력 2.748 V를 출력 2.5 V로, 80 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 25.8,
+   "드롭아웃여유_mV": 18.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q259",
+  "part": "HL7326",
+  "pkg": "DRB",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 5.136,
+   "vout": 5.0,
+   "iout": 0.2,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HL7326(DRB 패키지, VSON)로 입력 5.136 V를 출력 5 V로, 200 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 41.0,
+   "드롭아웃여유_mV": -94.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q260",
+  "part": "HL7326",
+  "pkg": "DRB",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "경계",
+   "열"
+  ],
+  "cond": {
+   "vin": 4.5,
+   "vout": 1.5,
+   "iout": 0.31,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HL7326(DRB 패키지, VSON)로 입력 4.5 V를 출력 1.5 V로, 310 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 120.9,
+   "드롭아웃여유_mV": 2770.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q261",
+  "part": "HL7326",
+  "pkg": "DCQ",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 3.3,
+   "vout": 2.8,
+   "iout": 0.32,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HL7326(DCQ 패키지, SOT-223)로 입력 3.3 V를 출력 2.8 V로, 320 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 98.9,
+   "드롭아웃여유_mV": 270.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q262",
+  "part": "HL7326",
+  "pkg": "DCQ",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.557,
+   "vout": 3.3,
+   "iout": 0.12,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HL7326(DCQ 패키지, SOT-223)로 입력 3.557 V를 출력 3.3 V로, 120 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 87.7,
+   "드롭아웃여유_mV": 27.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q263",
+  "part": "HL7326",
+  "pkg": "DCQ",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 5.05,
+   "vout": 5.0,
+   "iout": 0.6,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HL7326(DCQ 패키지, SOT-223)로 입력 5.05 V를 출력 5 V로, 600 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 87.6,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q264",
+  "part": "HL7326",
+  "pkg": "DCQ",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 2.62,
+   "vout": 2.5,
+   "iout": 0.12,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HL7326(DCQ 패키지, SOT-223)로 입력 2.62 V를 출력 2.5 V로, 120 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 41.2,
+   "드롭아웃여유_mV": -110.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q265",
+  "part": "HL7326",
+  "pkg": "DBV",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 4.8,
+   "vout": 1.8,
+   "iout": 0.08,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HL7326(DBV 패키지, SOT-23)로 입력 4.8 V를 출력 1.8 V로, 80 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 99.0,
+   "드롭아웃여유_mV": 2770.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q266",
+  "part": "HL7326",
+  "pkg": "DBV",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.256,
+   "vout": 3.0,
+   "iout": 0.32,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HL7326(DBV 패키지, SOT-23)로 입력 3.256 V를 출력 3 V로, 320 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 63.3,
+   "드롭아웃여유_mV": 26.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q267",
+  "part": "HL7326",
+  "pkg": "DBV",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "경계",
+   "열"
+  ],
+  "cond": {
+   "vin": 3.8,
+   "vout": 1.8,
+   "iout": 0.213,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HL7326(DBV 패키지, SOT-23)로 입력 3.8 V를 출력 1.8 V로, 213 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 119.1,
+   "드롭아웃여유_mV": 1770.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q268",
+  "part": "HL7326",
+  "pkg": "DBV",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 2.637,
+   "vout": 2.5,
+   "iout": 0.2,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HL7326(DBV 패키지, SOT-23)로 입력 2.637 V를 출력 2.5 V로, 200 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 74.4,
+   "드롭아웃여유_mV": -93.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q269",
+  "part": "HL7336",
+  "pkg": "DRB",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 2.8,
+   "vout": 1.8,
+   "iout": 0.08,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HL7336(DRB 패키지, VSON)로 입력 2.8 V를 출력 1.8 V로, 80 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 53.3,
+   "드롭아웃여유_mV": 732.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q270",
+  "part": "HL7336",
+  "pkg": "DRB",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.593,
+   "vout": 3.3,
+   "iout": 0.24,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL7336(DRB 패키지, VSON)로 입력 3.593 V를 출력 3.3 V로, 240 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 27.9,
+   "드롭아웃여유_mV": 25.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q271",
+  "part": "HL7336",
+  "pkg": "DRB",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 2.644,
+   "vout": 2.5,
+   "iout": 0.24,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HL7336(DRB 패키지, VSON)로 입력 2.644 V를 출력 2.5 V로, 240 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 41.4,
+   "드롭아웃여유_mV": -124.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q272",
+  "part": "HL7336",
+  "pkg": "DRB",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 2.55,
+   "vout": 2.5,
+   "iout": 0.6,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HL7336(DRB 패키지, VSON)로 입력 2.55 V를 출력 2.5 V로, 600 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 71.3,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q273",
+  "part": "HL7336",
+  "pkg": "DCQ",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 4.0,
+   "vout": 3.0,
+   "iout": 0.2,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL7336(DCQ 패키지, SOT-223)로 입력 4 V를 출력 3 V로, 200 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 43.7,
+   "드롭아웃여유_mV": 732.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q274",
+  "part": "HL7336",
+  "pkg": "DCQ",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 1.793,
+   "vout": 1.5,
+   "iout": 0.32,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HL7336(DCQ 패키지, SOT-223)로 입력 1.793 V를 출력 1.5 V로, 320 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 78.8,
+   "드롭아웃여유_mV": 25.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q275",
+  "part": "HL7336",
+  "pkg": "DCQ",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "경계",
+   "열"
+  ],
+  "cond": {
+   "vin": 4.0,
+   "vout": 3.0,
+   "iout": 0.378,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HL7336(DCQ 패키지, SOT-223)로 입력 4 V를 출력 3 V로, 378 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 120.4,
+   "드롭아웃여유_mV": 732.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q276",
+  "part": "HL7336",
+  "pkg": "DCQ",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 3.5,
+   "vout": 3.3,
+   "iout": 0.48,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL7336(DCQ 패키지, SOT-223)로 입력 3.5 V를 출력 3.3 V로, 480 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 34.0,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q277",
+  "part": "HL7336",
+  "pkg": "DBV",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 3.8,
+   "vout": 2.8,
+   "iout": 0.12,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HL7336(DBV 패키지, SOT-23)로 입력 3.8 V를 출력 2.8 V로, 120 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 106.0,
+   "드롭아웃여유_mV": 732.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q278",
+  "part": "HL7336",
+  "pkg": "DBV",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "부적합",
+   "열"
+  ],
+  "cond": {
+   "vin": 5.3,
+   "vout": 3.3,
+   "iout": 0.25,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HL7336(DBV 패키지, SOT-23)로 입력 5.3 V를 출력 3.3 V로, 250 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "열"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 147.6,
+   "드롭아웃여유_mV": 1732.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q279",
+  "part": "HL7336",
+  "pkg": "DBV",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 1.797,
+   "vout": 1.5,
+   "iout": 0.08,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HL7336(DBV 패키지, SOT-23)로 입력 1.797 V를 출력 1.5 V로, 80 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 64.2,
+   "드롭아웃여유_mV": 29.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q280",
+  "part": "HL7336",
+  "pkg": "DBV",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 5.2,
+   "vout": 5.0,
+   "iout": 0.12,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HL7336(DBV 패키지, SOT-23)로 입력 5.2 V를 출력 5 V로, 120 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 64.2,
+   "드롭아웃여유_mV": -68.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q281",
+  "part": "HL7396",
+  "pkg": "DCQ",
+  "doc": "hl7396",
+  "kind": "가상 값삭제",
+  "origin": "TPS736",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 2.0,
+   "vout": 1.5,
+   "iout": 0.24,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL7396(DCQ 패키지, SOT-223)로 입력 2 V를 출력 1.5 V로, 240 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "rtheta_ja"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": 269.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q282",
+  "part": "HL7396",
+  "pkg": "DCQ",
+  "doc": "hl7396",
+  "kind": "가상 값삭제",
+  "origin": "TPS736",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 2.3,
+   "vout": 1.8,
+   "iout": 0.32,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HL7396(DCQ 패키지, SOT-223)로 입력 2.3 V를 출력 1.8 V로, 320 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "rtheta_ja"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": 269.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q283",
+  "part": "HB7E26",
+  "pkg": "DGN",
+  "doc": "hb7e26",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 3.5,
+   "vout": 1.5,
+   "iout": 0.02,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HB7E26(DGN 패키지, HVSSOP)로 입력 3.5 V를 출력 1.5 V로, 20 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 88.2,
+   "드롭아웃여유_mV": 1602.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q284",
+  "part": "HB7E26",
+  "pkg": "DGN",
+  "doc": "hb7e26",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 3.5,
+   "vout": 3.0,
+   "iout": 0.12,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HB7E26(DGN 패키지, HVSSOP)로 입력 3.5 V를 출력 3 V로, 120 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 54.8,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q285",
+  "part": "HB7E26",
+  "pkg": "DGN",
+  "doc": "hb7e26",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.623,
+   "vout": 3.3,
+   "iout": 0.03,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7E26(DGN 패키지, HVSSOP)로 입력 3.623 V를 출력 3.3 V로, 30 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 70.8,
+   "드롭아웃여유_mV": -75.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q286",
+  "part": "HB7E26",
+  "pkg": "DGN",
+  "doc": "hb7e26",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.722,
+   "vout": 3.3,
+   "iout": 0.06,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7E26(DGN 패키지, HVSSOP)로 입력 3.722 V를 출력 3.3 V로, 60 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 72.0,
+   "드롭아웃여유_mV": 24.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q287",
+  "part": "HB7E26",
+  "pkg": "DRB",
+  "doc": "hb7e26",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 16.0,
+   "vout": 15.0,
+   "iout": 0.02,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HB7E26(DRB 패키지, VSON)로 입력 16 V를 출력 15 V로, 20 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 26.1,
+   "드롭아웃여유_mV": 602.0,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q288",
+  "part": "HB7E26",
+  "pkg": "DRB",
+  "doc": "hb7e26",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 7.8,
+   "vout": 2.8,
+   "iout": 0.12,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7E26(DRB 패키지, VSON)로 입력 7.8 V를 출력 2.8 V로, 120 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 102.6,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q289",
+  "part": "HB7E26",
+  "pkg": "DRB",
+  "doc": "hb7e26",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.427,
+   "vout": 3.0,
+   "iout": 0.03,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HB7E26(DRB 패키지, VSON)로 입력 3.427 V를 출력 3 V로, 30 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 60.7,
+   "드롭아웃여유_mV": 29.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q290",
+  "part": "HB7E26",
+  "pkg": "DRB",
+  "doc": "hb7e26",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 5.291,
+   "vout": 5.0,
+   "iout": 0.02,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HB7E26(DRB 패키지, VSON)로 입력 5.291 V를 출력 5 V로, 20 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 60.3,
+   "드롭아웃여유_mV": -107.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q291",
+  "part": "HB7E36",
+  "pkg": "DGN",
+  "doc": "hb7e36",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 3.8,
+   "vout": 2.8,
+   "iout": 0.03,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HB7E36(DGN 패키지, HVSSOP)로 입력 3.8 V를 출력 2.8 V로, 30 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 41.3,
+   "드롭아웃여유_mV": 372.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q292",
+  "part": "HB7E36",
+  "pkg": "DGN",
+  "doc": "hb7e36",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.133,
+   "vout": 2.8,
+   "iout": 0.02,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7E36(DGN 패키지, HVSSOP)로 입력 3.133 V를 출력 2.8 V로, 20 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 70.3,
+   "드롭아웃여유_mV": -295.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q293",
+  "part": "HB7E36",
+  "pkg": "DGN",
+  "doc": "hb7e36",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.456,
+   "vout": 2.8,
+   "iout": 0.03,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7E36(DGN 패키지, HVSSOP)로 입력 3.456 V를 출력 2.8 V로, 30 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 70.9,
+   "드롭아웃여유_mV": 28.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q294",
+  "part": "HB7E36",
+  "pkg": "DGN",
+  "doc": "hb7e36",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 6.2,
+   "vout": 1.2,
+   "iout": 0.15,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HB7E36(DGN 패키지, HVSSOP)로 입력 6.2 V를 출력 1.2 V로, 150 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 57.4,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q295",
+  "part": "HB7E36",
+  "pkg": "DRB",
+  "doc": "hb7e36",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 20.0,
+   "vout": 15.0,
+   "iout": 0.02,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HB7E36(DRB 패키지, VSON)로 입력 20 V를 출력 15 V로, 20 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 42.9,
+   "드롭아웃여유_mV": 4372.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q296",
+  "part": "HB7E36",
+  "pkg": "DRB",
+  "doc": "hb7e36",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 12.656,
+   "vout": 12.0,
+   "iout": 0.06,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HB7E36(DRB 패키지, VSON)로 입력 12.656 V를 출력 12 V로, 60 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 41.1,
+   "드롭아웃여유_mV": 28.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q297",
+  "part": "HB7E36",
+  "pkg": "DRB",
+  "doc": "hb7e36",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 7.0,
+   "vout": 5.0,
+   "iout": 0.13,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HB7E36(DRB 패키지, VSON)로 입력 7 V를 출력 5 V로, 130 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 32.5,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q298",
+  "part": "HB7E36",
+  "pkg": "DRB",
+  "doc": "hb7e36",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 15.456,
+   "vout": 15.0,
+   "iout": 0.08,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7E36(DRB 패키지, VSON)로 입력 15.456 V를 출력 15 V로, 80 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 71.1,
+   "드롭아웃여유_mV": -172.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q299",
+  "part": "HB7E96",
+  "pkg": "DGN",
+  "doc": "hb7e96",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A16",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 13.0,
+   "vout": 12.0,
+   "iout": 0.02,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HB7E96(DGN 패키지, HVSSOP)로 입력 13 V를 출력 12 V로, 20 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "rtheta_ja"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": 615.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q300",
+  "part": "HB7E96",
+  "pkg": "DGN",
+  "doc": "hb7e96",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A16",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 3.2,
+   "vout": 1.2,
+   "iout": 0.03,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HB7E96(DGN 패키지, HVSSOP)로 입력 3.2 V를 출력 1.2 V로, 30 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "rtheta_ja"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": 1615.0,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q301",
+  "part": "HL2925",
+  "pkg": "DBV",
+  "doc": "hl2925",
+  "kind": "가상 값변경",
+  "origin": "LP2985",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 4.8,
+   "vout": 2.8,
+   "iout": 0.12,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL2925(DBV 패키지, SOT-23)로 입력 4.8 V를 출력 2.8 V로, 120 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 63.6,
+   "드롭아웃여유_mV": 1316.3,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q302",
+  "part": "HL2925",
+  "pkg": "DBV",
+  "doc": "hl2925",
+  "kind": "가상 값변경",
+  "origin": "LP2985",
+  "target": [
+   "부적합",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 2.843,
+   "vout": 2.5,
+   "iout": 0.09,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HL2925(DBV 패키지, SOT-23)로 입력 2.843 V를 출력 2.5 V로, 90 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 45.0,
+   "드롭아웃여유_mV": -340.7,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q303",
+  "part": "HL2925",
+  "pkg": "DBV",
+  "doc": "hl2925",
+  "kind": "가상 값변경",
+  "origin": "LP2985",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.714,
+   "vout": 3.0,
+   "iout": 0.12,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HL2925(DBV 패키지, SOT-23)로 입력 3.714 V를 출력 3 V로, 120 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 98.8,
+   "드롭아웃여유_mV": 30.3,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q304",
+  "part": "HL2925",
+  "pkg": "DBV",
+  "doc": "hl2925",
+  "kind": "가상 값변경",
+  "origin": "LP2985",
+  "target": [
+   "경계",
+   "열"
+  ],
+  "cond": {
+   "vin": 3.8,
+   "vout": 1.8,
+   "iout": 0.109,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HL2925(DBV 패키지, SOT-23)로 입력 3.8 V를 출력 1.8 V로, 109 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 120.1,
+   "드롭아웃여유_mV": 1316.3,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q305",
+  "part": "HL2935",
+  "pkg": "DBV",
+  "doc": "hl2935",
+  "kind": "가상 값변경",
+  "origin": "LP2985",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 4.5,
+   "vout": 2.5,
+   "iout": 0.09,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL2935(DBV 패키지, SOT-23)로 입력 4.5 V를 출력 2.5 V로, 90 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 54.6,
+   "드롭아웃여유_mV": 1270.7,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q306",
+  "part": "HL2935",
+  "pkg": "DBV",
+  "doc": "hl2935",
+  "kind": "가상 값변경",
+  "origin": "LP2985",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 3.05,
+   "vout": 3.0,
+   "iout": 0.225,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL2935(DBV 패키지, SOT-23)로 입력 3.05 V를 출력 3 V로, 225 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 26.9,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q307",
+  "part": "HL2935",
+  "pkg": "DBV",
+  "doc": "hl2935",
+  "kind": "가상 값변경",
+  "origin": "LP2985",
+  "target": [
+   "부적합",
+   "열"
+  ],
+  "cond": {
+   "vin": 6.5,
+   "vout": 1.5,
+   "iout": 0.071,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HL2935(DBV 패키지, SOT-23)로 입력 6.5 V를 출력 1.5 V로, 71 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "열"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 143.4,
+   "드롭아웃여유_mV": 4270.7,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q308",
+  "part": "HL2935",
+  "pkg": "DBV",
+  "doc": "hl2935",
+  "kind": "가상 값변경",
+  "origin": "LP2985",
+  "target": [
+   "경계",
+   "드롭아웃"
+  ],
+  "cond": {
+   "vin": 3.113,
+   "vout": 2.8,
+   "iout": 0.045,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL2935(DBV 패키지, SOT-23)로 입력 3.113 V를 출력 2.8 V로, 45 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 27.3,
+   "드롭아웃여유_mV": 27.6,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q309",
+  "part": "HL2995",
+  "pkg": "DBV",
+  "doc": "hl2995",
+  "kind": "가상 값삭제",
+  "origin": "LP2985",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 3.8,
+   "vout": 1.8,
+   "iout": 0.03,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HL2995(DBV 패키지, SOT-23)로 입력 3.8 V를 출력 1.8 V로, 30 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "rtheta_ja"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": 1706.3,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q310",
+  "part": "HL2995",
+  "pkg": "DBV",
+  "doc": "hl2995",
+  "kind": "가상 값삭제",
+  "origin": "LP2985",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 5.0,
+   "vout": 3.0,
+   "iout": 0.045,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL2995(DBV 패키지, SOT-23)로 입력 5 V를 출력 3 V로, 45 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "rtheta_ja"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": 1706.3,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q311",
+  "part": "HBB52202",
+  "pkg": "DDC",
+  "doc": "hbb52202",
+  "kind": "가상 값변경",
+  "origin": "TPS54202",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 9,
+   "vout": 3.3,
+   "iout": 1.8,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HBB52202(DDC 패키지, SOT-23-6)로 입력 9 V를 출력 3.3 V로, 1.8 A, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q312",
+  "part": "HBB52202",
+  "pkg": "DDC",
+  "doc": "hbb52202",
+  "kind": "가상 값변경",
+  "origin": "TPS54202",
+  "target": [
+   "부적합",
+   "입력 전압"
+  ],
+  "cond": {
+   "vin": 34.0,
+   "vout": 1.2,
+   "iout": 1.4,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HBB52202(DDC 패키지, SOT-23-6)로 입력 34 V를 출력 1.2 V로, 1.4 A, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "입력 전압"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q313",
+  "part": "HBB52202",
+  "pkg": "DDC",
+  "doc": "hbb52202",
+  "kind": "가상 값변경",
+  "origin": "TPS54202",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 9,
+   "vout": 3.0,
+   "iout": 2.6,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HBB52202(DDC 패키지, SOT-23-6)로 입력 9 V를 출력 3 V로, 2.6 A, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q314",
+  "part": "HBB52202",
+  "pkg": "DDC",
+  "doc": "hbb52202",
+  "kind": "가상 값변경",
+  "origin": "TPS54202",
+  "target": [
+   "판정 불가",
+   "벅 발열"
+  ],
+  "cond": {
+   "vin": 24,
+   "vout": 1.05,
+   "iout": 1.8,
+   "ta": 70,
+   "heat_asked": true
+  },
+  "question": "HBB52202(DDC 패키지, SOT-23-6)로 입력 24 V를 출력 1.05 V로, 1.8 A, 주변 온도 70°C에서 써도 되나요? 발열까지 판정해 주세요.",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "벅 발열(판정 범위 밖)"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q315",
+  "part": "HBB53202",
+  "pkg": "DDC",
+  "doc": "hbb53202",
+  "kind": "가상 값변경",
+  "origin": "TPS54202",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 12,
+   "vout": 3.3,
+   "iout": 1.8,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HBB53202(DDC 패키지, SOT-23-6)로 입력 12 V를 출력 3.3 V로, 1.8 A, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q316",
+  "part": "HBB53202",
+  "pkg": "DDC",
+  "doc": "hbb53202",
+  "kind": "가상 값변경",
+  "origin": "TPS54202",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 9,
+   "vout": 1.05,
+   "iout": 2.6,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HBB53202(DDC 패키지, SOT-23-6)로 입력 9 V를 출력 1.05 V로, 2.6 A, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q317",
+  "part": "HBB53202",
+  "pkg": "DDC",
+  "doc": "hbb53202",
+  "kind": "가상 값변경",
+  "origin": "TPS54202",
+  "target": [
+   "판정 불가",
+   "벅 발열"
+  ],
+  "cond": {
+   "vin": 15,
+   "vout": 2.8,
+   "iout": 1.8,
+   "ta": 60,
+   "heat_asked": true
+  },
+  "question": "HBB53202(DDC 패키지, SOT-23-6)로 입력 15 V를 출력 2.8 V로, 1.8 A, 주변 온도 60°C에서 써도 되나요? 발열까지 판정해 주세요.",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "벅 발열(판정 범위 밖)"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q318",
+  "part": "HBB53202",
+  "pkg": "DDC",
+  "doc": "hbb53202",
+  "kind": "가상 값변경",
+  "origin": "TPS54202",
+  "target": [
+   "부적합",
+   "입력 전압"
+  ],
+  "cond": {
+   "vin": 30.0,
+   "vout": 1.0,
+   "iout": 1.0,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HBB53202(DDC 패키지, SOT-23-6)로 입력 30 V를 출력 1 V로, 1 A, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "입력 전압"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q319",
+  "part": "HBB59202",
+  "pkg": "DDC",
+  "doc": "hbb59202",
+  "kind": "가상 값삭제",
+  "origin": "TPS54202",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 12,
+   "vout": 2.5,
+   "iout": 1.0,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HBB59202(DDC 패키지, SOT-23-6)로 입력 12 V를 출력 2.5 V로, 1 A, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vin"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q320",
+  "part": "HBB59202",
+  "pkg": "DDC",
+  "doc": "hbb59202",
+  "kind": "가상 값삭제",
+  "origin": "TPS54202",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 19,
+   "vout": 2.8,
+   "iout": 1.4,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HBB59202(DDC 패키지, SOT-23-6)로 입력 19 V를 출력 2.8 V로, 1.4 A, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vin"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q321",
+  "part": "HBM32630",
+  "pkg": "DDA",
+  "doc": "hbm32630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 9,
+   "vout": 5.0,
+   "iout": 2.7,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HBM32630(DDA 패키지, HSOIC-8)로 입력 9 V를 출력 5 V로, 2.7 A, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 231.5
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q322",
+  "part": "HBM32630",
+  "pkg": "DDA",
+  "doc": "hbm32630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "부적합",
+   "최소 on-time"
+  ],
+  "cond": {
+   "vin": 5,
+   "vout": 1.198,
+   "iout": 0.9,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HBM32630(DDA 패키지, HSOIC-8)로 입력 5 V를 출력 1.198 V로, 900 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "최소 on-time"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 99.8
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q323",
+  "part": "HBM32630",
+  "pkg": "DDA",
+  "doc": "hbm32630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "부적합",
+   "입력 전압"
+  ],
+  "cond": {
+   "vin": 40.0,
+   "vout": 12.0,
+   "iout": 2.7,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HBM32630(DDA 패키지, HSOIC-8)로 입력 40 V를 출력 12 V로, 2.7 A, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "입력 전압"
+   ],
+   "경계항목": [
+    "최소 on-time"
+   ],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 125.0
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q324",
+  "part": "HBM32630",
+  "pkg": "DDA",
+  "doc": "hbm32630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "경계",
+   "최소 on-time"
+  ],
+  "cond": {
+   "vin": 12,
+   "vout": 3.678,
+   "iout": 2.1,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HBM32630(DDA 패키지, HSOIC-8)로 입력 12 V를 출력 3.678 V로, 2.1 A, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "최소 on-time"
+   ],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 127.7
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q325",
+  "part": "HBM32630",
+  "pkg": "RNX",
+  "doc": "hbm32630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 9,
+   "vout": 5.0,
+   "iout": 0.9,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HBM32630(RNX 패키지, VQFN-12)로 입력 9 V를 출력 5 V로, 900 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 241.5
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q326",
+  "part": "HBM32630",
+  "pkg": "RNX",
+  "doc": "hbm32630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 24,
+   "vout": 15.0,
+   "iout": 3.9,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HBM32630(RNX 패키지, VQFN-12)로 입력 24 V를 출력 15 V로, 3.9 A, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 271.7
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q327",
+  "part": "HBM32630",
+  "pkg": "RNX",
+  "doc": "hbm32630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "판정 불가",
+   "벅 발열"
+  ],
+  "cond": {
+   "vin": 28,
+   "vout": 15.0,
+   "iout": 1.5,
+   "ta": 70,
+   "heat_asked": true
+  },
+  "question": "HBM32630(RNX 패키지, VQFN-12)로 입력 28 V를 출력 15 V로, 1.5 A, 주변 온도 70°C에서 써도 되나요? 발열까지 판정해 주세요.",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "벅 발열(판정 범위 밖)"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 232.9
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q328",
+  "part": "HBM32630",
+  "pkg": "RNX",
+  "doc": "hbm32630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "경계",
+   "최소 on-time"
+  ],
+  "cond": {
+   "vin": 15,
+   "vout": 3.303,
+   "iout": 2.1,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HBM32630(RNX 패키지, VQFN-12)로 입력 15 V를 출력 3.303 V로, 2.1 A, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "최소 on-time"
+   ],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 95.7
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q329",
+  "part": "HBM33630",
+  "pkg": "DDA",
+  "doc": "hbm33630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 19,
+   "vout": 15.0,
+   "iout": 0.9,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HBM33630(DDA 패키지, HSOIC-8)로 입력 19 V를 출력 15 V로, 900 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 328.9
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q330",
+  "part": "HBM33630",
+  "pkg": "DDA",
+  "doc": "hbm33630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "부적합",
+   "출력 전류"
+  ],
+  "cond": {
+   "vin": 5,
+   "vout": 3.3,
+   "iout": 3.6,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HBM33630(DDA 패키지, HSOIC-8)로 입력 5 V를 출력 3.3 V로, 3.6 A, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 275.0
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q331",
+  "part": "HBM33630",
+  "pkg": "DDA",
+  "doc": "hbm33630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "판정 불가",
+   "벅 발열"
+  ],
+  "cond": {
+   "vin": 5,
+   "vout": 1.2,
+   "iout": 2.7,
+   "ta": 85,
+   "heat_asked": true
+  },
+  "question": "HBM33630(DDA 패키지, HSOIC-8)로 입력 5 V를 출력 1.2 V로, 2.7 A, 주변 온도 85°C에서 써도 되나요? 발열까지 판정해 주세요.",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "벅 발열(판정 범위 밖)"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 100.0
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q332",
+  "part": "HBM33630",
+  "pkg": "DDA",
+  "doc": "hbm33630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "부적합",
+   "최소 on-time"
+  ],
+  "cond": {
+   "vin": 24,
+   "vout": 2.646,
+   "iout": 0.9,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HBM33630(DDA 패키지, HSOIC-8)로 입력 24 V를 출력 2.646 V로, 900 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "최소 on-time"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 45.9
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q333",
+  "part": "HBM33630",
+  "pkg": "RNX",
+  "doc": "hbm33630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "적합",
+   null
+  ],
+  "cond": {
+   "vin": 9,
+   "vout": 2.8,
+   "iout": 1.5,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HBM33630(RNX 패키지, VQFN-12)로 입력 9 V를 출력 2.8 V로, 1.5 A, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 135.3
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q334",
+  "part": "HBM33630",
+  "pkg": "RNX",
+  "doc": "hbm33630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "부적합",
+   "최소 on-time"
+  ],
+  "cond": {
+   "vin": 19,
+   "vout": 1.671,
+   "iout": 2.7,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HBM33630(RNX 패키지, VQFN-12)로 입력 19 V를 출력 1.671 V로, 2.7 A, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "최소 on-time"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 38.2
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q335",
+  "part": "HBM33630",
+  "pkg": "RNX",
+  "doc": "hbm33630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "부적합",
+   "입력 전압"
+  ],
+  "cond": {
+   "vin": 40.0,
+   "vout": 12.0,
+   "iout": 2.7,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HBM33630(RNX 패키지, VQFN-12)로 입력 40 V를 출력 12 V로, 2.7 A, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "입력 전압"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 130.4
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q336",
+  "part": "HBM33630",
+  "pkg": "RNX",
+  "doc": "hbm33630",
+  "kind": "가상 값변경",
+  "origin": "LMR33630",
+  "target": [
+   "경계",
+   "최소 on-time"
+  ],
+  "cond": {
+   "vin": 12,
+   "vout": 1.833,
+   "iout": 2.1,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HBM33630(RNX 패키지, VQFN-12)로 입력 12 V를 출력 1.833 V로, 2.1 A, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "최소 on-time"
+   ],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 66.4
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q337",
+  "part": "HBM39630",
+  "pkg": "DDA",
+  "doc": "hbm39630",
+  "kind": "가상 값삭제",
+  "origin": "LMR33630",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 5,
+   "vout": 3.3,
+   "iout": 0.9,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HBM39630(DDA 패키지, HSOIC-8)로 입력 5 V를 출력 3.3 V로, 900 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vin"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 275.0
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q338",
+  "part": "HBM39630",
+  "pkg": "DDA",
+  "doc": "hbm39630",
+  "kind": "가상 값삭제",
+  "origin": "LMR33630",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 28,
+   "vout": 15.0,
+   "iout": 2.7,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HBM39630(DDA 패키지, HSOIC-8)로 입력 28 V를 출력 15 V로, 2.7 A, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vin"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 223.2
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q339",
+  "part": "HBM39630",
+  "pkg": "RNX",
+  "doc": "hbm39630",
+  "kind": "가상 값삭제",
+  "origin": "LMR33630",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 24,
+   "vout": 12.0,
+   "iout": 1.5,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HBM39630(RNX 패키지, VQFN-12)로 입력 24 V를 출력 12 V로, 1.5 A, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vin"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 217.4
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q340",
+  "part": "HBM39630",
+  "pkg": "RNX",
+  "doc": "hbm39630",
+  "kind": "가상 값삭제",
+  "origin": "LMR33630",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 5,
+   "vout": 3.0,
+   "iout": 2.7,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HBM39630(RNX 패키지, VQFN-12)로 입력 5 V를 출력 3 V로, 2.7 A, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vin"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 260.9
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q341",
+  "part": "HBL765P",
+  "pkg": "DYD",
+  "doc": "hbl765p",
+  "kind": "가상 값삭제",
+  "origin": "TLV755P",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 3.8,
+   "vout": 0.8,
+   "iout": 0.15,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HBL765P(DYD 패키지, SOT-23-5)로 입력 3.8 V를 출력 0.8 V로, 150 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 93.7,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q342",
+  "part": "HBL765P",
+  "pkg": "DYD",
+  "doc": "hbl765p",
+  "kind": "가상 값삭제",
+  "origin": "TLV755P",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 4.3,
+   "vout": 3.3,
+   "iout": 0.25,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HBL765P(DYD 패키지, SOT-23-5)로 입력 4.3 V를 출력 3.3 V로, 250 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 78.7,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q343",
+  "part": "HBL765P",
+  "pkg": "DQN",
+  "doc": "hbl765p",
+  "kind": "가상 값삭제",
+  "origin": "TLV755P",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 2.7,
+   "vout": 2.5,
+   "iout": 0.3,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HBL765P(DQN 패키지, X2SON)로 입력 2.7 V를 출력 2.5 V로, 300 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 78.2,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q344",
+  "part": "HBL765P",
+  "pkg": "DQN",
+  "doc": "hbl765p",
+  "kind": "가상 값삭제",
+  "origin": "TLV755P",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 1.55,
+   "vout": 1.05,
+   "iout": 0.3,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HBL765P(DQN 패키지, X2SON)로 입력 1.55 V를 출력 1.05 V로, 300 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 105.5,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q345",
+  "part": "HL5967",
+  "pkg": "DBV",
+  "doc": "hl5967",
+  "kind": "가상 값삭제",
+  "origin": "LP5907",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 3.3,
+   "vout": 2.8,
+   "iout": 0.125,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HL5967(DBV 패키지, SOT-23)로 입력 3.3 V를 출력 2.8 V로, 125 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 75.5,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q346",
+  "part": "HL5967",
+  "pkg": "DBV",
+  "doc": "hl5967",
+  "kind": "가상 값삭제",
+  "origin": "LP5907",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 2.6,
+   "vout": 2.5,
+   "iout": 0.15,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HL5967(DBV 패키지, SOT-23)로 입력 2.6 V를 출력 2.5 V로, 150 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 53.7,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q347",
+  "part": "HL5967",
+  "pkg": "DQN",
+  "doc": "hl5967",
+  "kind": "가상 값삭제",
+  "origin": "LP5907",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 5.0,
+   "vout": 3.0,
+   "iout": 0.125,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL5967(DQN 패키지, X2SON)로 입력 5 V를 출력 3 V로, 125 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 94.5,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q348",
+  "part": "HL5967",
+  "pkg": "DQN",
+  "doc": "hl5967",
+  "kind": "가상 값삭제",
+  "origin": "LP5907",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 3.5,
+   "vout": 2.5,
+   "iout": 0.05,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HL5967(DQN 패키지, X2SON)로 입력 3.5 V를 출력 2.5 V로, 50 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 63.9,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q349",
+  "part": "HB7C67",
+  "pkg": "RGW",
+  "doc": "hb7c67",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A47",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 12.3,
+   "vout": 12.0,
+   "iout": 0.6,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HB7C67(RGW 패키지)로 입력 12.3 V를 출력 12 V로, 600 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 28.9,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q350",
+  "part": "HB7C67",
+  "pkg": "RGW",
+  "doc": "hb7c67",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A47",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 4.5,
+   "vout": 1.5,
+   "iout": 0.8,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HB7C67(RGW 패키지)로 입력 4.5 V를 출력 1.5 V로, 800 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 92.1,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q351",
+  "part": "HBB66331",
+  "pkg": "D",
+  "doc": "hbb66331",
+  "kind": "가상 값삭제",
+  "origin": "TPS54331",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 5,
+   "vout": 3.0,
+   "iout": 2.1,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HBB66331(D 패키지, SOIC-8)로 입력 5 V를 출력 3 V로, 2.1 A, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vin"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 760.5
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q352",
+  "part": "HBB66331",
+  "pkg": "D",
+  "doc": "hbb66331",
+  "kind": "가상 값삭제",
+  "origin": "TPS54331",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 19,
+   "vout": 12.0,
+   "iout": 2.7,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HBB66331(D 패키지, SOIC-8)로 입력 19 V를 출력 12 V로, 2.7 A, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vin"
+   ],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 800.5
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q353",
+  "part": "HB7D60",
+  "pkg": "DBV",
+  "doc": "hb7d60",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A20",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 4.3,
+   "vout": 3.3,
+   "iout": 0.09,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HB7D60(DBV 패키지, SOT-23)로 입력 4.3 V를 출력 3.3 V로, 90 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 37.3,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "holdout"
+ },
+ {
+  "id": "Q354",
+  "part": "HB7D60",
+  "pkg": "DBV",
+  "doc": "hb7d60",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A20",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 3.1,
+   "vout": 3.0,
+   "iout": 0.06,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7D60(DBV 패키지, SOT-23)로 입력 3.1 V를 출력 3 V로, 60 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 70.8,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q355",
+  "part": "HB7D60",
+  "pkg": "DQN",
+  "doc": "hb7d60",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A20",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 2.2,
+   "vout": 1.2,
+   "iout": 0.15,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "HB7D60(DQN 패키지, X2SON)로 입력 2.2 V를 출력 1.2 V로, 150 mA, 주변 온도 85°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 103.2,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q356",
+  "part": "HB7D60",
+  "pkg": "DQN",
+  "doc": "hb7d60",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A20",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 1.7,
+   "vout": 1.2,
+   "iout": 0.18,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HB7D60(DQN 패키지, X2SON)로 입력 1.7 V를 출력 1.2 V로, 180 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 60.9,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q357",
+  "part": "HL7366",
+  "pkg": "DRB",
+  "doc": "hl7366",
+  "kind": "가상 값삭제",
+  "origin": "TPS736",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 3.3,
+   "vout": 3.0,
+   "iout": 0.12,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HL7366(DRB 패키지, VSON)로 입력 3.3 V를 출력 3 V로, 120 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 72.4,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q358",
+  "part": "HL7366",
+  "pkg": "DRB",
+  "doc": "hl7366",
+  "kind": "가상 값삭제",
+  "origin": "TPS736",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 2.1,
+   "vout": 1.8,
+   "iout": 0.24,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL7366(DRB 패키지, VSON)로 입력 2.1 V를 출력 1.8 V로, 240 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 29.8,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q359",
+  "part": "HL7366",
+  "pkg": "DCQ",
+  "doc": "hl7366",
+  "kind": "가상 값삭제",
+  "origin": "TPS736",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 5.3,
+   "vout": 5.0,
+   "iout": 0.32,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HL7366(DCQ 패키지, SOT-223)로 입력 5.3 V를 출력 5 V로, 320 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 64.5,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q360",
+  "part": "HL7366",
+  "pkg": "DCQ",
+  "doc": "hl7366",
+  "kind": "가상 값삭제",
+  "origin": "TPS736",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 3.8,
+   "vout": 3.3,
+   "iout": 0.12,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HL7366(DCQ 패키지, SOT-223)로 입력 3.8 V를 출력 3.3 V로, 120 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 79.1,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q361",
+  "part": "HB7E66",
+  "pkg": "DGN",
+  "doc": "hb7e66",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A16",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 4.0,
+   "vout": 3.0,
+   "iout": 0.02,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "HB7E66(DGN 패키지, HVSSOP)로 입력 4 V를 출력 3 V로, 20 mA, 주변 온도 60°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 61.6,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q362",
+  "part": "HB7E66",
+  "pkg": "DGN",
+  "doc": "hb7e66",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A16",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 14.0,
+   "vout": 12.0,
+   "iout": 0.05,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HB7E66(DGN 패키지, HVSSOP)로 입력 14 V를 출력 12 V로, 50 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 48.2,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q363",
+  "part": "HB7E66",
+  "pkg": "DRB",
+  "doc": "hb7e66",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A16",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 15.5,
+   "vout": 15.0,
+   "iout": 0.02,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "HB7E66(DRB 패키지, VSON)로 입력 15.5 V를 출력 15 V로, 20 mA, 주변 온도 50°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 50.6,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q364",
+  "part": "HB7E66",
+  "pkg": "DRB",
+  "doc": "hb7e66",
+  "kind": "가상 값삭제",
+  "origin": "TPS7A16",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 16.0,
+   "vout": 15.0,
+   "iout": 0.06,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "HB7E66(DRB 패키지, VSON)로 입력 16 V를 출력 15 V로, 60 mA, 주변 온도 70°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 73.3,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q365",
+  "part": "HL2965",
+  "pkg": "DBV",
+  "doc": "hl2965",
+  "kind": "가상 값삭제",
+  "origin": "LP2985",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 2.85,
+   "vout": 2.8,
+   "iout": 0.075,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "HL2965(DBV 패키지, SOT-23)로 입력 2.85 V를 출력 2.8 V로, 75 mA, 주변 온도 40°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 41.0,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
+ },
+ {
+  "id": "Q366",
+  "part": "HL2965",
+  "pkg": "DBV",
+  "doc": "hl2965",
+  "kind": "가상 값삭제",
+  "origin": "LP2985",
+  "target": [
+   "판정 불가",
+   null
+  ],
+  "cond": {
+   "vin": 3.5,
+   "vout": 2.5,
+   "iout": 0.12,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "HL2965(DBV 패키지, SOT-23)로 입력 3.5 V를 출력 2.5 V로, 120 mA, 주변 온도 25°C에서 써도 되나요?",
+  "gold": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 56.8,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "split": "dev"
  }
 ]

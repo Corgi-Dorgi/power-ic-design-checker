@@ -42,8 +42,11 @@ CHANGE = {
     "ton_min": dict(table=["on time", "on-time"], unit=["ns"], lo=0.65, hi=1.35),
     "fsw": dict(table=["switching frequency"], unit=["kHz"], lo=0.65, hi=1.35),
     "dmax": dict(table=["duty"], unit=["%"], near=["duty"], lo=0.8, hi=0.88),   # 100%를 넘지 않게 줄이기만 함
-    "vin": dict(table=["input voltage", "input supply voltage"], unit=["V"], near=["input"], lo=1, hi=1),   # 지우기 전용
+    # 지우기 전용. near의 'vin': 시험 조건 문장('VIN = 4.5V to 28V')에 남은 범위 값까지 지움
+    "vin": dict(table=["input voltage", "input supply voltage"], unit=["V"], near=["input", "vin"], lo=1, hi=1),
 }
+# 부품별로 바꾸지 않는 파라미터: 표가 MHz라 kHz 정답 행과 줄을 맞출 수 없음(LMR33630 B·C 버전)
+SKIP = {"LMR33630": {"fsw"}}
 MIN_DIFF, NEAR = 0.12, 20
 
 # 원본 부품 → (문서, [(부품 번호 줄기, 가상 줄기 틀)]). {k}에 사본 번호가 들어감
@@ -53,6 +56,14 @@ NAMES = {
     "TPS7A47": [("TPS7A47", "HB7C{k}7")],
     "TPS54331": [("TPS54331", "HBB6{k}331")],
     "TPS562200": [("TPS56", "HBB6{k}")],   # TPS56x200 문서: TPS562200·TPS563200·TPS56x200
+    # 새 공개 원본 7개 (뒤에 붙여서 위 부품들의 난수 씨앗이 그대로)
+    "TPS7A20": [("TPS7A20", "HB7D{k}0")],
+    "TPS736": [("TPS736", "HL73{k}6")],
+    "TPS7A16": [("TPS7A16", "HB7E{k}6")],
+    "LP2985": [("LP2985", "HL29{k}5")],
+    "TPS54202": [("TPS54202", "HBB5{k}202")],
+    "LMR33630": [("LMR33630", "HBM3{k}630")],
+    # TPS62130은 넣지 않음: 바꿀 수 있는 값이 1쪽 '2.5 MHz' 주파수 하나뿐(on-time·듀티 사양 없음, kHz 단위로 못 찾음)
 }
 
 
@@ -75,15 +86,18 @@ def make_map(rows, key, rng):
     겹치지만 않게 함 — 원본 값 혼입률은 같은 조건의 행끼리 비교하므로(leakage.py) 그래도 구분됨"""
     lo, hi = CHANGE[key]["lo"], CHANGE[key]["hi"]
     old = values(rows)
-    for i in range(400):
-        f = rng.uniform(lo, hi)
-        if abs(f - 1) < MIN_DIFF + 0.01:
-            continue
-        m = {v: round(v * f, decimals(v)) for v in old}
-        apart = i >= 200 or all(abs(n - o) > 0.02 * o for n in m.values() for o in old)
-        if all(abs(m[v] - v) / v >= MIN_DIFF for v in old) and apart and not (set(m.values()) & old) \
-                and len(set(m.values())) == len(old):
-            return round(f, 3), m
+    # extra: 소수 자릿수를 유지하면 못 바꾸는 작은 정수(LP2985 드롭아웃 1 mV)가 있을 때만 한 자리 더 씀.
+    # 먼저 extra 0으로 다 해 보므로, 그걸로 되는 부품의 결과는 예전과 같음
+    for extra in (0, 1):
+        for i in range(400):
+            f = rng.uniform(lo, hi)
+            if abs(f - 1) < MIN_DIFF + 0.01:
+                continue
+            m = {v: round(v * f, decimals(v) + extra) for v in old}
+            apart = i >= 200 or all(abs(n - o) > 0.02 * o for n in m.values() for o in old)
+            if all(abs(m[v] - v) / v >= MIN_DIFF for v in old) and apart and not (set(m.values()) & old) \
+                    and len(set(m.values())) == len(old) and all(sane(key, {"max": n}) for n in m.values()):
+                return round(f, 3), m
     raise ValueError(f"{key}: 배율을 못 정함")
 
 
@@ -157,6 +171,13 @@ def text_hits(page, key, vals):
             if not m or num(m.group(1)) not in vals:
                 continue
             rest = m.group(2) or (l[j + 1][0][4] if j + 1 < len(l) else "")
+            if not any(rest.startswith(u) for u in spec["unit"]) and key == "vin":
+                # 입력 전압 범위 '4.5 28 V', '4.5 to 28 V': 단위가 끝값 뒤에만 있음(지우기 전용이라 vin만)
+                nxt = [x[4] for x, _ in l[j + 1:j + 4]]
+                k = 0
+                while k < len(nxt) and (nxt[k].lower() in ("to", "–", "-") or num(nxt[k]) in vals):
+                    k += 1
+                rest = nxt[k] if 0 < k < len(nxt) else rest
             if any(rest.startswith(u) for u in spec["unit"]):
                 out.append((w, num(m.group(1))))
     return out
@@ -205,8 +226,8 @@ def plan_value_edits(doc, gold, maps):
         if r is None:
             log.append(f"자리 못 찾음: {key} {w[4]} p{pn + 1}")
             return
-        edits.setdefault(pn, []).append((r, None if new is None else fmt(new, decimals(v)) if decimals(v)
-                                          else str(int(new))))
+        d = max(decimals(v), decimals(new)) if new is not None else 0   # make_map이 자리를 늘린 값(1 → 0.8)
+        edits.setdefault(pn, []).append((r, None if new is None else fmt(new, d) if d else str(int(new))))
         log.append(f"{where} p{pn + 1}: {key} {digits} → {'(지움)' if new is None else edits[pn][-1][1]}")
 
     for key, m in maps.items():
@@ -339,11 +360,13 @@ def virtual_part(src, k, seed, delete=None):
     rng = random.Random(seed)
     maps, factors = {}, {}
     for key in CHANGE:
-        if key == "vin" or not values(as_rows(gold.get(key))):
+        if key == "vin" or key in SKIP.get(src, ()) or not values(as_rows(gold.get(key))):
             continue
         factors[key], maps[key] = make_map(as_rows(gold[key]), key, rng)
     if delete:   # 값을 바꾼 위에 일부 값을 지움
         key, vals = delete
+        vals = sorted(values(as_rows(gold.get(key)))) if vals == "all" else vals
+        delete = (key, vals)
         maps.setdefault(key, {}).update({float(v): None for v in vals})
     name = rename(src, names)
     dst = OUT / f"{name.lower()}.pdf"
@@ -364,6 +387,20 @@ DELETE = {
     "TPS7A47": ("rtheta_ja", [32.5]),      # RGW (유일한 패키지)
     "TPS54331": ("fsw", [684]),            # fsw max만 지움 → ton,min이 있으니 판정 불가
     "TPS562200": ("vin", [4.5, 17]),       # 입력 전압 범위
+    "TPS7A20": ("rtheta_ja", [166.1]),     # DQN
+    "TPS736": ("rtheta_ja", [76, 118.7]),  # DCQ 신형·구형 실리콘 둘 다(하나만 지우면 다른 행이 남음)
+    "TPS7A16": ("rtheta_ja", [66.2]),      # DGN
+    "LP2985": ("rtheta_ja", [205.4, 178.6]),   # DBV(유일한 패키지) 구형·신형 칩 둘 다
+    "TPS54202": ("vin", [4.5, 28]),
+    "LMR33630": ("vin", [3.8, 36]),
+}
+# 두 번째 값삭제 사본(k=6, 8이면 LP2985 → HL2985로 원래 번호가 드러남): 첫 사본과 다른 파라미터를 지워 판정 불가 문항의 종류를 늘림. "all" = 그 파라미터 값 전부.
+# LDO는 드롭아웃 표 전체(드롭아웃이 없으면 판정 불가). 벅은 TPS54331만: 나머지는 지울 수 있는 값(fsw·ton_min·dmax)이
+# 없어도 판정을 건너뛰어서 판정 불가가 안 됨(TPS562200·TPS54202는 ton_min max 없음, LMR33630 fsw는 MHz 표라 못 바꿈)
+DELETE2 = {
+    "TLV755P": ("vdo", "all"), "LP5907": ("vdo", "all"), "TPS7A47": ("vdo", "all"), "TPS7A20": ("vdo", "all"),
+    "TPS736": ("vdo", "all"), "TPS7A16": ("vdo", "all"), "LP2985": ("vdo", "all"),
+    "TPS54331": ("vin", "all"),
 }
 
 
@@ -375,6 +412,10 @@ def main():
             specs[name], report[name] = spec, rep
         name, spec, rep = virtual_part(src, 9, seed=1000 + 10 * i + 9, delete=DELETE[src])
         specs[name], report[name] = spec, rep
+    for i, src in enumerate(NAMES):   # 첫 사본들 뒤에 붙여서 위 사본들의 순서·문항이 그대로
+        if src in DELETE2:
+            name, spec, rep = virtual_part(src, 6, seed=1000 + 10 * i + 6, delete=DELETE2[src])
+            specs[name], report[name] = spec, rep
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "virtual_specs.json").write_text(json.dumps(specs, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "virtual_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
