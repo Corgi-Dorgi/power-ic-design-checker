@@ -86,7 +86,8 @@ LLM_NAME, EMB_NAME = ARG("--llm", ["mini"])[0], ARG("--emb", ["oa"])[0]
 (MODEL, llm_local, *LLM_OPTS), (EMB, emb_local) = LLMS[LLM_NAME], EMBS[EMB_NAME]
 LLM_OPTS = LLM_OPTS[0] if LLM_OPTS else {}
 NUM_CTX = 8192   # Ollama 서버의 OLLAMA_CONTEXT_LENGTH. 호출당 최대 4.8k 토큰. 12288이면 14B가 49층 중 47층만 GPU에 올라감
-local = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama") if llm_local or emb_local else None
+# Ollama는 요청을 하나씩 처리해서, 동시에 보낸 8개 중 뒤쪽은 앞의 긴 응답을 기다림 → 기본 대기 한도(10분)를 넘기지 않게 1시간
+local = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama", timeout=3600) if llm_local or emb_local else None
 remote = None if llm_local and emb_local else OpenAI(api_key=api_key())
 client, emb_client = (local if llm_local else remote), (local if emb_local else remote)
 emb_tokens = 0
