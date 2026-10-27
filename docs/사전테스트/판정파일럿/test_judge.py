@@ -211,6 +211,25 @@ def test_drop_untagged_temps():
     assert fixed["ta"] == [{"min": -40, "max": 125}] and fixed["tj"] == [{"max": 150}] and len(log) == 1, log
 
 
+def test_ground_dropout_current():
+    from tables import ground_dropout_current
+    text = "VDO Dropout voltage IOUT = 50 mA 120[TYP] 150[MAX] mV\nIOUT = 150 mA 280[TYP] 350[MAX]\nIGND GND pin current 65[TYP] 95[MAX] µA\n"
+    got = {"vdo": [{"iout_A": 0.05, "max": 150}, {"iout_A": 150, "max": 350}, {"iout_A": 1.5, "max": 95},
+                   {"iout_A": 1.2, "vout_min": 1.2, "vout_max": 1.5, "max": 876}]}
+    fixed, log = ground_dropout_current(got, text)
+    assert [(r["iout_A"], r["max"]) for r in fixed["vdo"]] == [(0.05, 150), (0.15, 350), (None, 876)], log
+    assert ground_dropout_current(got, "no currents here")[1] == []   # 근거에 전류 표기가 없으면 그대로
+
+
+def test_drop_current_limit():
+    from tables import drop_current_limit
+    text = ("ILIMF High-side MOSFET forward current limit(3) VIN =12V 3.6[MIN] 4.2[TYP] 4.9[MAX] A\n"
+            "• 3-A Continuous Output Current\nIOUT Output current 0[MIN] 3[MAX] A\n")
+    fixed, log = drop_current_limit({"iout": [{"max": 4.9, "source": "features"}, {"max": 3, "source": "roc"}]}, text)
+    assert fixed["iout"] == [{"max": 3, "source": "roc"}] and len(log) == 1, log
+    assert drop_current_limit({"iout": [{"max": 7}]}, text)[1] == []   # 근거에 없는 값은 이 단계에서 건드리지 않음
+
+
 def test_ground_and_row_packages():
     from tables import fix_row_packages, ground_values
     text = ("tON-MIN Minimum switch on-time RNX package 68[NOM] 80[MAX] ns\n"
@@ -240,4 +259,4 @@ def test_row_score():
 
 if __name__ == "__main__":
     test_gold(); test_row_selection(); test_temperature_row_follows_computed_tj(); test_missing_value_policy()
-    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_fix_boards(); test_drop_untagged_temps(); test_row_score(); print("모든 테스트 통과")
+    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_fix_boards(); test_drop_untagged_temps(); test_ground_dropout_current(); test_drop_current_limit(); test_row_score(); print("모든 테스트 통과")

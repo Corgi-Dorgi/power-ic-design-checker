@@ -181,6 +181,53 @@ def drop_untagged_temps(spec, tagged_text):
     return fixed, log
 
 
+CURRENT = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(mA|A)\b")
+
+
+def ground_dropout_current(spec, tagged_text):
+    """vdo 행의 조건 전류(iout_A)가 근거의 전류 표기('IOUT = 150 mA', '0.5 A')에 없으면 그 행을 버림. 반환: (고친 사양, 고친 내역)
+    LP2985처럼 드롭아웃 표 바로 뒤에 GND 핀 전류 표(µA)가 이어지면 그 행까지 드롭아웃으로 읽고 원문에 없는 전류(0.5·1.5 A)를
+    붙이는 오류가 생김. 버리면 해당 전류 이상의 행이 없어져 판정 불가가 되므로, 엉뚱한 작은 값으로 '적합'이 나오는 것보다
+    안전함(qwen2.5:14b 오류). 근거에 전류 표기가 하나도 없으면 건드리지 않음"""
+    amps = {round(float(v) / (1000 if u == "mA" else 1), 6) for v, u in CURRENT.findall(tagged_text)}
+    rs = as_rows(spec.get("vdo")) if isinstance(spec, dict) else []
+    if not amps or not rs:
+        return spec, []
+    fixed, log = [], []
+    for r in rs:
+        a = num(r.get("iout_A"))
+        if a is not None and a in (num(r.get("vout_min")), num(r.get("vout_max"))):
+            r = {**r, "iout_A": None}   # 출력 전압 구간 값이 전류 칸에 밀려 들어감(TLV755P 계열 1.2) → 값은 살림
+            log.append(f"vdo iout_A {a}: 출력 전압 칸 값 → 비움")
+        elif a is not None and round(a, 6) not in amps:
+            if round(a / 1000, 6) not in amps:
+                log.append(f"vdo iout_A {a}: 근거에 없는 전류 → 버림")
+                continue
+            r = {**r, "iout_A": a / 1000}   # mA로 적은 전류(gpt-4o-mini의 LP2985 150)
+            log.append(f"vdo iout_A {a}: mA → A")
+        fixed.append(r)
+    return {**spec, "vdo": fixed}, log
+
+
+def drop_current_limit(spec, tagged_text):
+    """iout 행의 값이 근거에서 'current limit' 줄에만 나오면 버림. 반환: (고친 사양, 고친 내역)
+    전류 한계(TPS62130 ILIMF 4.9 A)는 출력 전류 정격보다 커서, 출력 전류로 뽑으면 정격을 넘는 조건에 '적합'이 나옴.
+    출력 전류는 없으면 판정 불가라 버리는 쪽이 안전함(qwen2.5:14b + bge-m3 오류)"""
+    lines = tagged_text.splitlines()
+    rs = as_rows(spec.get("iout")) if isinstance(spec, dict) else []
+    if not rs:
+        return spec, []
+    fixed, log = [], []
+    for r in rs:
+        vals = [num(r.get(c)) for c in ("min", "typ", "max") if num(r.get(c)) is not None]
+        on = [l for l in lines if any(round(num(x), 6) == round(v, 6) for x in NUMBER.findall(l) for v in vals)]
+        if on and all("current limit" in l.lower() for l in on):
+            log.append(f"iout {vals}: 전류 한계 줄의 값 → 버림")
+            continue
+        fixed.append(r)
+    return {**spec, "iout": fixed}, log
+
+
 def _from_milli(spec, tagged_text, key, cols, what, ok):
     """key 행의 cols 값이 근거의 숫자에 하나도 없고 1000으로 나눈 값은 모두 있으면 1000으로 나눔"""
     seen = {round(float(m.group()), 6) for m in NUMBER.finditer(tagged_text)}

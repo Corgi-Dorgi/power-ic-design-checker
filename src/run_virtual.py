@@ -23,6 +23,8 @@
   brd       + RθJA 행의 보드(EVM·JEDEC)를 열 정보 표의 보드 이름 순서대로 바로잡음(tables.fix_boards, 코드만)
   k4        + 검색어마다 상위 4쪽 (LP2985 드롭아웃 표 쪽이 4위)
   tmp       + ta·tj 값이 근거의 표 칸(열 표시 숫자)에 없으면 버림(tables.drop_untagged_temps, 코드만. k4로 끌려온 응용 예시 문장)
+  vio       + 드롭아웃 행의 조건 전류가 근거의 전류 표기에 없으면 버림(tables.ground_dropout_current, 코드만. LP2985 GND 전류 표)
+  lim       + iout 값이 근거에서 'current limit' 줄에만 나오면 버림(tables.drop_current_limit, 코드만. TPS62130 4.9 A)
   vdo       (채택 안 함, 맨 뒤) + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
 --retr-only: LLM 없이 검색만 채점(정답 행의 쪽이 검색된 쪽에 들어 있는 비율)
 모델 (구성 단계와 따로 하나씩 바꿈)
@@ -53,7 +55,7 @@ from pilot_data import FIELD_QUERIES  # noqa: E402
 from prompts import EXTRACT, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
 from retrieval import Retriever  # noqa: E402
 from row_match import score  # noqa: E402
-from tables import (annotate_page, drop_untagged_temps, fix_boards, fix_columns, fix_dropout_vout, fix_milliamps, fix_millivolts, fix_packages, fix_row_packages, fix_sections, ground_values,  # noqa: E402
+from tables import (annotate_page, drop_current_limit, drop_untagged_temps, fix_boards, fix_columns, fix_dropout_vout, fix_milliamps, fix_millivolts, fix_packages, fix_row_packages, fix_sections, ground_dropout_current, ground_values,  # noqa: E402
                     has_spec_table)  # noqa: E402
 
 from leakage import mixing  # noqa: E402
@@ -61,9 +63,9 @@ from make_questions import load_parts  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 ARG = lambda name, default: sys.argv[sys.argv.index(name) + 1].split(",") if name in sys.argv else default  # noqa: E731
-CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp"])
+CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim"])
 SCOPES = ARG("--scope", ["doc"])
-ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vdo"]
+ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim", "vdo"]
 OUT = ROOT / "out" / "virtual_run"
 OUT.mkdir(parents=True, exist_ok=True)
 if not (OUT / "api_cache.sqlite").exists():
@@ -208,6 +210,12 @@ def extract(cfg, part, tops):
             f += g
         if on(cfg, "tmp"):
             s, g = drop_untagged_temps(s, ctx)
+            f += g
+        if on(cfg, "vio"):
+            s, g = ground_dropout_current(s, ctx)
+            f += g
+        if on(cfg, "lim"):
+            s, g = drop_current_limit(s, ctx)
             f += g
         fixes += f
         for k in params:   # 검색어별로 뽑은 행을 합침(같은 파라미터를 두 검색어가 뽑으면 둘 다 둠)
