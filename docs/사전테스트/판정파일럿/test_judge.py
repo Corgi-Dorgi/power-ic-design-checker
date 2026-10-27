@@ -203,6 +203,14 @@ def test_fix_boards():
     assert fix_boards(got, one)[1] == []
 
 
+def test_drop_untagged_temps():
+    from tables import drop_untagged_temps
+    text = ("TA Operating ambient temperature –40[MIN] 125[MAX] °C\nTJ Junction temperature –40[MIN] 150[MAX] °C\n"
+            "9.2 Typical Application\nThe design example assumes an ambient temperature of 55°C.\n")
+    fixed, log = drop_untagged_temps({"ta": [{"max": 55}, {"min": -40, "max": 125}], "tj": [{"max": 150}]}, text)
+    assert fixed["ta"] == [{"min": -40, "max": 125}] and fixed["tj"] == [{"max": 150}] and len(log) == 1, log
+
+
 def test_ground_and_row_packages():
     from tables import fix_row_packages, ground_values
     text = ("tON-MIN Minimum switch on-time RNX package 68[NOM] 80[MAX] ns\n"
@@ -232,4 +240,4 @@ def test_row_score():
 
 if __name__ == "__main__":
     test_gold(); test_row_selection(); test_temperature_row_follows_computed_tj(); test_missing_value_policy()
-    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_fix_boards(); test_row_score(); print("모든 테스트 통과")
+    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_fix_boards(); test_drop_untagged_temps(); test_row_score(); print("모든 테스트 통과")

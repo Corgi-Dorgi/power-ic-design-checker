@@ -157,6 +157,30 @@ def fix_dropout_vout(spec, tagged_text):
     return _from_milli(spec, tagged_text, "vdo", ("vout_min", "vout_max"), "출력 전압 구간 mV → V", lambda r: True)
 
 
+TEMP_KEYS = ("ta", "tj")
+
+
+def drop_untagged_temps(spec, tagged_text):
+    """ta·tj 행의 값이 근거의 열 표시 숫자(표의 MIN/MAX 칸)에 하나도 없으면 버림. 반환: (고친 사양, 고친 내역)
+    k4로 응용 예시 쪽이 함께 검색되면 '주변 온도 55°C에서 설계' 같은 문장 숫자를 주변 온도 한계로 뽑는 오류가 생김.
+    주변 온도는 없으면 판정을 건너뛰므로 버리는 쪽이 안전함(qwen2.5:14b + bge-m3 + k4 오류)"""
+    seen = {round(num(m.group(1)), 6) for m in TAGGED.finditer(tagged_text) if num(m.group(1)) is not None}
+    fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
+    for key in TEMP_KEYS:
+        rs = as_rows(fixed.get(key))
+        if not rs:
+            continue
+        out = []
+        for r in rs:
+            vals = [num(r.get(c)) for c in ("min", "typ", "max") if num(r.get(c)) is not None]
+            if vals and not any(round(v, 6) in seen for v in vals):
+                log.append(f"{key} {vals}: 표 칸에 없는 값 → 버림")
+                continue
+            out.append(r)
+        fixed[key] = out
+    return fixed, log
+
+
 def _from_milli(spec, tagged_text, key, cols, what, ok):
     """key 행의 cols 값이 근거의 숫자에 하나도 없고 1000으로 나눈 값은 모두 있으면 1000으로 나눔"""
     seen = {round(float(m.group()), 6) for m in NUMBER.finditer(tagged_text)}
