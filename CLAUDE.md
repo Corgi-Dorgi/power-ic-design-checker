@@ -64,13 +64,14 @@ cd src && ..\.venv\Scripts\python test_synthetic.py && ..\.venv\Scripts\python r
 - Python은 3.12다(numpy 2.5.4가 3.12 이상을 요구). 데스크탑에는 `.env`가 없어서 OpenAI 쪽은 캐시로만 돈다. 더미 키를 주면 캐시에 없는 요청은 인증 오류로 멈춘다.
 - 모델은 `--llm mini|q7|q14|g12|q3`, 임베딩은 `--emb oa|bge`로 고른다(`run_virtual.py`의 `LLMS`/`EMBS`). 로컬 결과는 `결과_<llm>-<emb>.csv`로 따로 저장된다.
 - `mv` 단계(`tables.fix_millivolts`): qwen2.5:14b가 vin·vout을 mV로 적는 오류를 근거와 대조해 고친다. gpt-4o-mini에서는 변화가 없다.
-- 개발 178문항 결과: qwen2.5:14b `prow` 79 → `prow,mv` 120(67%), gpt-4o-mini는 156.
+- `ma` 단계(`tables.fix_milliamps`): 단위 없이 iout을 mA로 적은 행(2 A → 2000)을 근거의 모든 숫자와 대조해 A로 되돌린다(1쪽 특징 줄은 열 표시가 없어서). 단위를 'mA'로 적은 행은 `to_base`가 처리하므로 그대로 둔다. TPS7A47 1000은 근거에 1000이 있어서 고치지 않는다(보수적 규칙).
+- 개발 178문항 결과: qwen2.5:14b `prow` 79 → `mv` 120 → `ma` 129(72%), gpt-4o-mini는 156(`ma`로도 변화 없음).
 - 예전 132문항 `sec` 기준 비교: q7 60, g12 54, q3 71(혼입 4건), q14 69. 드롭아웃 블록 누락은 모델 크기로 풀리지 않았다.
 - 임베딩은 아직 OpenAI 캐시다. 모델 효과만 떼어 보려고 그렇게 했다.
 
 ## 다음 할 일
 1. **로컬 모델 이어서(데스크탑).**
-   - qwen2.5:14b의 남은 형식 오류를 근거 대조로 하나씩 고친다: iout mA(1 → 1000), vdo 조건 칸 vout mV(0.6 → 600).
+   - qwen2.5:14b의 남은 형식 오류를 근거 대조로 하나씩 고친다: vdo 조건 칸 vout mV(0.6 → 600). (iout mA는 `ma`로 끝남)
    - RθJA 보드 착오(EVM ↔ JEDEC)를 고친다. HBL795P DYD에서 지운 값을 다른 칸 값으로 채운다.
    - `--emb bge`로 완전 로컬을 잰다. 그 뒤 반복 측정으로 최종 모델을 고르고 홀드아웃을 1회 실행한다.
 2. **새 부품 7개의 가상 부품 만들기**(`virtual_parts.NAMES`/`DELETE`에 추가). 넣으면 문항이 늘어나니 홀드아웃은 데이터 구축이 끝난 뒤 동결한다.

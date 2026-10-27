@@ -18,6 +18,7 @@
   gnd       + 근거 확인: 뽑은 값이 근거 텍스트에 숫자로 없으면 지움(tables.ground_values, 코드만)
   prow      + 행 패키지 복원: 값이 있는 표 줄의 'XXX package'를 패키지 없는 행에 채움(tables.fix_row_packages, 코드만)
   mv        + vin·vout을 mV로 적은 행을 근거와 대조해 V로 되돌림(tables.fix_millivolts, 코드만. qwen2.5:14b 오류)
+  ma        + iout을 mA로 적은 행을 근거와 대조해 A로 되돌림(tables.fix_milliamps, 코드만. qwen2.5:14b 오류)
   k4        + 검색어마다 상위 4쪽 (LP2985 드롭아웃 표 쪽이 4위)
   vdo       (채택 안 함, 맨 뒤) + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
 --retr-only: LLM 없이 검색만 채점(정답 행의 쪽이 검색된 쪽에 들어 있는 비율)
@@ -49,7 +50,7 @@ from pilot_data import FIELD_QUERIES  # noqa: E402
 from prompts import EXTRACT, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
 from retrieval import Retriever  # noqa: E402
 from row_match import score  # noqa: E402
-from tables import (annotate_page, fix_columns, fix_millivolts, fix_packages, fix_row_packages, fix_sections, ground_values,  # noqa: E402
+from tables import (annotate_page, fix_columns, fix_milliamps, fix_millivolts, fix_packages, fix_row_packages, fix_sections, ground_values,  # noqa: E402
                     has_spec_table)  # noqa: E402
 
 from leakage import mixing  # noqa: E402
@@ -57,9 +58,9 @@ from make_questions import load_parts  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 ARG = lambda name, default: sys.argv[sys.argv.index(name) + 1].split(",") if name in sys.argv else default  # noqa: E731
-CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "k4"])
+CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "k4"])
 SCOPES = ARG("--scope", ["doc"])
-ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "k4", "vdo"]
+ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "k4", "vdo"]
 OUT = ROOT / "out" / "virtual_run"
 OUT.mkdir(parents=True, exist_ok=True)
 if not (OUT / "api_cache.sqlite").exists():
@@ -179,6 +180,9 @@ def extract(cfg, part, tops):
         f = []
         if on(cfg, "mv"):   # fix_columns가 값을 근거에서 찾으므로 단위부터 되돌림
             s, f = fix_millivolts(s, ctx)
+        if on(cfg, "ma"):
+            s, g = fix_milliamps(s, ctx)
+            f += g
         s, g = fix_columns(s, ctx)
         f += g
         if pk:

@@ -166,6 +166,16 @@ def test_fix_millivolts():
     assert fix_millivolts({"vin": [{"min": 130, "max": 250}]}, text)[1] == []    # 근거에 그대로 있는 값(드롭아웃 mV)은 그대로
 
 
+def test_fix_milliamps():
+    from tables import fix_milliamps
+    text = "1 Features\n• 3-A Continuous Output Current\nIOUT Output current 0[MIN] 250[MAX] mA\nESD ±2000 V\n"
+    fixed, log = fix_milliamps({"iout": [{"max": 3000, "source": "features"}]}, text)
+    assert fixed["iout"] == [{"max": 3.0, "source": "features"}] and len(log) == 1, log   # 열 표시 없는 1쪽 특징 줄
+    assert fix_milliamps({"iout": [{"max": 250, "unit": "mA"}]}, text)[1] == []   # 단위를 적은 행은 to_base가 바꿈
+    assert fix_milliamps({"iout": [{"max": 2000}]}, text)[1] == []                # 근거에 그대로 있는 숫자(2000 V)면 그대로
+    assert fix_milliamps({"iout": [{"max": 3}]}, text)[1] == []                   # 이미 A면 그대로
+
+
 def test_ground_and_row_packages():
     from tables import fix_row_packages, ground_values
     text = ("tON-MIN Minimum switch on-time RNX package 68[NOM] 80[MAX] ns\n"
@@ -195,4 +205,4 @@ def test_row_score():
 
 if __name__ == "__main__":
     test_gold(); test_row_selection(); test_temperature_row_follows_computed_tj(); test_missing_value_policy()
-    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_row_score(); print("모든 테스트 통과")
+    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_row_score(); print("모든 테스트 통과")

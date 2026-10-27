@@ -141,7 +141,31 @@ def fix_millivolts(spec, tagged_text):
     return fixed, log
 
 
-SECTION = re.compile(r"^\d+(\.\d+)+\s+[A-Z]")   # '5.1 Absolute Maximum Ratings' 같은 절 제목 줄
+NUMBER = re.compile(r"(?<![\d.])\d+(?:\.\d+)?")
+
+
+def fix_milliamps(spec, tagged_text):
+    """iout 행을 LLM이 mA로 적었으면(2 A → 2000) A로 되돌림. 반환: (고친 사양, 고친 내역)
+    fix_millivolts와 같은 규칙이지만 1쪽 특징 줄('3-A output current')은 열 표시가 없어서 근거의 모든 숫자와 대조함.
+    단위를 'mA'로 적은 행은 judge.to_base가 바꾸므로 건드리지 않음(qwen2.5:14b 오류)"""
+    seen = {round(float(m.group()), 6) for m in NUMBER.finditer(tagged_text)}
+    fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
+    rs = as_rows(fixed.get("iout"))
+    if not rs:
+        return fixed, log
+    out = []
+    for r in rs:
+        vals = {c: num(r.get(c)) for c in ("min", "typ", "max") if num(r.get(c)) is not None}
+        if (vals and not r.get("unit") and not any(round(v, 6) in seen for v in vals.values())
+                and all(round(v / 1000, 6) in seen for v in vals.values())):
+            r = {**r, **{c: v / 1000 for c, v in vals.items()}}
+            log.append(f"iout {sorted(vals.values())}: mA → A")
+        out.append(r)
+    fixed["iout"] = out
+    return fixed, log
+
+
+SECTION =re.compile(r"^\d+(\.\d+)+\s+[A-Z]")   # '5.1 Absolute Maximum Ratings' 같은 절 제목 줄
 RANGE_KEYS = ("vin", "vout", "iout", "ta", "tj")
 
 
