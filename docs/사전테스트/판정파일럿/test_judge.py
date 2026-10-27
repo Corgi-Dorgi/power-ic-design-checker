@@ -251,6 +251,17 @@ def test_vu_scale_and_flatten():
     assert s["properties"]["vdo"]["items"]["properties"]["iout"]["properties"]["unit"]["enum"] == ["A", "mA"]
 
 
+def test_drop_untagged_dropout_and_abs_only():
+    from tables import drop_abs_only, drop_untagged_dropout
+    text = ("VDO Dropout voltage IOUT = 500 mA mV\nVDO Dropout voltage IOUT = 1 A 300[TYP] 450[MAX] mV\n")
+    fixed, log = drop_untagged_dropout({"vdo": [{"iout_A": 0.5, "typ": 500}, {"iout_A": 1, "typ": 300, "max": 450}]}, text)
+    assert fixed["vdo"] == [{"iout_A": 1, "typ": 300, "max": 450}] and len(log) == 1, log   # 빈 행에 지어낸 500은 버림
+    text = ("6.1 Absolute Maximum Ratings\nMIN MAX UNIT\nVIN to PGND –0.3[MIN] 38[MAX] V\nEN to AGND –0.3[MIN] 38[MAX] V\n"
+            "6.3 Recommended Operating Conditions\nMIN MAX UNIT\nVOUT Output voltage 1[MIN] 24[MAX] V\n")
+    fixed, log = drop_abs_only({"vin": [{"min": 0, "max": 38}], "vout": [{"min": 1, "max": 24}]}, text)
+    assert fixed["vin"] == [] and fixed["vout"] == [{"min": 1, "max": 24}] and len(log) == 1, log
+
+
 def test_ground_and_row_packages():
     from tables import fix_row_packages, ground_values
     text = ("tON-MIN Minimum switch on-time RNX package 68[NOM] 80[MAX] ns\n"
@@ -280,4 +291,4 @@ def test_row_score():
 
 if __name__ == "__main__":
     test_gold(); test_row_selection(); test_temperature_row_follows_computed_tj(); test_missing_value_policy()
-    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_fix_boards(); test_drop_untagged_temps(); test_ground_dropout_current(); test_drop_current_limit(); test_vu_scale_and_flatten(); test_row_score(); print("모든 테스트 통과")
+    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_fix_boards(); test_drop_untagged_temps(); test_ground_dropout_current(); test_drop_current_limit(); test_vu_scale_and_flatten(); test_drop_untagged_dropout_and_abs_only(); test_row_score(); print("모든 테스트 통과")

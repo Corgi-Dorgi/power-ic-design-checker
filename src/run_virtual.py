@@ -25,8 +25,11 @@
   tmp       + ta·tj 값이 근거의 표 칸(열 표시 숫자)에 없으면 버림(tables.drop_untagged_temps, 코드만. k4로 끌려온 응용 예시 문장)
   vio       + 드롭아웃 행의 조건 전류가 근거의 전류 표기에 없으면 버림(tables.ground_dropout_current, 코드만. LP2985 GND 전류 표)
   lim       + iout 값이 근거에서 'current limit' 줄에만 나오면 버림(tables.drop_current_limit, 코드만. TPS62130 4.9 A)
+  vtg       + 드롭아웃 typ·max가 표 칸(열 표시 숫자)에 없으면 버림(tables.drop_untagged_dropout, 코드만. 지운 표에 값을 지어냄)
+  abs       + 범위 값이 절대 최대 정격 절에만 나오면 행을 버림(tables.drop_abs_only, 코드만)
   vu        + 추출을 {값, 단위}로: 단위는 JSON 스키마 허용 목록, 배율은 근거 대조 ×1000/÷1000 규칙 하나(tables.fix_scale),
             변환은 코드. mv·ma·dmv 대신 씀(prompts.EXTRACT_VU라 새 캐시)
+  vu2       + vdo 조건 칸을 {value, unit} 객체 대신 숫자 칸 + 단위 칸(iout_unit, vout_unit)으로(qwen2.5:14b가 객체를 null로 둠)
   vdo       (채택 안 함, 맨 뒤) + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
 --retr-only: LLM 없이 검색만 채점(정답 행의 쪽이 검색된 쪽에 들어 있는 비율)
 모델 (구성 단계와 따로 하나씩 바꿈)
@@ -54,10 +57,10 @@ sys.path.insert(0, str(PILOT))
 from judge import PARAMS, RULES, as_rows, judge  # noqa: E402
 from llm_cache import Cache, api_key, cost  # noqa: E402
 from pilot_data import FIELD_QUERIES  # noqa: E402
-from prompts import EXTRACT, EXTRACT_VU, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
+from prompts import EXTRACT, EXTRACT_VU, EXTRACT_VU2, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
 from retrieval import Retriever  # noqa: E402
 from row_match import score  # noqa: E402
-from tables import (annotate_page, drop_current_limit, fix_scale, flatten_vu, vu_schema, drop_untagged_temps, fix_boards, fix_columns, fix_dropout_vout, fix_milliamps, fix_millivolts, fix_packages, fix_row_packages, fix_sections, ground_dropout_current, ground_values,  # noqa: E402
+from tables import (annotate_page, nest_vu2, drop_abs_only, drop_current_limit, drop_untagged_dropout, fix_scale, flatten_vu, vu_schema, drop_untagged_temps, fix_boards, fix_columns, fix_dropout_vout, fix_milliamps, fix_millivolts, fix_packages, fix_row_packages, fix_sections, ground_dropout_current, ground_values,  # noqa: E402
                     has_spec_table)  # noqa: E402
 
 from leakage import mixing  # noqa: E402
@@ -65,11 +68,11 @@ from make_questions import load_parts  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 ARG = lambda name, default: sys.argv[sys.argv.index(name) + 1].split(",") if name in sys.argv else default  # noqa: E731
-CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim", "vu"])
+CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim", "vtg", "abs", "vu", "vu2"])
 SCOPES = ARG("--scope", ["doc"])
 # 반복 측정: --rep N이면 캐시 열쇠에 회차를 넣어 새로 호출(기록은 남아 다시 채점 가능), --temp는 샘플링 온도(기본 0)
 REP, TEMP = int(ARG("--rep", ["0"])[0]), float(ARG("--temp", ["0"])[0])
-ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim", "vu", "vdo"]
+ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim", "vtg", "abs", "vu", "vu2", "vdo"]
 OUT = ROOT / "out" / "virtual_run"
 OUT.mkdir(parents=True, exist_ok=True)
 if not (OUT / "api_cache.sqlite").exists():
@@ -191,7 +194,9 @@ def extract(cfg, part, tops):
         user = f"Part: {part}. Parameters: {', '.join(params)}"
         f = []
         if on(cfg, "vu"):   # {값, 단위}: 단위는 스키마 허용 목록, 배율은 규칙 하나(fix_scale), 변환은 코드
-            s, use = chat_json(EXTRACT_VU + note + "\n\n" + ctx, user, vu_schema(params))
+            flat = on(cfg, "vu2")
+            s, use = chat_json((EXTRACT_VU2 if flat else EXTRACT_VU) + note + "\n\n" + ctx, user, vu_schema(params, flat))
+            s = nest_vu2(s) if flat else s
             s, f = fix_scale(s, ctx)
             s = flatten_vu(s)
         else:
@@ -230,6 +235,12 @@ def extract(cfg, part, tops):
             f += g
         if on(cfg, "lim"):
             s, g = drop_current_limit(s, ctx)
+            f += g
+        if on(cfg, "vtg"):
+            s, g = drop_untagged_dropout(s, ctx)
+            f += g
+        if on(cfg, "abs"):
+            s, g = drop_abs_only(s, ctx)
             f += g
         fixes += f
         for k in params:   # 검색어별로 뽑은 행을 합침(같은 파라미터를 두 검색어가 뽑으면 둘 다 둠)

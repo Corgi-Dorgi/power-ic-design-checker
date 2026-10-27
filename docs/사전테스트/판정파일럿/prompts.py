@@ -56,6 +56,15 @@ EXTRACT_VU = ("You extract datasheet table rows for a design check. Use only the
               "ton_min: {typ, max, unit} minimum controllable on time. fsw: {min, typ, max, unit} switching frequency. "
               "dmax: {min, typ, unit} maximum duty ratio.\n"
               "Return JSON only: {parameter: [rows], ...}")
+# vu2: 조건 칸을 객체 대신 평평한 칸 + 단위 칸으로(qwen2.5:14b가 {value, unit} 조건 객체를 대부분 null로 둠)
+EXTRACT_VU2 = (EXTRACT_VU
+               .replace("condition fields are {value, unit}.", "condition fields have their own unit fields.")
+               .replace("vdo: {packages, iout, vout_min, vout_max, tj_max_C, typ, max, unit} every dropout voltage row; iout the "
+                        "row's output current condition; vout_min/vout_max the output voltage range of the row (null if none);",
+                        "vdo: {packages, iout, iout_unit, vout_min, vout_max, vout_unit, tj_max_C, typ, max, unit} every dropout "
+                        "voltage row; iout the row's output current condition; vout_min/vout_max the output voltage range of "
+                        "the row (null if none);"))
+assert EXTRACT_VU2.count("iout_unit") == 1 and "condition fields are" not in EXTRACT_VU2
 TAG_NOTE = ("\nIn the excerpts, table numbers carry their column in brackets, e.g. 250[MAX] or 105[TYP]. "
             "Put each number in the column its tag names.")
 # 열 정보 표 패키지 열 표시 (src/run_virtual.py의 pkg 구성)

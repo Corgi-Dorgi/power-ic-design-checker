@@ -164,9 +164,20 @@ def drop_untagged_temps(spec, tagged_text):
     """ta·tj 행의 값이 근거의 열 표시 숫자(표의 MIN/MAX 칸)에 하나도 없으면 버림. 반환: (고친 사양, 고친 내역)
     k4로 응용 예시 쪽이 함께 검색되면 '주변 온도 55°C에서 설계' 같은 문장 숫자를 주변 온도 한계로 뽑는 오류가 생김.
     주변 온도는 없으면 판정을 건너뛰므로 버리는 쪽이 안전함(qwen2.5:14b + bge-m3 + k4 오류)"""
+    return drop_untagged(spec, tagged_text, TEMP_KEYS)
+
+
+def drop_untagged_dropout(spec, tagged_text):
+    """vdo 행의 typ·max가 근거의 열 표시 숫자(표 칸)에 하나도 없으면 버림. 반환: (고친 사양, 고친 내역)
+    드롭아웃 표의 값을 지운 문서에서 빈 행('VDO Dropout voltage ... mV')을 보고 같은 쪽의 조건 숫자(IOUT = 500 mA)를
+    값으로 지어내는 오류를 막음. 정답 드롭아웃 값은 모두 표 칸 값임(값이 없으면 판정 불가가 맞음)"""
+    return drop_untagged(spec, tagged_text, ("vdo",))
+
+
+def drop_untagged(spec, tagged_text, keys):
     seen = {round(num(m.group(1)), 6) for m in TAGGED.finditer(tagged_text) if num(m.group(1)) is not None}
     fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
-    for key in TEMP_KEYS:
+    for key in keys:
         rs = as_rows(fixed.get(key))
         if not rs:
             continue
@@ -241,8 +252,35 @@ BIGGER = {"mV": "V", "mA": "A", "µA": "mA", "ns": "µs", "Hz": "kHz", "kHz": "M
 SMALLER = {b: s for s, b in BIGGER.items()}
 
 
-def vu_schema(params):
-    """추출 호출 하나의 JSON 스키마: {파라미터: [행]}. 단위 칸은 허용 목록으로 묶음"""
+def nest_vu2(spec):
+    """vu2의 평평한 조건 칸(iout + iout_unit, vout_min·vout_max + vout_unit)을 vu의 {value, unit} 형식으로"""
+    fixed = dict(spec) if isinstance(spec, dict) else {}
+    rs = []
+    for r in as_rows(fixed.get("vdo")):
+        r = dict(r)
+        iu, vu = r.pop("iout_unit", None), r.pop("vout_unit", None)
+        for f, u in (("iout", iu), ("vout_min", vu), ("vout_max", vu)):
+            v = r.get(f)
+            r[f] = None if num(v) is None else {"value": num(v), "unit": u}
+        rs.append(r)
+    if "vdo" in fixed:
+        fixed["vdo"] = rs
+    return fixed
+
+
+def vu_schema(params, flat=False):
+    """추출 호출 하나의 JSON 스키마: {파라미터: [행]}. 단위 칸은 허용 목록으로 묶음.
+    flat(vu2): vdo 조건 칸을 객체 대신 숫자 칸 + 단위 칸(iout_unit, vout_unit)으로"""
+    if flat:
+        s = vu_schema(params)
+        if "vdo" in params:
+            item = s["properties"]["vdo"]["items"]
+            n = {"type": ["number", "null"]}
+            item["properties"].update({"iout": n, "vout_min": n, "vout_max": n,
+                                       "iout_unit": {"type": "string", "enum": VU_COND["iout"]},
+                                       "vout_unit": {"type": "string", "enum": VU_COND["vout_min"]}})
+            item["required"] = item["required"] + ["iout_unit", "vout_unit"]
+        return s
     n = {"type": ["number", "null"]}
     txt = {"type": ["string", "null"]}
     lst = {"type": ["array", "null"], "items": {"type": "string"}}
@@ -389,6 +427,34 @@ def fix_sections(spec, tagged_text):
                 if v is not None and v in found["abs"].get(c, []) and v not in (roc or []) and roc and len(set(roc)) == 1:
                     log.append(f"{key} {c} {v}: 절대 최대 정격 값 → 권장 동작 조건 {roc[0]}")
                     r[c] = roc[0]
+            out.append(r)
+        fixed[key] = out
+    return fixed, log
+
+
+def drop_abs_only(spec, tagged_text):
+    """범위 값(vin·vout·iout·ta·tj) 행의 min/max 중 하나라도 근거에서 절대 최대 정격 절의 그 파라미터 줄에만 나오면 행을 버림.
+    반환: (고친 사양, 고친 내역). 절대 최대 정격은 동작 범위가 아님. fix_sections는 권장 동작 조건 값이 있을 때만 바꿔서,
+    권장 동작 조건 값이 없는 문서(입력 전압을 지운 가상 부품)에서는 '–0.3 38 V'가 입력 전압 범위로 남았음"""
+    lines = tagged_text.splitlines()
+    sec = _sections(lines)
+    fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
+    for key in RANGE_KEYS:
+        rs = as_rows(fixed.get(key))
+        if not rs:
+            continue
+        # 절 단위로 봄: 절대 최대 정격 줄은 'VIN to PGND –0.3 38 V'처럼 파라미터 이름이 없는 경우가 많음
+        at = {"abs": set(), "other": set()}
+        for l, s in zip(lines, sec):
+            vals = {round(num(m.group(1)), 6) for m in TAGGED.finditer(l) if num(m.group(1)) is not None}
+            at["abs" if s == "abs" else "other"] |= vals
+        out = []
+        for r in rs:
+            vals = [num(r.get(c)) for c in ("min", "max") if num(r.get(c)) is not None]
+            only = [v for v in vals if round(v, 6) in at["abs"] and round(v, 6) not in at["other"]]
+            if only:
+                log.append(f"{key} {vals}: 절대 최대 정격에만 있는 값 {only} → 버림")
+                continue
             out.append(r)
         fixed[key] = out
     return fixed, log
