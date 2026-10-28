@@ -116,45 +116,41 @@ def fix_columns(spec, tagged_text):
     return fixed, log
 
 
-MV_KEYS = ("vin", "vout")
-
-
-def fix_millivolts(spec, tagged_text):
-    """vin·vout 행을 LLM이 mV로 적었으면(1.45 V → 1450) V로 되돌림. 반환: (고친 사양, 고친 내역)
-    행의 값이 근거의 열 표시 숫자에 하나도 없고, 1000으로 나눈 값은 모두 있을 때만 고침(근거 없이 크기만 보고 고치지 않음).
-    qwen2.5:14b가 LDO 문서에서 드롭아웃(mV) 단위를 입력 전압에도 써서 judge.sane이 행을 버리고 판정 불가가 됨"""
-    seen = {round(num(m.group(1)), 6) for m in TAGGED.finditer(tagged_text) if num(m.group(1)) is not None}
-    fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
-    for key in MV_KEYS:
-        rs = as_rows(fixed.get(key))
-        if not rs:
-            continue
-        out = []
-        for r in rs:
-            vals = {c: num(r.get(c)) for c in ("min", "typ", "max") if num(r.get(c)) is not None}
-            if (vals and not r.get("unit") and not any(round(v, 6) in seen for v in vals.values())
-                    and all(round(v / 1000, 6) in seen for v in vals.values())):
-                r = {**r, **{c: v / 1000 for c, v in vals.items()}}
-                log.append(f"{key} {sorted(vals.values())}: mV → V")
-            out.append(r)
-        fixed[key] = out
-    return fixed, log
-
-
 NUMBER = re.compile(r"(?<![\d.])\d+(?:\.\d+)?")
+VALS = ("min", "typ", "max")
+# 배율 바로잡기 규칙 하나: 행의 값이 근거에 하나도 없고 1000으로 나눈 값은 모두 있으면 ÷1000(LLM이 mV·mA로 적음).
+# 근거 없이 크기만 보고 고치지 않음. 단계 → [(파라미터, 칸, 대조할 근거, 고칠 행인지)]
+#   tagged: 열 표시가 붙은 표 칸 숫자만, all: 근거의 모든 숫자(1쪽 특징 줄·조건 문장은 열 표시가 없음)
+#   단위를 'mA'처럼 적은 행은 judge.to_base가 바꾸므로 건드리지 않음
+MILLI = {
+    "mv": [("vin", VALS, "tagged", lambda r: not r.get("unit")),     # vin·vout 1.45 V → 1450 (LDO 드롭아웃 mV 단위를 씀)
+           ("vout", VALS, "tagged", lambda r: not r.get("unit"))],
+    "ma": [("iout", VALS, "all", lambda r: not r.get("unit"))],     # iout 2 A → 2000 ('3-A output current')
+    "dmv": [("vdo", ("vout_min", "vout_max"), "all", lambda r: True)],   # 드롭아웃 행의 출력 전압 구간 0.6 V → 600
+}
+WHAT = {"mv": "mV → V", "ma": "mA → A", "dmv": "출력 전압 구간 mV → V"}
 
 
-def fix_milliamps(spec, tagged_text):
-    """iout 행을 LLM이 mA로 적었으면(2 A → 2000) A로 되돌림. 반환: (고친 사양, 고친 내역)
-    fix_millivolts와 같은 규칙이지만 1쪽 특징 줄('3-A output current')은 열 표시가 없어서 근거의 모든 숫자와 대조함.
-    단위를 'mA'로 적은 행은 judge.to_base가 바꾸므로 건드리지 않음(qwen2.5:14b 오류)"""
-    return _from_milli(spec, tagged_text, "iout", ("min", "typ", "max"), "mA → A", lambda r: not r.get("unit"))
-
-
-def fix_dropout_vout(spec, tagged_text):
-    """vdo 행의 출력 전압 구간(vout_min·vout_max)을 LLM이 mV로 적었으면(0.6 V → 600) V로 되돌림. 반환: (고친 사양, 고친 내역)
-    구간은 'VOUT = 0.6 V to 0.8 V' 같은 조건 문장이라 열 표시가 없어서 근거의 모든 숫자와 대조함(qwen2.5:14b 오류)"""
-    return _from_milli(spec, tagged_text, "vdo", ("vout_min", "vout_max"), "출력 전압 구간 mV → V", lambda r: True)
+def fix_milli(spec, tagged_text, steps):
+    """steps(MILLI의 단계 이름들) 순서대로 배율 바로잡기. 반환: (고친 사양, 고친 내역). qwen2.5:14b 오류"""
+    seen = {"tagged": {round(num(m.group(1)), 6) for m in TAGGED.finditer(tagged_text) if num(m.group(1)) is not None},
+            "all": {round(float(m.group()), 6) for m in NUMBER.finditer(tagged_text)}}
+    fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
+    for step in steps:
+        for key, cols, where, ok in MILLI[step]:
+            rs = as_rows(fixed.get(key))
+            if not rs:
+                continue
+            out = []
+            for r in rs:
+                vals = {c: num(r.get(c)) for c in cols if num(r.get(c)) is not None}
+                if (vals and ok(r) and not any(round(v, 6) in seen[where] for v in vals.values())
+                        and all(round(v / 1000, 6) in seen[where] for v in vals.values())):
+                    r = {**r, **{c: v / 1000 for c, v in vals.items()}}
+                    log.append(f"{key} {sorted(vals.values())}: {WHAT[step]}")
+                out.append(r)
+            fixed[key] = out
+    return fixed, log
 
 
 TEMP_KEYS = ("ta", "tj")
@@ -365,25 +361,6 @@ def flatten_vu(spec):
     if "vdo" in fixed:
         fixed["vdo"] = rs
     return fixed
-
-
-def _from_milli(spec, tagged_text, key, cols, what, ok):
-    """key 행의 cols 값이 근거의 숫자에 하나도 없고 1000으로 나눈 값은 모두 있으면 1000으로 나눔"""
-    seen = {round(float(m.group()), 6) for m in NUMBER.finditer(tagged_text)}
-    fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
-    rs = as_rows(fixed.get(key))
-    if not rs:
-        return fixed, log
-    out = []
-    for r in rs:
-        vals = {c: num(r.get(c)) for c in cols if num(r.get(c)) is not None}
-        if (vals and ok(r) and not any(round(v, 6) in seen for v in vals.values())
-                and all(round(v / 1000, 6) in seen for v in vals.values())):
-            r = {**r, **{c: v / 1000 for c, v in vals.items()}}
-            log.append(f"{key} {sorted(vals.values())}: {what}")
-        out.append(r)
-    fixed[key] = out
-    return fixed, log
 
 
 SECTION =re.compile(r"^\d+(\.\d+)+\s+[A-Z]")   # '5.1 Absolute Maximum Ratings' 같은 절 제목 줄

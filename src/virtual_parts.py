@@ -11,7 +11,8 @@
      - 본문: 숫자 바로 뒤에 그 파라미터 단위가 붙은 자리(238mV, 570 kHz, 60.3°C/W). 드롭아웃은 근처 줄에 'dropout'도 있어야 함
   4. PDF에서 숫자 글자만 지우고(redaction) 같은 자리에 새 숫자를 씀. 표 선과 그림은 그대로 둠
      → 단어 좌표가 유지되어 표 열 표시(tables.annotate_page)가 원본과 똑같이 동작함
-  5. 만든 PDF를 다시 읽어 검사: 새 정답 행이 모두 찾아지는지, 원래 값·원래 부품 번호가 남았는지, 값 상식 검사
+  5. 만든 PDF를 다시 읽어 검사: 새 정답 행이 모두 찾아지는지, 원래 값·원래 부품 번호가 남았는지, 값 상식 검사,
+     1쪽(특징 목록)에 바꾼 파라미터의 원래 값이 남았는지(두 단이 엇갈려 읽히므로 단을 나눠 봄)
 
 값을 지운 사본(판정 불가 문항용)도 같은 방법으로, 새 값 대신 빈칸으로 만듦.
 TJ max, 입력·출력 전압 범위처럼 문서 곳곳에 다른 뜻의 같은 숫자(125°C 시험 조건 등)로 나오는 값은 바꾸지 않음.
@@ -47,7 +48,7 @@ CHANGE = {
 }
 # 부품별로 바꾸지 않는 파라미터: 표가 MHz라 kHz 정답 행과 줄을 맞출 수 없음(LMR33630 B·C 버전)
 SKIP = {"LMR33630": {"fsw"}}
-MIN_DIFF, NEAR = 0.12, 20
+MIN_DIFF, NEAR, COL_NEAR = 0.12, 20, 6
 
 # 원본 부품 → (문서, [(부품 번호 줄기, 가상 줄기 틀)]). {k}에 사본 번호가 들어감
 NAMES = {
@@ -156,17 +157,25 @@ def thermal_hits(page, key, vals):
 UNIT_AFTER = re.compile(r"^([–−-]?\d+(?:\.\d+)?)(?:-|\s)?(.*)$")
 
 
-def text_hits(page, key, vals):
-    """본문에서 값 + 단위 자리: [(단어, 값)]"""
+def text_hits(page, key, vals, column=False):
+    """본문에서 값 + 단위 자리: [(단어, 값)]
+    column: 근처 말을 같은 단(쪽 가운데 기준 왼쪽·오른쪽)의 앞뒤 COL_NEAR줄에서 찾음. 1쪽은 두 단 줄이 엇갈려 한 줄로 읽혀서
+    'Very low dropout:' 아래 둘째 항목('145mV (max) ... DBV')이 앞뒤 2줄 밖으로 밀림(TPS7A20)"""
     spec = CHANGE[key]
     lines = tagged_lines(page)
+    mid = page.rect.width / 2
     out = []
     for i, l in enumerate(lines):
-        if spec.get("near"):
+        if spec.get("near") and not column:
             ctx = " ".join(w[4] for ll in lines[max(0, i - 2):i + 3] for w, _ in ll).lower()
             if not any(k in ctx for k in spec["near"]):
                 continue
         for j, (w, _) in enumerate(l):
+            if spec.get("near") and column:
+                ctx = " ".join(x[4] for ll in lines[max(0, i - COL_NEAR):i + COL_NEAR + 1] for x, _ in ll
+                               if (x[0] < mid) == (w[0] < mid)).lower()
+                if not any(k in ctx for k in spec["near"]):
+                    continue
             m = UNIT_AFTER.match(w[4])
             if not m or num(m.group(1)) not in vals:
                 continue
@@ -249,6 +258,8 @@ def plan_value_edits(doc, gold, maps):
         for pn in range(len(doc)):
             for w, v in text_hits(doc[pn], key, set(m)):
                 add(pn, w, v, key, "본문")
+        for w, v in text_hits(doc[0], key, set(m), column=True):   # 1쪽 특징 목록(두 단)
+            add(0, w, v, key, "1쪽")
     return edits, log
 
 
@@ -345,6 +356,9 @@ def check(dst_pdf, names, old_gold, gold, maps):
         for pn in range(len(doc)):
             for w, _ in text_hits(doc[pn], key, left_old):
                 problems.append(f"{key} p{pn + 1}: 본문에 원래 값 {w[4]}")
+        # 1쪽(특징·요약)에 바꾼 파라미터의 원래 값이 남았는지: 바꾼 값·지운 값 모두, 단을 나눠 근처 말을 봄
+        for w, _ in text_hits(doc[0], key, set(m), column=True):
+            problems.append(f"{key} p1: 1쪽에 원래 값 {w[4]}")
     for key, rs in gold.items():
         for r in as_rows(rs):
             if not sane(key, r) and key != "package_names":

@@ -1,0 +1,117 @@
+{
+ "doc": "hb-pwr-001",
+ "current": "C",
+ "excluded": {
+  "의료": "HB-MED-010"
+ },
+ "lines": [
+  "차량 전장",
+  "산업용",
+  "가전",
+  "의료"
+ ],
+ "rules": {
+  "C": {
+   "공통": {
+    "vin_use": {
+     "value": 90,
+     "page": 3
+    },
+    "iout_use": {
+     "value": 80,
+     "page": 3
+    },
+    "tj_max": {
+     "value": 105,
+     "page": 3
+    },
+    "vdo_margin": {
+     "value": 100,
+     "page": 3
+    },
+    "ton_ratio": {
+     "value": 1.2,
+     "page": 3
+    }
+   },
+   "차량 전장": {
+    "vin_use": {
+     "value": 80,
+     "page": 4
+    },
+    "iout_use": {
+     "value": 70,
+     "page": 4
+    },
+    "tj_max": {
+     "value": 95,
+     "page": 4
+    },
+    "vdo_margin": {
+     "value": 150,
+     "page": 4
+    },
+    "ton_ratio": {
+     "value": 1.5,
+     "page": 4
+    }
+   },
+   "산업용": {
+    "iout_use": {
+     "value": 75,
+     "page": 4
+    },
+    "tj_max": {
+     "value": 100,
+     "page": 4
+    }
+   }
+  },
+  "B": {
+   "공통": {
+    "vin_use": {
+     "value": 95,
+     "page": 6
+    },
+    "iout_use": {
+     "value": 85,
+     "page": 6
+    },
+    "tj_max": {
+     "value": 110,
+     "page": 6
+    },
+    "vdo_margin": {
+     "value": 50,
+     "page": 6
+    },
+    "ton_ratio": {
+     "value": 1.1,
+     "page": 6
+    }
+   },
+   "차량 전장": {
+    "vin_use": {
+     "value": 85,
+     "page": 6
+    },
+    "iout_use": {
+     "value": 75,
+     "page": 6
+    },
+    "tj_max": {
+     "value": 100,
+     "page": 6
+    },
+    "vdo_margin": {
+     "value": 100,
+     "page": 6
+    },
+    "ton_ratio": {
+     "value": 1.3,
+     "page": 6
+    }
+   }
+  }
+ }
+}

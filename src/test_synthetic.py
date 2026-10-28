@@ -126,8 +126,33 @@ def test_leakage():
     assert 0 < m["혼입률"] < 1
 
 
+def test_internal_questions():
+    """사내 기준 문항: 저장한 정답 = 판정 엔진 + 정답 규칙, 규칙 선택(현행 개정판, 제품군 → 공통, 적용 제외)"""
+    from internal import choose_rules, gold_rules, judge_internal
+    std = json.loads((ROOT / "data" / "standard" / "standard_gold.json").read_text(encoding="utf-8"))
+    rules = gold_rules(std)
+    chosen, excl, cur = choose_rules(rules, std["excluded"], "산업용")
+    assert cur == "C" and not excl and chosen["tj_max"]["value"] == 100 and chosen["tj_max"]["scope"] == "산업용"
+    assert chosen["vdo_margin"]["value"] == 100 and chosen["vdo_margin"]["scope"] == "공통"          # 산업용에 없으면 공통
+    assert choose_rules(rules, std["excluded"], "가전")[0]["tj_max"]["value"] == 105                # 구판(110) 행은 버림
+    assert choose_rules(rules, std["excluded"], "의료")[1]                                          # 적용 제외
+    iqs = json.loads((ROOT / "data" / "internal_questions.json").read_text(encoding="utf-8"))
+    parts = load_parts()
+    for q in iqs:
+        p = parts[q["part"]]
+        cond = {"type": p["type"], "part": q["part"], "pkg": q["pkg"], **q["cond"]}
+        ds = judge(p["rows"], cond)
+        assert {k: ds[k] for k in q["gold"]} == q["gold"], q["id"]
+        a = judge_internal(ds, cond, rules, std["excluded"], q["line"])
+        assert {k: a[k] for k in q["gold_internal"]} == q["gold_internal"], q["id"]
+        assert not p["deleted"], q["id"]
+    groups = Counter(q["group"] for q in iqs)
+    assert groups["사내만 부적합"] * 2 >= len(iqs)                                    # 두 기준이 갈리는 문항 절반 이상
+    assert {q["split"] for q in iqs} == {"dev", "holdout"}
+
+
 if __name__ == "__main__":
     for f in [test_pdf_checks_pass, test_values_changed_consistently, test_order_kept, test_deleted_copies,
-              test_questions, test_leakage]:
+              test_questions, test_leakage, test_internal_questions]:
         f()
     print("모든 테스트 통과")

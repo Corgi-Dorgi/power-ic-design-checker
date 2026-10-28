@@ -17,9 +17,10 @@
   sec       + 범위 값이 절대 최대 정격 절에서만 나오면 권장 동작 조건 값으로 바꿈(tables.fix_sections, 코드만)
   gnd       + 근거 확인: 뽑은 값이 근거 텍스트에 숫자로 없으면 지움(tables.ground_values, 코드만)
   prow      + 행 패키지 복원: 값이 있는 표 줄의 'XXX package'를 패키지 없는 행에 채움(tables.fix_row_packages, 코드만)
-  mv        + vin·vout을 mV로 적은 행을 근거와 대조해 V로 되돌림(tables.fix_millivolts, 코드만. qwen2.5:14b 오류)
-  ma        + iout을 mA로 적은 행을 근거와 대조해 A로 되돌림(tables.fix_milliamps, 코드만. qwen2.5:14b 오류)
-  dmv       + 드롭아웃 행의 출력 전압 구간을 mV로 적은 것을 근거와 대조해 V로 되돌림(tables.fix_dropout_vout, 코드만)
+  mv        + vin·vout을 mV로 적은 행을 근거와 대조해 V로 되돌림(코드만. qwen2.5:14b 오류)
+  ma        + iout을 mA로 적은 행을 근거와 대조해 A로 되돌림(코드만. qwen2.5:14b 오류)
+  dmv       + 드롭아웃 행의 출력 전압 구간을 mV로 적은 것을 근거와 대조해 V로 되돌림(코드만)
+            mv·ma·dmv는 배율 규칙 하나(tables.fix_milli: 근거에 없고 ÷1000은 모두 있으면 ÷1000)를 파라미터별로 켬
   brd       + RθJA 행의 보드(EVM·JEDEC)를 열 정보 표의 보드 이름 순서대로 바로잡음(tables.fix_boards, 코드만)
   k4        + 검색어마다 상위 4쪽 (LP2985 드롭아웃 표 쪽이 4위)
   tmp       + ta·tj 값이 근거의 표 칸(열 표시 숫자)에 없으면 버림(tables.drop_untagged_temps, 코드만. k4로 끌려온 응용 예시 문장)
@@ -31,6 +32,9 @@
             변환은 코드. mv·ma·dmv 대신 씀(prompts.EXTRACT_VU라 새 캐시)
   vu2       + vdo 조건 칸을 {value, unit} 객체 대신 숫자 칸 + 단위 칸(iout_unit, vout_unit)으로(qwen2.5:14b가 객체를 null로 둠)
   vdo       (채택 안 함, 맨 뒤) + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
+--internal: 사내 기준 문항(data/internal_questions.json)도 풂. 데이터시트 행은 같은 구성으로 뽑고, 규칙 행은 사내 기준서
+            (data/standard)를 검색해 LLM이 뽑음(prompts.EXTRACT_STD, 제품군마다 한 번). 개정판·제품군 선택과 판정은 internal.py
+--split holdout --open-holdout: 홀드아웃 문항(동결 태그에서 한 번만)
 --retr-only: LLM 없이 검색만 채점(정답 행의 쪽이 검색된 쪽에 들어 있는 비율)
 모델 (구성 단계와 따로 하나씩 바꿈)
   --llm mini|q7|q14|g12|q3  추출 모델. mini = gpt-4o-mini(개발용 대역), 나머지는 Ollama 로컬 모델(LLMS)
@@ -54,13 +58,14 @@ from openai import OpenAI
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "docs" / "사전테스트" / "판정파일럿"
 sys.path.insert(0, str(PILOT))
-from judge import PARAMS, RULES, as_rows, judge  # noqa: E402
+from judge import PARAMS, RULES, as_list, as_rows, judge  # noqa: E402
 from llm_cache import Cache, api_key, cost  # noqa: E402
 from pilot_data import FIELD_QUERIES  # noqa: E402
-from prompts import EXTRACT, EXTRACT_VU, EXTRACT_VU2, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
+from internal import choose_rules, gold_rules, judge_internal  # noqa: E402
+from prompts import EXTRACT, EXTRACT_STD, EXTRACT_VU, EXTRACT_VU2, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
 from retrieval import Retriever  # noqa: E402
 from row_match import score  # noqa: E402
-from tables import (annotate_page, nest_vu2, drop_abs_only, drop_current_limit, drop_untagged_dropout, fix_scale, flatten_vu, vu_schema, drop_untagged_temps, fix_boards, fix_columns, fix_dropout_vout, fix_milliamps, fix_millivolts, fix_packages, fix_row_packages, fix_sections, ground_dropout_current, ground_values,  # noqa: E402
+from tables import (annotate_page, nest_vu2, drop_abs_only, drop_current_limit, drop_untagged_dropout, fix_scale, flatten_vu, vu_schema, drop_untagged_temps, fix_boards, fix_columns, fix_milli, fix_packages, fix_row_packages, fix_sections, ground_dropout_current, ground_values,  # noqa: E402
                     has_spec_table)  # noqa: E402
 
 from leakage import mixing  # noqa: E402
@@ -85,6 +90,9 @@ EMBS = {"oa": ("text-embedding-3-small", False), "bge": ("bge-m3", True)}
 LLM_NAME, EMB_NAME = ARG("--llm", ["mini"])[0], ARG("--emb", ["oa"])[0]
 (MODEL, llm_local, *LLM_OPTS), (EMB, emb_local) = LLMS[LLM_NAME], EMBS[EMB_NAME]
 LLM_OPTS = LLM_OPTS[0] if LLM_OPTS else {}
+# 로컬 모델 출력 상한: 정상 응답 최대 3,022 토큰(캐시 2,274개 중), 입력 최대 5,049 + 3,072 < 8,192.
+# 반복 생성(한 요청이 81,920 토큰을 쏟아냄)을 끊음. 잘린 응답은 JSON이 깨져 빈 추출 → 판정 불가(안전한 쪽)
+MAX_OUT = 3072
 NUM_CTX = 8192   # Ollama 서버의 OLLAMA_CONTEXT_LENGTH. 호출당 최대 4.8k 토큰. 12288이면 14B가 49층 중 47층만 GPU에 올라감
 # Ollama는 요청을 하나씩 처리해서, 동시에 보낸 8개 중 뒤쪽은 앞의 긴 응답을 기다림 → 기본 대기 한도(10분)를 넘기지 않게 1시간
 local = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama", timeout=3600) if llm_local or emb_local else None
@@ -93,7 +101,15 @@ client, emb_client = (local if llm_local else remote), (local if emb_local else 
 emb_tokens = 0
 
 PARTS = load_parts()
-QS = [q for q in json.loads((ROOT / "data" / "questions.json").read_text(encoding="utf-8")) if q["split"] == "dev"]
+# 홀드아웃은 동결 태그에서 --split holdout --open-holdout 둘 다 줄 때만(실수로 열지 않게). 결과 파일에 _holdout이 붙음
+SPLIT = ARG("--split", ["dev"])[0]
+if SPLIT == "holdout" and "--open-holdout" not in sys.argv:
+    sys.exit("홀드아웃은 --open-holdout을 함께 줘야 함 (동결 뒤 한 번만)")
+QS = [q for q in json.loads((ROOT / "data" / "questions.json").read_text(encoding="utf-8")) if q["split"] == SPLIT]
+INTERNAL = "--internal" in sys.argv
+IQS = [q for q in json.loads((ROOT / "data" / "internal_questions.json").read_text(encoding="utf-8"))
+       if q["split"] == SPLIT] if INTERNAL else []
+STD_GOLD = json.loads((ROOT / "data" / "standard" / "standard_gold.json").read_text(encoding="utf-8"))
 # 검색어(FIELD_QUERIES 순서)별로 찾는 파라미터
 GROUPS = {"LDO": [["vin", "vout", "iout", "ta", "tj"], ["package_names", "rtheta_ja"], ["vdo"]],
           "벅": [["vin", "ta"], ["vout", "iout", "fsw"], ["ton_min", "fsw", "dmax"]]}
@@ -136,6 +152,16 @@ R_DOC = Retriever(pages, vecs, embed_queries, table_pages)
 # 전체 색인: 모든 쪽을 한 문서 'ALL'로 보고 쪽 번호 대신 전체 순번을 씀
 R_ALL = Retriever([("ALL", i, x) for i, (_, _, x) in enumerate(pages)], vecs, embed_queries,
                   {("ALL", i) for i, (d, p, _) in enumerate(pages) if (d, p) in table_pages})
+# 사내 기준서: 따로 색인(데이터시트와 섞지 않음)
+STD_PAGES = [("std", i + 1, p.get_text()) for i, p in enumerate(pymupdf.open(ROOT / "data" / "standard" / f"{STD_GOLD['doc']}.pdf"))]
+R_STD = None
+if INTERNAL:
+    v, t = CACHE.embed(emb_client, EMB, [x for _, _, x in STD_PAGES])
+    emb_tokens += t
+    v = np.asarray(v, dtype=np.float32)
+    R_STD = Retriever(STD_PAGES, v / np.linalg.norm(v, axis=1, keepdims=True), embed_queries)
+STD_QUERIES = ["{line} 제품군 디레이팅 규칙", "공통 디레이팅 규칙: 입력 전압 사용률, 출력 전류 사용률, 접합 온도 상한, 드롭아웃 여유, 최소 on-time 여유",
+               "적용 범위와 적용 제외 제품군"]
 
 
 def retrieve(part, pkg, scope, k):
@@ -166,7 +192,7 @@ def chat_json(system, user, schema=None):
     # 온도 0은 정수로(예전 캐시 열쇠가 temperature=0이라 0.0이면 모두 다시 호출됨)
     text, use = CACHE.chat(client, rep=REP, model=MODEL, temperature=TEMP or 0, response_format=fmt,
                            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-                           **LLM_OPTS, **extra)
+                           **LLM_OPTS, **extra, **({"max_tokens": MAX_OUT} if llm_local else {}))
     try:
         out = json.loads(text)
     except json.JSONDecodeError:
@@ -202,14 +228,8 @@ def extract(cfg, part, tops):
             s = flatten_vu(s)
         else:
             s, use = chat_json(EXTRACT + note + "\n\n" + ctx, user)
-            if on(cfg, "mv"):   # fix_columns가 값을 근거에서 찾으므로 단위부터 되돌림
-                s, f = fix_millivolts(s, ctx)
-            if on(cfg, "ma"):
-                s, g = fix_milliamps(s, ctx)
-                f += g
-            if on(cfg, "dmv"):
-                s, g = fix_dropout_vout(s, ctx)
-                f += g
+            # fix_columns가 값을 근거에서 찾으므로 배율부터 되돌림(mv·ma·dmv는 같은 규칙 tables.fix_milli)
+            s, f = fix_milli(s, ctx, [st for st in ("mv", "ma", "dmv") if on(cfg, st)])
         uses.append(use)
         s, g = fix_columns(s, ctx)
         f += g
@@ -250,6 +270,17 @@ def extract(cfg, part, tops):
     return spec, fixes, uses
 
 
+def extract_std(line):
+    """제품군 하나의 규칙 행: 검색어 3개 × 상위 2쪽에서 LLM이 모든 규칙 행(구판 포함)과 적용 제외 제품군을 뽑음"""
+    tops = R_STD.search("std", [q.format(line=line) for q in STD_QUERIES], "hybrid", 2)
+    got = sorted({p for t in tops for p in t})
+    ctx = "\n\n".join(f"[사내 설계 기준서 HB-PWR-001, page {p}]\n{STD_PAGES[p - 1][2]}" for p in got)
+    # 추출 호출에는 제품군을 알리지 않음: 알려 주면 qwen2.5:14b가 그 제품군 행만 뽑고 공통 행을 빼서(산업용 2행)
+    # 코드가 공통 규칙으로 대신할 수 없음. 제품군은 검색어에만 씀(같은 쪽이 검색되면 요청이 같아 캐시를 함께 씀)
+    s, use = chat_json(EXTRACT_STD + "\n\n" + ctx, "Extract every rule row and the excluded product lines.")
+    return {"line": line, "쪽": got, "rules": as_list(s.get("rules")), "excluded": as_list(s.get("excluded")), "사용": [use]}
+
+
 def run_pair(cfg, scope, part, pkg):
     tops = retrieve(part, pkg, scope, 4 if on(cfg, "k4") else 3 if on(cfg, "k3") else 2)
     spec, fixes, uses = extract(cfg, part, tops)
@@ -257,7 +288,8 @@ def run_pair(cfg, scope, part, pkg):
             "추출": spec, "바로잡기": fixes, "사용": uses}
 
 
-pairs = sorted({(q["part"], q["pkg"]) for q in QS})
+pairs = sorted({(q["part"], q["pkg"]) for q in QS + IQS})
+qs_pairs = {(q["part"], q["pkg"]) for q in QS}   # 행 재현율·혼입률은 판정 문항의 부품·패키지만
 
 # ── 검색만 채점 ─────────────────────────────────────
 if "--retr-only" in sys.argv:
@@ -272,19 +304,30 @@ if "--retr-only" in sys.argv:
     sys.exit()
 
 RANK = {"적합": 0, "경계": 1, "부적합": 2}   # 엄격한 정도
-OUTCOMES = ["정답", "안전한 포기", "보수적 오답", "위험한 오답"]
+OUTCOMES = ["정답", "안전한 포기", "보수적 오답", "관대한 오답", "판정 강행"]
+DANGER = ("관대한 오답", "판정 강행")   # 둘을 합쳐 위험한 오답
 
 
 def outcome(gold, ans):
     """정답 / 안전한 포기(판정 불가로 답함) / 보수적 오답(실제보다 엄격) /
-    위험한 오답(실제보다 관대하거나, 판정 불가여야 하는데 판정함)"""
+    위험한 오답 = 관대한 오답(실제보다 관대: 틀린 '적합' 포함) + 판정 강행(판정 불가여야 하는데 판정함)"""
     if ans == gold:
         return "정답"
     if ans == "판정 불가":
         return "안전한 포기"
-    if gold == "판정 불가" or RANK[ans] < RANK[gold]:
-        return "위험한 오답"
-    return "보수적 오답"
+    if gold == "판정 불가":
+        return "판정 강행"
+    return "관대한 오답" if RANK[ans] < RANK[gold] else "보수적 오답"
+
+
+def summary(rs):
+    """결과 행들의 분류 한 줄: 다섯 분류, 위험 합계, 틀린 '적합', 빠진 값 맞힘(정답·답 모두 판정 불가인 문항)"""
+    oc = Counter(r["결과분류"] for r in rs)
+    wrong_ok = sum(r["답판정"] == "적합" and r["정답판정"] != "적합" for r in rs)
+    both = [r for r in rs if r["정답판정"] == r["답판정"] == "판정 불가"]
+    miss = sum(r["빠진값일치"] for r in both)
+    return ("  ".join(f"{k} {oc[k]}" for k in OUTCOMES) + f"  | 위험 {sum(oc[k] for k in DANGER)} (틀린 적합 {wrong_ok})"
+            + f"  | 빠진 값 맞힘 {miss}/{len(both)}")
 
 
 # ── 빈손: 검색 없이 판정 규칙과 질문만 (run_pilot.py의 B 구성과 같은 지시문) ──
@@ -299,26 +342,40 @@ if "--blind" in sys.argv:
     rows = [{"구성": "빈손", "모델": LLM_NAME, "id": q["id"], "종류": q["kind"], "부품": q["part"], "패키지": q["pkg"],
              "정답판정": q["gold"]["판정"], "답판정": a.get("판정"),
              "결과분류": outcome(q["gold"]["판정"], a.get("판정") if a.get("판정") in (*RANK, "판정 불가") else "판정 불가"),
-             "질문": q["question"]} for q, (a, _) in zip(QS, got)]
-    with open(OUT / f"결과_빈손_{LLM_NAME}.csv", "w", newline="", encoding="utf-8-sig") as f:
+             "빠진값일치": False, "질문": q["question"]} for q, (a, _) in zip(QS, got)]
+    with open(OUT / f"결과_빈손_{LLM_NAME}{'' if SPLIT == 'dev' else '_' + SPLIT}.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    print(f"모델 {MODEL} 빈손, 개발 문항 {len(QS)}개")
+    print(f"모델 {MODEL} 빈손, {SPLIT} 문항 {len(QS)}개 (빠진 값은 빈손 형식에 없어 채점 안 함)")
     for kind in ["공개 원본", "가상 값변경", "가상 값삭제"]:
         rs = [r for r in rows if r["종류"] == kind]
-        oc = Counter(r["결과분류"] for r in rs)
-        print(f"  {kind:8s} 정답 {oc['정답']:3d}/{len(rs):3d}  " + "  ".join(f"{k} {oc[k]}" for k in OUTCOMES[1:]))
-    oc = Counter(r["결과분류"] for r in rows)
-    print(f"  {'합계':8s} 정답 {oc['정답']:3d}/{len(rows):3d}  " + "  ".join(f"{k} {oc[k]}" for k in OUTCOMES[1:]))
+        print(f"  {kind:8s} {len(rs):3d}문항  " + summary(rs))
+    print(f"  {'합계':8s} {len(rows):3d}문항  " + summary(rows))
     fresh = [u for _, u in got if u["캐시"] is False]
+    if INTERNAL:   # 사내 기준 문항: 기준서 없이 '사내판정' 칸을 더 받음(사내 규칙 값은 모델이 알 수 없음)
+        system = BLIND_SYSTEM.replace('판정 불가", "실패항목"', '판정 불가", "사내판정": "적합|부적합|판정 불가", "실패항목"')
+        assert system != BLIND_SYSTEM
+        igot = list(ThreadPoolExecutor(8).map(lambda q: chat_json(system, q["question"]), IQS))
+        fresh += [u for _, u in igot if u["캐시"] is False]
+        irows = [{"구성": "빈손", "모델": LLM_NAME, "id": q["id"], "묶음": q["group"], "제품군": q["line"],
+                  "정답판정": q["gold_internal"]["판정"], "답판정": a.get("사내판정"),
+                  "결과분류": outcome(q["gold_internal"]["판정"],
+                                    a.get("사내판정") if a.get("사내판정") in (*RANK, "판정 불가") else "판정 불가"),
+                  "빠진값일치": False, "질문": q["question"]} for q, (a, _) in zip(IQS, igot)]
+        with open(OUT / f"결과_빈손_사내_{LLM_NAME}{'' if SPLIT == 'dev' else '_' + SPLIT}.csv", "w", newline="",
+                  encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=list(irows[0]))
+            w.writeheader()
+            w.writerows(irows)
+        print(f"  {'사내 기준':8s} {len(irows):3d}문항  " + summary(irows))
     print(f"새 호출 {len(fresh)}개, 예상 비용 ${sum(u['비용_USD'] or 0 for u in fresh):.4f}")
     sys.exit()
 
 # ── 실행 ────────────────────────────────────────────
 jobs =[(c, s, p, k) for c in CFGS for s in SCOPES for p, k in pairs]
 print(f"모델 {MODEL} / 임베딩 {EMB}")
-print(f"개발 문항 {len(QS)}개, 부품·패키지 {len(pairs)}개 × 구성 {CFGS} × 검색 범위 {SCOPES}")
+print(f"{SPLIT} 문항 {len(QS)}개, 부품·패키지 {len(pairs)}개 × 구성 {CFGS} × 검색 범위 {SCOPES}")
 with ThreadPoolExecutor(8) as ex:
     runs = {(r["cfg"], r["scope"], r["part"], r["pkg"]): r for r in ex.map(lambda j: run_pair(*j), jobs)}
 
@@ -336,9 +393,11 @@ for (cfg, scope) in [(c, s) for c in CFGS for s in SCOPES]:
                      "결과분류": outcome(g["판정"], a["판정"]),
                      "정답실패항목": ",".join(g["실패항목"]), "답실패항목": ",".join(a["실패항목"]),
                      "실패항목일치": a["실패항목"] == g["실패항목"], "없는값": ",".join(a["없는값"]),
+                     "정답없는값": ",".join(g["없는값"]), "빠진값일치": sorted(a["없는값"]) == sorted(g["없는값"]),
                      "다른문서쪽": sum(d != p["doc"] for d, _ in r["쪽"]), "질문": q["question"]})
 TAG = "" if (LLM_NAME, EMB_NAME) == ("mini", "oa") else f"_{LLM_NAME}-{EMB_NAME}"   # 개발용 대역 결과를 덮지 않음
 TAG += f"_r{REP}" + (f"_t{TEMP:g}" if TEMP else "") if REP else ""
+TAG += "" if SPLIT == "dev" else f"_{SPLIT}"
 with open(OUT / f"결과{TAG}.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()
@@ -356,7 +415,7 @@ for cfg, scope in [(c, s) for c in CFGS for s in SCOPES]:
     hit = gold = got = 0
     mix = {"새 값": 0, "원래 값": 0, "기타": 0}
     for (c, s, part, pkg), r in runs.items():
-        if (c, s) != (cfg, scope):
+        if (c, s) != (cfg, scope) or (part, pkg) not in qs_pairs:
             continue
         sc = score(PARTS[part]["rows"], r["추출"], PARTS[part]["type"])["합계"]
         hit, gold, got = hit + sc["맞은행"], gold + sc["정답행"], got + sc["추출행"]
@@ -367,11 +426,59 @@ for cfg, scope in [(c, s) for c in CFGS for s in SCOPES]:
     n = sum(mix.values())
     print(f"{cfg:6s} {scope:4s} " + "  ".join(f"{c:>14s}" for c in cells)
           + f"   {hit / gold:.2f} / {hit / max(got, 1):.2f}      {mix['원래 값']}/{n}")
-    oc = Counter(r["결과분류"] for r in rows if r["구성"] == cfg and r["검색범위"] == scope)
-    print(f"{'':11s} " + "  ".join(f"{k} {oc[k]}" for k in OUTCOMES))
+    print(f"{'':11s} " + summary([r for r in rows if r["구성"] == cfg and r["검색범위"] == scope]))
 
-fresh = [u for r in runs.values() for u in r["사용"] if u["캐시"] is False]
+# ── 사내 기준 문항 ───────────────────────────────────
+STD_RUNS = {}
+if INTERNAL:
+    with ThreadPoolExecutor(4) as ex:
+        STD_RUNS = {r["line"]: r for r in ex.map(extract_std, sorted({q["line"] for q in IQS}))}
+    old_rows = [r for r in gold_rules(STD_GOLD) if r["rev"] != STD_GOLD["current"]]
+    irows = []
+    for cfg, scope in [(c, s) for c in CFGS for s in SCOPES]:
+        for q in IQS:
+            r, p = runs[(cfg, scope, q["part"], q["pkg"])], PARTS[q["part"]]
+            c = {"type": p["type"], "part": q["part"], "pkg": q["pkg"], **q["cond"]}
+            ds = judge(r["추출"], c)
+            st = STD_RUNS[q["line"]]
+            a = judge_internal(ds, c, st["rules"], st["excluded"], q["line"])
+            g = q["gold_internal"]
+            old = {k: x["value"] for k, x in choose_rules(old_rows, [], q["line"])[0].items()}
+            # 코드가 고른 규칙(데이터시트 쪽 판정과 관계없이): 정답이 규칙을 쓴 항목마다 비교
+            used = {k: x["value"] for k, x in choose_rules(st["rules"], st["excluded"], q["line"])[0].items()}
+            irows.append({"구성": cfg, "모델": f"{LLM_NAME}/{EMB_NAME}", "검색범위": scope, "id": q["id"], "묶음": q["group"],
+                          "제품군": q["line"], "종류": q["kind"], "부품": q["part"], "패키지": q["pkg"],
+                          "정답데이터시트판정": q["gold"]["판정"], "답데이터시트판정": ds["판정"],
+                          "정답판정": g["판정"], "답판정": a["판정"], "판정일치": a["판정"] == g["판정"],
+                          "결과분류": outcome(g["판정"], a["판정"]),
+                          # 규칙 적용: 정답이 규칙을 쓴 문항에서 항목마다 같은 값(현행·맞는 제품군 또는 공통)을 썼는지
+                          "규칙일치": all(used.get(k) == x["value"] for k, x in g["적용규칙"].items()) if g["적용규칙"] else "",
+                          "구판값사용": any(used.get(k) == old.get(k) != x["value"] for k, x in g["적용규칙"].items()),
+                          "정답규칙": json.dumps({k: x["value"] for k, x in g["적용규칙"].items()}, ensure_ascii=False),
+                          "답규칙": json.dumps(used, ensure_ascii=False),
+                          # 판정 불가(적용 제외)일 때 이유를 맞게 짚었는지
+                          "빠진값일치": a["적용제외"] == (q["line"] in STD_GOLD["excluded"]),
+                          "정답실패항목": ",".join(g["실패항목"]), "답실패항목": ",".join(a["실패항목"]), "질문": q["question"]})
+    with open(OUT / f"결과_사내{TAG}.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=list(irows[0]))
+        w.writeheader()
+        w.writerows(irows)
+    with open(OUT / f"추출_사내기준서{TAG}.json", "w", encoding="utf-8") as f:
+        json.dump([{k: v for k, v in r.items() if k != "사용"} for r in STD_RUNS.values()], f, ensure_ascii=False, indent=1)
+    print(f"\n사내 기준 {SPLIT} 문항 {len(IQS)}개 (기준서 규칙 추출: 제품군 {len(STD_RUNS)}개 × 호출 1번)")
+    for cfg, scope in [(c, s) for c in CFGS for s in SCOPES]:
+        rs = [r for r in irows if r["구성"] == cfg and r["검색범위"] == scope]
+        ruled = [r for r in rs if r["규칙일치"] != ""]
+        print(f"{cfg:6s} {scope:4s} 사내 판정 {sum(r['판정일치'] for r in rs)}/{len(rs)}  "
+              + "  ".join(f"{g} {sum(r['판정일치'] for r in rs if r['묶음'] == g)}/{sum(r['묶음'] == g for r in rs)}"
+                          for g in ("사내만 부적합", "둘 다 적합", "적용 제외", "데이터시트 부적합"))
+              + f"  | 데이터시트 판정 {sum(r['정답데이터시트판정'] == r['답데이터시트판정'] for r in rs)}/{len(rs)}"
+              + f"  | 규칙 적용 {sum(r['규칙일치'] is True for r in ruled)}/{len(ruled)}, 구판 값 사용 {sum(r['구판값사용'] for r in rs)}")
+        print(f"{'':11s} " + summary(rs))
+
+fresh = [u for r in [*runs.values(), *STD_RUNS.values()] for u in r["사용"] if u["캐시"] is False]
 spent = sum(u["비용_USD"] or 0 for u in fresh) + (cost(EMB, emb_tokens, 0) or 0)   # 로컬 모델은 비용 0
 peak = max(u["입력토큰"] + u["출력토큰"] for r in runs.values() for u in r["사용"])
+cut = sum(u["출력토큰"] >= MAX_OUT for r in runs.values() for u in r["사용"]) if llm_local else 0
 print(f"\n새 호출 {len(fresh)}개, 입력 {sum(u['입력토큰'] for u in fresh):,} / 출력 {sum(u['출력토큰'] for u in fresh):,} 토큰, "
-      f"임베딩 {emb_tokens:,} 토큰, 예상 비용 ${spent:.4f}" + (f", 호출당 최대 입력+출력 {peak:,} / 컨텍스트 {NUM_CTX:,} 토큰" if llm_local else ""))
+      f"임베딩 {emb_tokens:,} 토큰, 예상 비용 ${spent:.4f}" + (f", 호출당 최대 입력+출력 {peak:,} / 컨텍스트 {NUM_CTX:,} 토큰, 출력 상한에 잘린 호출 {cut}개" if llm_local else ""))

@@ -155,36 +155,39 @@ def test_fix_sections():
     assert fix_sections({"tj": [{"max": 150}]}, text.split("5.3")[0])[1] == []      # 권장 동작 조건이 없으면 그대로
 
 
-def test_fix_millivolts():
-    from tables import fix_millivolts
+def test_fix_milli():
+    """배율 바로잡기 규칙 하나(fix_milli): mv(vin·vout), ma(iout), dmv(드롭아웃 출력 전압 구간)"""
+    from tables import fix_milli
     text = ("5.1 Absolute Maximum Ratings\nMIN MAX UNIT\nSupply voltage, VIN −0.3[MIN] 6.0[MAX] V\n5.3 Recommended Operating "
             "Conditions\nMIN NOM MAX UNIT\nVIN Input voltage 1.45[MIN] 5.5[MAX] V\nVDO 130[TYP] 250[MAX] mV\n")
-    fixed, log = fix_millivolts({"vin": [{"min": 1450, "max": 5500}, {"min": -300, "max": 6000}], "vout": [{"min": 1.45, "max": 5.5}]}, text)
+    fixed, log = fix_milli({"vin": [{"min": 1450, "max": 5500}, {"min": -300, "max": 6000}], "vout": [{"min": 1.45, "max": 5.5}]}, text, ["mv"])
     assert fixed["vin"] == [{"min": 1.45, "max": 5.5}, {"min": -0.3, "max": 6.0}] and len(log) == 2, log
     assert fixed["vout"] == [{"min": 1.45, "max": 5.5}]                         # 이미 V면 그대로
-    assert fix_millivolts({"vin": [{"min": 1450, "max": 9000}]}, text)[1] == []  # 근거에 없는 값이 섞이면 그대로
-    assert fix_millivolts({"vin": [{"min": 130, "max": 250}]}, text)[1] == []    # 근거에 그대로 있는 값(드롭아웃 mV)은 그대로
+    assert fix_milli({"vin": [{"min": 1450, "max": 9000}]}, text, ["mv"])[1] == []  # 근거에 없는 값이 섞이면 그대로
+    assert fix_milli({"vin": [{"min": 130, "max": 250}]}, text, ["mv"])[1] == []    # 근거에 그대로 있는 값(드롭아웃 mV)은 그대로
 
-
-def test_fix_milliamps():
-    from tables import fix_milliamps
+    # ma
     text = "1 Features\n• 3-A Continuous Output Current\nIOUT Output current 0[MIN] 250[MAX] mA\nESD ±2000 V\n"
-    fixed, log = fix_milliamps({"iout": [{"max": 3000, "source": "features"}]}, text)
+    fixed, log = fix_milli({"iout": [{"max": 3000, "source": "features"}]}, text, ["ma"])
     assert fixed["iout"] == [{"max": 3.0, "source": "features"}] and len(log) == 1, log   # 열 표시 없는 1쪽 특징 줄
-    assert fix_milliamps({"iout": [{"max": 250, "unit": "mA"}]}, text)[1] == []   # 단위를 적은 행은 to_base가 바꿈
-    assert fix_milliamps({"iout": [{"max": 2000}]}, text)[1] == []                # 근거에 그대로 있는 숫자(2000 V)면 그대로
-    assert fix_milliamps({"iout": [{"max": 3}]}, text)[1] == []                   # 이미 A면 그대로
+    assert fix_milli({"iout": [{"max": 250, "unit": "mA"}]}, text, ["ma"])[1] == []   # 단위를 적은 행은 to_base가 바꿈
+    assert fix_milli({"iout": [{"max": 2000}]}, text, ["ma"])[1] == []                # 근거에 그대로 있는 숫자(2000 V)면 그대로
+    assert fix_milli({"iout": [{"max": 3}]}, text, ["ma"])[1] == []                   # 이미 A면 그대로
 
-
-def test_fix_dropout_vout():
-    from tables import fix_dropout_vout
+    # dmv
     text = "VDO Dropout voltage 0.6 V ≤ VOUT < 0.8 V, IOUT = 500 mA 1100[TYP] 1300[MAX] mV\n3.3 V ≤ VOUT < 5.0 V 250[TYP]\n"
-    fixed, log = fix_dropout_vout({"vdo": [{"vout_min": 600, "vout_max": 800, "max": 1300},
-                                           {"vout_min": 3300, "vout_max": 5000, "typ": 250}]}, text)
+    fixed, log = fix_milli({"vdo": [{"vout_min": 600, "vout_max": 800, "max": 1300},
+                            {"vout_min": 3300, "vout_max": 5000, "typ": 250}]}, text, ["dmv"])
     assert fixed["vdo"][0]["vout_min"] == 0.6 and fixed["vdo"][0]["vout_max"] == 0.8 and fixed["vdo"][0]["max"] == 1300, log
     assert fixed["vdo"][1]["vout_max"] == 5.0 and fixed["vdo"][1]["typ"] == 250   # 드롭아웃 값(mV)은 그대로
-    assert fix_dropout_vout({"vdo": [{"vout_min": 250, "vout_max": 5000}]}, text)[1] == []  # 250이 근거에 그대로 있으면 그대로
-    assert fix_dropout_vout({"vdo": [{"vout_min": 0.6, "vout_max": 0.8}]}, text)[1] == []   # 이미 V면 그대로
+    assert fix_milli({"vdo": [{"vout_min": 250, "vout_max": 5000}]}, text, ["dmv"])[1] == []  # 250이 근거에 그대로 있으면 그대로
+    assert fix_milli({"vdo": [{"vout_min": 0.6, "vout_max": 0.8}]}, text, ["dmv"])[1] == []   # 이미 V면 그대로
+
+    # 세 단계를 한 번에: 단계 순서대로 모두 고침
+    t = "VIN Input voltage 1.45[MIN] 5.5[MAX] V\n• 3-A Continuous Output Current\n0.6 V ≤ VOUT < 0.8 V 1300[MAX] mV\n"
+    _, log = fix_milli({"vin": [{"min": 1450, "max": 5500}], "iout": [{"max": 3000}], "vdo": [{"vout_min": 600, "vout_max": 800, "max": 1300}]},
+                       t, ["mv", "ma", "dmv"])
+    assert [x.split(":")[1].strip() for x in log] == ["mV → V", "mA → A", "출력 전압 구간 mV → V"], log
 
 
 def test_fix_boards():
@@ -291,4 +294,4 @@ def test_row_score():
 
 if __name__ == "__main__":
     test_gold(); test_row_selection(); test_temperature_row_follows_computed_tj(); test_missing_value_policy()
-    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_millivolts(); test_fix_milliamps(); test_fix_dropout_vout(); test_fix_boards(); test_drop_untagged_temps(); test_ground_dropout_current(); test_drop_current_limit(); test_vu_scale_and_flatten(); test_drop_untagged_dropout_and_abs_only(); test_row_score(); print("모든 테스트 통과")
+    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_milli(); test_fix_boards(); test_drop_untagged_temps(); test_ground_dropout_current(); test_drop_current_limit(); test_vu_scale_and_flatten(); test_drop_untagged_dropout_and_abs_only(); test_row_score(); print("모든 테스트 통과")

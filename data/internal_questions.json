@@ -1,0 +1,2225 @@
+[
+ {
+  "id": "S001",
+  "part": "HL7326",
+  "pkg": "DRB",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "line": "가전",
+  "group": "데이터시트 부적합",
+  "cond": {
+   "vin": 3.1,
+   "vout": 2.8,
+   "iout": 0.52,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HL7326(DRB 패키지, VSON)로 입력 3.1 V를 출력 2.8 V로, 520 mA, 주변 온도 40°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 46.0,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [],
+   "적용규칙": {}
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S002",
+  "part": "HL5937",
+  "pkg": "YKG",
+  "doc": "hl5937",
+  "kind": "가상 값변경",
+  "origin": "LP5907",
+  "line": "의료",
+  "group": "적용 제외",
+  "cond": {
+   "vin": 4.8,
+   "vout": 2.8,
+   "iout": 0.121,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "의료 제품에 쓸 예정입니다. HL5937(YKG 패키지, DSBGA)로 입력 4.8 V를 출력 2.8 V로, 121 mA, 주변 온도 60°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 119.5,
+   "드롭아웃여유_mV": 1763.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "적용규칙": {}
+  },
+  "old_internal": "판정 불가",
+  "split": "dev"
+ },
+ {
+  "id": "S003",
+  "part": "HBB62331",
+  "pkg": "D",
+  "doc": "hbb62331",
+  "kind": "가상 값변경",
+  "origin": "TPS54331",
+  "line": "산업용",
+  "group": "데이터시트 부적합",
+  "cond": {
+   "vin": 12,
+   "vout": 5.0,
+   "iout": 3.6,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HBB62331(D 패키지, SOIC-8)로 입력 12 V를 출력 5 V로, 3.6 A, 주변 온도 60°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 528.8
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [],
+   "적용규칙": {}
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S004",
+  "part": "TLV755P",
+  "pkg": "DRV",
+  "doc": "tlv755p",
+  "kind": "공개 원본",
+  "origin": "TLV755P",
+  "line": "산업용",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 4.5,
+   "vout": 2.5,
+   "iout": 0.15,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. TLV755P(DRV 패키지, WSON)로 입력 4.5 V를 출력 2.5 V로, 150 mA, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 55.1,
+   "드롭아웃여유_mV": 1700.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "holdout"
+ },
+ {
+  "id": "S005",
+  "part": "HB7E26",
+  "pkg": "DGN",
+  "doc": "hb7e26",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "line": "가전",
+  "group": "데이터시트 부적합",
+  "cond": {
+   "vin": 12.3,
+   "vout": 12.0,
+   "iout": 0.15,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HB7E26(DGN 패키지, HVSSOP)로 입력 12.3 V를 출력 12 V로, 150 mA, 주변 온도 60°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [
+    "vdo"
+   ],
+   "접합온도_C": 63.6,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [],
+   "적용규칙": {}
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S006",
+  "part": "HL5927",
+  "pkg": "DQN",
+  "doc": "hl5927",
+  "kind": "가상 값변경",
+  "origin": "LP5907",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 2.999,
+   "vout": 2.8,
+   "iout": 0.125,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HL5927(DQN 패키지, X2SON)로 입력 2.999 V를 출력 2.8 V로, 125 mA, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 29.0,
+   "드롭아웃여유_mV": 31.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S007",
+  "part": "LP5907",
+  "pkg": "DBV",
+  "doc": "lp5907",
+  "kind": "공개 원본",
+  "origin": "LP5907",
+  "line": "가전",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 2.5,
+   "vout": 1.5,
+   "iout": 0.125,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. LP5907(DBV 패키지, SOT-23)로 입력 2.5 V를 출력 1.5 V로, 125 mA, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 49.2,
+   "드롭아웃여유_mV": 750.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S008",
+  "part": "HBL735P",
+  "pkg": "DRV",
+  "doc": "hbl735p",
+  "kind": "가상 값변경",
+  "origin": "TLV755P",
+  "line": "가전",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 3.6,
+   "vout": 3.3,
+   "iout": 0.15,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HBL735P(DRV 패키지, WSON)로 입력 3.6 V를 출력 3.3 V로, 150 mA, 주변 온도 60°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 65.2,
+   "드롭아웃여유_mV": 122.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S009",
+  "part": "TPS7A47",
+  "pkg": "RGW",
+  "doc": "tps7a47",
+  "kind": "공개 원본",
+  "origin": "TPS7A47",
+  "line": "의료",
+  "group": "적용 제외",
+  "cond": {
+   "vin": 5.5,
+   "vout": 2.5,
+   "iout": 0.976,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "의료 제품에 쓸 예정입니다. TPS7A47(RGW 패키지)로 입력 5.5 V를 출력 2.5 V로, 976 mA, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 120.2,
+   "드롭아웃여유_mV": 2550.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "적용규칙": {}
+  },
+  "old_internal": "판정 불가",
+  "split": "dev"
+ },
+ {
+  "id": "S010",
+  "part": "HBB53202",
+  "pkg": "DDC",
+  "doc": "hbb53202",
+  "kind": "가상 값변경",
+  "origin": "TPS54202",
+  "line": "의료",
+  "group": "데이터시트 부적합",
+  "cond": {
+   "vin": 24,
+   "vout": 12.0,
+   "iout": 2.4,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "의료 제품에 쓸 예정입니다. HBB53202(DDC 패키지, SOT-23-6)로 입력 24 V를 출력 12 V로, 2.4 A, 주변 온도 85°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [],
+   "적용규칙": {}
+  },
+  "old_internal": "부적합",
+  "split": "holdout"
+ },
+ {
+  "id": "S011",
+  "part": "HL5937",
+  "pkg": "YKG",
+  "doc": "hl5937",
+  "kind": "가상 값변경",
+  "origin": "LP5907",
+  "line": "의료",
+  "group": "적용 제외",
+  "cond": {
+   "vin": 2.763,
+   "vout": 2.5,
+   "iout": 0.125,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "의료 제품에 쓸 예정입니다. HL5937(YKG 패키지, DSBGA)로 입력 2.763 V를 출력 2.5 V로, 125 mA, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 33.1,
+   "드롭아웃여유_mV": 26.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "적용규칙": {}
+  },
+  "old_internal": "판정 불가",
+  "split": "holdout"
+ },
+ {
+  "id": "S012",
+  "part": "LP5907",
+  "pkg": "YKM",
+  "doc": "lp5907",
+  "kind": "공개 원본",
+  "origin": "LP5907",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 3.523,
+   "vout": 3.3,
+   "iout": 0.125,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. LP5907(YKM 패키지, DSBGA)로 입력 3.523 V를 출력 3.3 V로, 125 mA, 주변 온도 70°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 75.4,
+   "드롭아웃여유_mV": 23.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S013",
+  "part": "HBL725P",
+  "pkg": "DQN",
+  "doc": "hbl725p",
+  "kind": "가상 값변경",
+  "origin": "TLV755P",
+  "line": "차량 전장",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 2.5,
+   "vout": 1.5,
+   "iout": 0.25,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. HBL725P(DQN 패키지, X2SON)로 입력 2.5 V를 출력 1.5 V로, 250 mA, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 58.9,
+   "드롭아웃여유_mV": 473.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S014",
+  "part": "HB7C27",
+  "pkg": "RGW",
+  "doc": "hb7c27",
+  "kind": "가상 값변경",
+  "origin": "TPS7A47",
+  "line": "가전",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 3.906,
+   "vout": 3.3,
+   "iout": 0.6,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HB7C27(RGW 패키지)로 입력 3.906 V를 출력 3.3 V로, 600 mA, 주변 온도 85°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 93.8,
+   "드롭아웃여유_mV": 21.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S015",
+  "part": "HBB62331",
+  "pkg": "D",
+  "doc": "hbb62331",
+  "kind": "가상 값변경",
+  "origin": "TPS54331",
+  "line": "의료",
+  "group": "적용 제외",
+  "cond": {
+   "vin": 12,
+   "vout": 1.54,
+   "iout": 1.5,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "의료 제품에 쓸 예정입니다. HBB62331(D 패키지, SOIC-8)로 입력 12 V를 출력 1.54 V로, 1.5 A, 주변 온도 50°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "최소 on-time"
+   ],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 162.9
+  },
+  "gold_internal": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "적용규칙": {}
+  },
+  "old_internal": "판정 불가",
+  "split": "dev"
+ },
+ {
+  "id": "S016",
+  "part": "HB7E26",
+  "pkg": "DGN",
+  "doc": "hb7e26",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 17.0,
+   "vout": 12.0,
+   "iout": 0.089,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HB7E26(DGN 패키지, HVSSOP)로 입력 17 V를 출력 12 V로, 89 mA, 주변 온도 85°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 121.0,
+   "드롭아웃여유_mV": 4602.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류(사내)",
+    "열(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S017",
+  "part": "HBB63331",
+  "pkg": "D",
+  "doc": "hbb63331",
+  "kind": "가상 값변경",
+  "origin": "TPS54331",
+  "line": "차량 전장",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 15,
+   "vout": 2.362,
+   "iout": 0.9,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. HBB63331(D 패키지, SOIC-8)로 입력 15 V를 출력 2.362 V로, 900 mA, 주변 온도 85°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "최소 on-time"
+   ],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": 179.8
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "최소 on-time(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "ton_ratio": {
+     "scope": "차량 전장",
+     "value": 1.5,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "holdout"
+ },
+ {
+  "id": "S018",
+  "part": "LP5907",
+  "pkg": "YKE",
+  "doc": "lp5907",
+  "kind": "공개 원본",
+  "origin": "LP5907",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 3.8,
+   "vout": 3.3,
+   "iout": 0.2,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. LP5907(YKE 패키지, DSBGA)로 입력 3.8 V를 출력 3.3 V로, 200 mA, 주변 온도 40°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 60.6,
+   "드롭아웃여유_mV": 300.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S019",
+  "part": "HB7D20",
+  "pkg": "DQN",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "line": "가전",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 2.8,
+   "vout": 1.8,
+   "iout": 0.06,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HB7D20(DQN 패키지, X2SON)로 입력 2.8 V를 출력 1.8 V로, 60 mA, 주변 온도 40°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 53.0,
+   "드롭아웃여유_mV": 833.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S020",
+  "part": "HB7D20",
+  "pkg": "DBV",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "line": "차량 전장",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 3.3,
+   "vout": 2.8,
+   "iout": 0.06,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. HB7D20(DBV 패키지, SOT-23)로 입력 3.3 V를 출력 2.8 V로, 60 mA, 주변 온도 85°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 92.3,
+   "드롭아웃여유_mV": 379.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S021",
+  "part": "HL7336",
+  "pkg": "DCQ",
+  "doc": "hl7336",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "line": "가전",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 2.092,
+   "vout": 1.8,
+   "iout": 0.08,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HL7336(DCQ 패키지, SOT-223)로 입력 2.092 V를 출력 1.8 V로, 80 mA, 주변 온도 50°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 52.2,
+   "드롭아웃여유_mV": 24.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S022",
+  "part": "HL7326",
+  "pkg": "DBV",
+  "doc": "hl7326",
+  "kind": "가상 값변경",
+  "origin": "TPS736",
+  "line": "가전",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 3.8,
+   "vout": 1.8,
+   "iout": 0.08,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HL7326(DBV 패키지, SOT-23)로 입력 3.8 V를 출력 1.8 V로, 80 mA, 주변 온도 40°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 66.0,
+   "드롭아웃여유_mV": 1770.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "holdout"
+ },
+ {
+  "id": "S023",
+  "part": "HB7C27",
+  "pkg": "RGW",
+  "doc": "hb7c27",
+  "kind": "가상 값변경",
+  "origin": "TPS7A47",
+  "line": "차량 전장",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 8.0,
+   "vout": 3.0,
+   "iout": 0.492,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. HB7C27(RGW 패키지)로 입력 8 V를 출력 3 V로, 492 mA, 주변 온도 60°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 119.3,
+   "드롭아웃여유_mV": 4415.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "열(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S024",
+  "part": "TPS736",
+  "pkg": "DBV",
+  "doc": "tps736",
+  "kind": "공개 원본",
+  "origin": "TPS736",
+  "line": "차량 전장",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 3.3,
+   "vout": 2.8,
+   "iout": 0.2,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. TPS736(DBV 패키지, SOT-23)로 입력 3.3 V를 출력 2.8 V로, 200 mA, 주변 온도 50°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 72.2,
+   "드롭아웃여유_mV": 300.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S025",
+  "part": "HBB632200",
+  "pkg": "DDC",
+  "doc": "hbb632200",
+  "kind": "가상 값변경",
+  "origin": "TPS562200",
+  "line": "산업용",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 12,
+   "vout": 1.5,
+   "iout": 1.0,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HBB632200(DDC 패키지, SOT-23-6)로 입력 12 V를 출력 1.5 V로, 1 A, 주변 온도 70°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S026",
+  "part": "HBL735P",
+  "pkg": "DYD",
+  "doc": "hbl735p",
+  "kind": "가상 값변경",
+  "origin": "TLV755P",
+  "line": "산업용",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 2.2,
+   "vout": 1.2,
+   "iout": 0.1,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HBL735P(DYD 패키지, SOT-23-5)로 입력 2.2 V를 출력 1.2 V로, 100 mA, 주변 온도 85°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 95.7,
+   "드롭아웃여유_mV": 432.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S027",
+  "part": "HL5927",
+  "pkg": "YKG",
+  "doc": "hl5927",
+  "kind": "가상 값변경",
+  "origin": "LP5907",
+  "line": "가전",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 3.463,
+   "vout": 3.3,
+   "iout": 0.05,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HL5927(YKG 패키지, DSBGA)로 입력 3.463 V를 출력 3.3 V로, 50 mA, 주변 온도 60°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 61.2,
+   "드롭아웃여유_mV": 29.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "holdout"
+ },
+ {
+  "id": "S028",
+  "part": "HL5927",
+  "pkg": "YKM",
+  "doc": "hl5927",
+  "kind": "가상 값변경",
+  "origin": "LP5907",
+  "line": "차량 전장",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 4.5,
+   "vout": 2.5,
+   "iout": 0.204,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. HL5927(YKM 패키지, DSBGA)로 입력 4.5 V를 출력 2.5 V로, 204 mA, 주변 온도 60°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 119.5,
+   "드롭아웃여유_mV": 1866.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "입력 전압(사내)",
+    "출력 전류(사내)",
+    "열(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S029",
+  "part": "TPS7A47",
+  "pkg": "RGW",
+  "doc": "tps7a47",
+  "kind": "공개 원본",
+  "origin": "TPS7A47",
+  "line": "가전",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 5.471,
+   "vout": 5.0,
+   "iout": 0.3,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. TPS7A47(RGW 패키지)로 입력 5.471 V를 출력 5 V로, 300 mA, 주변 온도 40°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 44.6,
+   "드롭아웃여유_mV": 21.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S030",
+  "part": "HB7D20",
+  "pkg": "YCK",
+  "doc": "hb7d20",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 3.439,
+   "vout": 3.3,
+   "iout": 0.24,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HB7D20(YCK 패키지, DSBGA)로 입력 3.439 V를 출력 3.3 V로, 240 mA, 주변 온도 70°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 78.8,
+   "드롭아웃여유_mV": 22.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류(사내)",
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "holdout"
+ },
+ {
+  "id": "S031",
+  "part": "TLV755P",
+  "pkg": "DQN",
+  "doc": "tlv755p",
+  "kind": "공개 원본",
+  "origin": "TLV755P",
+  "line": "가전",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 2.2,
+   "vout": 1.8,
+   "iout": 0.3,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. TLV755P(DQN 패키지, X2SON)로 입력 2.2 V를 출력 1.8 V로, 300 mA, 주변 온도 40°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 60.2,
+   "드롭아웃여유_mV": 20.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "dev"
+ },
+ {
+  "id": "S032",
+  "part": "HL5927",
+  "pkg": "YCR",
+  "doc": "hl5927",
+  "kind": "가상 값변경",
+  "origin": "LP5907",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 2.8,
+   "vout": 1.8,
+   "iout": 0.2,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HL5927(YCR 패키지, DSBGA)로 입력 2.8 V를 출력 1.8 V로, 200 mA, 주변 온도 50°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 78.5,
+   "드롭아웃여유_mV": 866.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S033",
+  "part": "HL2935",
+  "pkg": "DBV",
+  "doc": "hl2935",
+  "kind": "가상 값변경",
+  "origin": "LP2985",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 3.8,
+   "vout": 2.8,
+   "iout": 0.12,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HL2935(DBV 패키지, SOT-23)로 입력 3.8 V를 출력 2.8 V로, 120 mA, 주변 온도 70°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 89.7,
+   "드롭아웃여유_mV": 270.7,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S034",
+  "part": "TPS7A20",
+  "pkg": "YCJ",
+  "doc": "tps7a20",
+  "kind": "공개 원본",
+  "origin": "TPS7A20",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 3.3,
+   "vout": 3.0,
+   "iout": 0.24,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. TPS7A20(YCJ 패키지, DSBGA)로 입력 3.3 V를 출력 3 V로, 240 mA, 주변 온도 40°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 54.4,
+   "드롭아웃여유_mV": 160.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "holdout"
+ },
+ {
+  "id": "S035",
+  "part": "HB7E36",
+  "pkg": "DGN",
+  "doc": "hb7e36",
+  "kind": "가상 값변경",
+  "origin": "TPS7A16",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 17.0,
+   "vout": 15.0,
+   "iout": 0.08,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HB7E36(DGN 패키지, HVSSOP)로 입력 17 V를 출력 15 V로, 80 mA, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 31.9,
+   "드롭아웃여유_mV": 1372.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "holdout"
+ },
+ {
+  "id": "S036",
+  "part": "HL5937",
+  "pkg": "YKE",
+  "doc": "hl5937",
+  "kind": "가상 값변경",
+  "origin": "LP5907",
+  "line": "가전",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 2.8,
+   "vout": 2.5,
+   "iout": 0.15,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HL5937(YKE 패키지, DSBGA)로 입력 2.8 V를 출력 2.5 V로, 150 mA, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 36.9,
+   "드롭아웃여유_mV": 63.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S037",
+  "part": "HB7D30",
+  "pkg": "DBV",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "line": "가전",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 1.8,
+   "vout": 1.5,
+   "iout": 0.15,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HB7D30(DBV 패키지, SOT-23)로 입력 1.8 V를 출력 1.5 V로, 150 mA, 주변 온도 85°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 94.9,
+   "드롭아웃여유_mV": 62.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S038",
+  "part": "HBL725P",
+  "pkg": "DRV",
+  "doc": "hbl725p",
+  "kind": "가상 값변경",
+  "origin": "TLV755P",
+  "line": "차량 전장",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 3.3,
+   "vout": 2.8,
+   "iout": 0.25,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. HBL725P(DRV 패키지, WSON)로 입력 3.3 V를 출력 2.8 V로, 250 mA, 주변 온도 40°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 50.1,
+   "드롭아웃여유_mV": 105.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S039",
+  "part": "HL5937",
+  "pkg": "YKM",
+  "doc": "hl5937",
+  "kind": "가상 값변경",
+  "origin": "LP5907",
+  "line": "차량 전장",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 3.5,
+   "vout": 2.5,
+   "iout": 0.15,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. HL5937(YKM 패키지, DSBGA)로 입력 3.5 V를 출력 2.5 V로, 150 mA, 주변 온도 60°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 97.4,
+   "드롭아웃여유_mV": 763.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "열(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S040",
+  "part": "HB7D30",
+  "pkg": "DBV",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "line": "차량 전장",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 2.8,
+   "vout": 2.5,
+   "iout": 0.06,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. HB7D30(DBV 패키지, SOT-23)로 입력 2.8 V를 출력 2.5 V로, 60 mA, 주변 온도 85°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 89.0,
+   "드롭아웃여유_mV": 132.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "holdout"
+ },
+ {
+  "id": "S041",
+  "part": "LP5907",
+  "pkg": "DQN",
+  "doc": "lp5907",
+  "kind": "공개 원본",
+  "origin": "LP5907",
+  "line": "차량 전장",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 4.5,
+   "vout": 2.5,
+   "iout": 0.15,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. LP5907(DQN 패키지, X2SON)로 입력 4.5 V를 출력 2.5 V로, 150 mA, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 89.8,
+   "드롭아웃여유_mV": 1750.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "입력 전압(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ },
+ {
+  "id": "S042",
+  "part": "HB7D30",
+  "pkg": "DQN",
+  "doc": "hb7d30",
+  "kind": "가상 값변경",
+  "origin": "TPS7A20",
+  "line": "차량 전장",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 2.8,
+   "vout": 2.5,
+   "iout": 0.09,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. HB7D30(DQN 패키지, X2SON)로 입력 2.8 V를 출력 2.5 V로, 90 mA, 주변 온도 40°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 45.3,
+   "드롭아웃여유_mV": 137.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "dev"
+ }
+]

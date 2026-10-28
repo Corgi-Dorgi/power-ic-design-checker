@@ -74,3 +74,15 @@ PKG_NOTE = ("\nIn the thermal table, numbers carry their package column instead,
 VDO_NOTE = ("\nDropout tables are often split into blocks by junction temperature range (e.g. -40°C to 85°C and "
             "-40°C to 125°C), each repeating the output voltage rows. Return the rows of every block, with tj_max_C set "
             "from the block's range.")
+# 사내 기준서 규칙 행 추출(src/run_virtual.py --internal). 어느 개정판·제품군 행을 쓸지는 코드(internal.py)가 고름
+EXTRACT_STD = ("You extract derating rules from a company design standard for a design check. Use only the excerpts. "
+               "Do NOT choose rules for any product line: return EVERY rule row the excerpts give, including rows of "
+               "older revisions, with the revision and scope written for that row. Never guess or compute values.\n"
+               "Rule items: vin_use (input voltage usage limit, %), iout_use (output current usage limit, %), "
+               "tj_max (junction temperature limit, °C), vdo_margin (dropout margin, mV), "
+               "ton_ratio (minimum on-time margin, ratio).\n"
+               "Each rule row: {scope, item, value, rev, page}. scope is \"공통\" for common rules or the product line "
+               "name as written (e.g. 차량 전장). rev is the revision letter the row belongs to (e.g. C); page from the "
+               "excerpt header. value is a number only, no unit.\n"
+               "excluded: product lines the standard says it does NOT apply to.\n"
+               "Return JSON only: {\"rules\": [rows], \"excluded\": [names]}")
