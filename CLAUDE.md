@@ -9,7 +9,7 @@
 - 사용자가 PDF 문서를 요청하면 `docs/build/`에 reportlab 빌드 스크립트(맑은 고딕, 기존 스크립트 양식)를 만들고, 쪽마다 렌더링해 확인한 뒤 알린다.
 
 ## 작업 장소 (2026-10-29부터)
-- **모든 작업은 데스크탑의 `C:\Project2`에서 한다**: 실행, 코드·문서 수정, 커밋, 푸시. 로컬 모델(Ollama의 qwen2.5:14b, bge-m3)이 데스크탑에만 있다.
+- **모든 작업은 데스크탑의 `C:\Users\joker\Project2`에서 한다**(데스크탑에 `C:\Project2`는 없음): 실행, 코드·문서 수정, 커밋, 푸시. 로컬 모델(Ollama의 qwen2.5:14b, bge-m3)이 데스크탑에만 있다.
 - 노트북은 VS Code Remote-SSH(Tailscale)로 데스크탑에 접속하는 창으로만 쓴다. 노트북의 `C:\Project2`에서 작업하지 않는다. 10-29에 노트북 저장소가 18커밋 뒤처진 채로 진행 상황을 정리해 틀린 문서를 만든 적이 있다.
 - 세션을 시작하면 `git pull` 다음에 `src\cache_sync.py unpack`을 한다. 끝낼 때는 캐시가 바뀌었으면 `src\cache_sync.py pack`을 하고 커밋·푸시한다.
 - Ollama가 없는 기계에서 세션이 열렸다면 노트북이다. `ollama list`에 qwen2.5:14b가 없으면 노트북이라는 뜻이다. 이때는 작업하지 말고 사용자에게 알린다.
@@ -49,7 +49,7 @@ set PYTHONIOENCODING=utf-8
 cd docs\사전테스트\판정파일럿 && ..\..\..\.venv\Scripts\python test_judge.py && ..\..\..\.venv\Scripts\python run_pilot.py ..\..\..\data\raw out --only none
 cd src && ..\.venv\Scripts\python test_synthetic.py && ..\.venv\Scripts\python run_virtual.py --cfg prow
 ```
-캐시가 있으면 재채점은 비용 0이다. 저장소에는 캐시 압축본(`out/virtual_run/api_cache.sqlite.xz`, 약 23 MB)만 있다(원본 약 90 MB는 GitHub 한도에 가까워 `.gitignore`). `git pull` 뒤 `src/cache_sync.py unpack`(로컬 캐시에 합침), 캐시가 바뀐 채로 커밋하기 전 `src/cache_sync.py pack`. 캐시는 노트북(OpenAI)과 데스크탑(Ollama)이 결과를 주고받는 길이고, 로컬 GPU는 매번 결과가 조금씩 달라 보고한 숫자를 재현하는 유일한 방법이다. 기대값은 파일럿 18/20. 개발 문항은 293개로 늘었고, 완전 로컬 `--llm q14 --emb bge --cfg prow,abs --internal`(출력 상한 3072)은 `abs` 60/87 · 126/166 · 36/40(정답 222, 위험 10, 틀린 적합 4), 사내 25/32. gpt-4o-mini는 새 문항으로 아직 안 잼(새 문서 임베딩·추출에 API 비용이 듦).
+캐시가 있으면 재채점은 비용 0이다. 저장소에는 캐시 압축본(`out/virtual_run/api_cache.sqlite.xz`, 약 23 MB)만 있다(원본 약 90 MB는 GitHub 한도에 가까워 `.gitignore`). `git pull` 뒤 `src/cache_sync.py unpack`(로컬 캐시에 합침), 캐시가 바뀐 채로 커밋하기 전 `src/cache_sync.py pack`. 캐시에는 예전 노트북의 OpenAI 응답(데스크탑에는 키가 없음)과 로컬 모델 응답이 함께 있고, 로컬 GPU는 매번 결과가 조금씩 달라 보고한 숫자를 재현하는 유일한 방법이다. 기대값은 파일럿 18/20. 개발 문항은 293개이고, 완전 로컬 `--llm q14 --emb bge --cfg prow,abs,hdr --internal`(출력 상한 3072)은 `abs` 정답 222·위험 10, **최종 구성 `hdr` 60/87 · 120/166 · 38/40(정답 218, 위험 7, 틀린 적합 0, 경계 → 적합 4, 혼입 0/680)**, 사내 `hdr` 23/32. gpt-4o-mini는 새 문항으로 아직 안 잼(새 문서 임베딩·추출에 API 비용이 듦).
 
 ## 평가 규칙 (제안서 피드백 반영, 바꾸지 말 것)
 - 개선은 **하나씩** 넣고 매번 개발 문항으로 잰다. 구성 이름에 단계를 쌓는다(`run_virtual.py`의 `ORDER`).
@@ -60,7 +60,7 @@ cd src && ..\.venv\Scripts\python test_synthetic.py && ..\.venv\Scripts\python r
 - 공용 코드를 고치면 `test_judge.py`와 `test_synthetic.py`, 그리고 파일럿 재채점(18/20 유지)으로 퇴보를 확인한다.
 - `prompts.py`의 문장을 바꾸면 캐시가 무효화되어 비용이 든다. 새 문장은 새 구성에서만 켠다.
 
-## 현재 상태 (2026-10-26, 노트북)
+## 기록: 2026-10-26 상태 (노트북, gpt-4o-mini 대역. 지금 위치는 아래 '다음 할 일')
 - 공개 원본 부품은 12개다: 파일럿 5개(`pilot_data.SPEC`)에 7개(`src/parts.py`의 `NEW`)를 더했다. 정답 값이 적어 둔 PDF 쪽에 실제로 있는지 `test_public_gold_on_page`가 확인한다.
   - 넣지 않은 부품과 이유는 `parts.py` 위쪽 설명에 있다(TLV1117·TLV767·LM2596: 입력 전압·버전 조건을 지금 형식으로 표현할 수 없음).
 - 문항은 222개(개발 178 / 홀드아웃 44)다. 부품마다 따로 난수를 써서, 부품을 더해도 다른 부품의 문항은 바뀌지 않는다.
