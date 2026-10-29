@@ -2221,5 +2221,537 @@
   },
   "old_internal": "적합",
   "split": "dev"
+ },
+ {
+  "id": "S043",
+  "part": "HB7F32",
+  "pkg": "DBV",
+  "doc": "hb7f32",
+  "kind": "가상 값변경",
+  "origin": "TPS7A02",
+  "line": "차량 전장",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 4.05,
+   "vout": 1.05,
+   "iout": 0.088,
+   "ta": 85,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. HB7F32(DBV 패키지, SOT-23)로 입력 4.05 V를 출력 1.05 V로, 88 mA, 주변 온도 85°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 120.0,
+   "드롭아웃여유_mV": 1982.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "열(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "holdout2"
+ },
+ {
+  "id": "S044",
+  "part": "HBL722",
+  "pkg": "DSE",
+  "doc": "hbl722",
+  "kind": "가상 값변경",
+  "origin": "TLV702",
+  "line": "의료",
+  "group": "적용 제외",
+  "cond": {
+   "vin": 3.568,
+   "vout": 3.3,
+   "iout": 0.06,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "의료 제품에 쓸 예정입니다. HBL722(DSE 패키지, WSON)로 입력 3.568 V를 출력 3.3 V로, 60 mA, 주변 온도 70°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 73.7,
+   "드롭아웃여유_mV": 22.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "판정 불가",
+   "실패항목": [],
+   "적용규칙": {}
+  },
+  "old_internal": "판정 불가",
+  "split": "holdout2"
+ },
+ {
+  "id": "S045",
+  "part": "HBB731208",
+  "pkg": "DDC",
+  "doc": "hbb731208",
+  "kind": "가상 값변경",
+  "origin": "TPS561208",
+  "line": "산업용",
+  "group": "데이터시트 부적합",
+  "cond": {
+   "vin": 12,
+   "vout": 3.3,
+   "iout": 1.3,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HBB731208(DDC 패키지, SOT-23-6)로 입력 12 V를 출력 3.3 V로, 1.3 A, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류"
+   ],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": null,
+   "드롭아웃여유_mV": null,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [],
+   "적용규칙": {}
+  },
+  "old_internal": "부적합",
+  "split": "holdout2"
+ },
+ {
+  "id": "S046",
+  "part": "TLV702",
+  "pkg": "DBV",
+  "doc": "tlv702",
+  "kind": "공개 원본",
+  "origin": "TLV702",
+  "line": "가전",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 2.895,
+   "vout": 2.5,
+   "iout": 0.18,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. TLV702(DBV 패키지, SOT-23)로 입력 2.895 V를 출력 2.5 V로, 180 mA, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "드롭아웃"
+   ],
+   "없는값": [],
+   "접합온도_C": 42.7,
+   "드롭아웃여유_mV": 20.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "holdout2"
+ },
+ {
+  "id": "S047",
+  "part": "HBL722",
+  "pkg": "DBV",
+  "doc": "hbl722",
+  "kind": "가상 값변경",
+  "origin": "TLV702",
+  "line": "가전",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 3.8,
+   "vout": 3.3,
+   "iout": 0.09,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HBL722(DBV 패키지, SOT-23)로 입력 3.8 V를 출력 3.3 V로, 90 mA, 주변 온도 70°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 78.0,
+   "드롭아웃여유_mV": 254.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "holdout2"
+ },
+ {
+  "id": "S048",
+  "part": "TPS7A02",
+  "pkg": "DQN",
+  "doc": "tps7a02",
+  "kind": "공개 원본",
+  "origin": "TPS7A02",
+  "line": "차량 전장",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 3.8,
+   "vout": 1.8,
+   "iout": 0.168,
+   "ta": 60,
+   "heat_asked": false
+  },
+  "question": "차량 전장 제품에 쓸 예정입니다. TPS7A02(DQN 패키지, X2SON)로 입력 3.8 V를 출력 1.8 V로, 168 mA, 주변 온도 60°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "경계",
+   "실패항목": [],
+   "경계항목": [
+    "열"
+   ],
+   "없는값": [],
+   "접합온도_C": 120.2,
+   "드롭아웃여유_mV": 1550.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류(사내)",
+    "열(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "차량 전장",
+     "value": 80.0,
+     "page": 4
+    },
+    "iout_use": {
+     "scope": "차량 전장",
+     "value": 70.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "차량 전장",
+     "value": 95.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "차량 전장",
+     "value": 150.0,
+     "page": 4
+    }
+   }
+  },
+  "old_internal": "부적합",
+  "split": "holdout2"
+ },
+ {
+  "id": "S049",
+  "part": "HBL732",
+  "pkg": "DSE",
+  "doc": "hbl732",
+  "kind": "가상 값변경",
+  "origin": "TLV702",
+  "line": "가전",
+  "group": "둘 다 적합",
+  "cond": {
+   "vin": 4.3,
+   "vout": 3.3,
+   "iout": 0.06,
+   "ta": 50,
+   "heat_asked": false
+  },
+  "question": "가전 제품에 쓸 예정입니다. HBL732(DSE 패키지, WSON)로 입력 4.3 V를 출력 3.3 V로, 60 mA, 주변 온도 50°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 63.2,
+   "드롭아웃여유_mV": 520.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "적합",
+   "실패항목": [],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "공통",
+     "value": 80.0,
+     "page": 3
+    },
+    "tj_max": {
+     "scope": "공통",
+     "value": 105.0,
+     "page": 3
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "holdout2"
+ },
+ {
+  "id": "S050",
+  "part": "HB7F32",
+  "pkg": "DQN",
+  "doc": "hb7f32",
+  "kind": "가상 값변경",
+  "origin": "TPS7A02",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 3.0,
+   "vout": 2.5,
+   "iout": 0.16,
+   "ta": 25,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HB7F32(DQN 패키지, X2SON)로 입력 3 V를 출력 2.5 V로, 160 mA, 주변 온도 25°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 35.4,
+   "드롭아웃여유_mV": 129.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "holdout2"
+ },
+ {
+  "id": "S051",
+  "part": "HB7F22",
+  "pkg": "DQN",
+  "doc": "hb7f22",
+  "kind": "가상 값변경",
+  "origin": "TPS7A02",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 2.8,
+   "vout": 2.5,
+   "iout": 0.16,
+   "ta": 70,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HB7F22(DQN 패키지, X2SON)로 입력 2.8 V를 출력 2.5 V로, 160 mA, 주변 온도 70°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 80.0,
+   "드롭아웃여유_mV": 72.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류(사내)",
+    "드롭아웃(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "holdout2"
+ },
+ {
+  "id": "S052",
+  "part": "HB7F32",
+  "pkg": "YCH",
+  "doc": "hb7f32",
+  "kind": "가상 값변경",
+  "origin": "TPS7A02",
+  "line": "산업용",
+  "group": "사내만 부적합",
+  "cond": {
+   "vin": 2.2,
+   "vout": 1.2,
+   "iout": 0.16,
+   "ta": 40,
+   "heat_asked": false
+  },
+  "question": "산업용 제품에 쓸 예정입니다. HB7F32(YCH 패키지, DSBGA)로 입력 2.2 V를 출력 1.2 V로, 160 mA, 주변 온도 40°C에서 써도 되나요? 사내 기준으로도 판정해 주세요.",
+  "gold": {
+   "판정": "적합",
+   "실패항목": [],
+   "경계항목": [],
+   "없는값": [],
+   "접합온도_C": 63.5,
+   "드롭아웃여유_mV": 222.0,
+   "필요on_time_ns": null
+  },
+  "gold_internal": {
+   "판정": "부적합",
+   "실패항목": [
+    "출력 전류(사내)"
+   ],
+   "적용규칙": {
+    "vin_use": {
+     "scope": "공통",
+     "value": 90.0,
+     "page": 3
+    },
+    "iout_use": {
+     "scope": "산업용",
+     "value": 75.0,
+     "page": 4
+    },
+    "tj_max": {
+     "scope": "산업용",
+     "value": 100.0,
+     "page": 4
+    },
+    "vdo_margin": {
+     "scope": "공통",
+     "value": 100.0,
+     "page": 3
+    }
+   }
+  },
+  "old_internal": "적합",
+  "split": "holdout2"
  }
 ]

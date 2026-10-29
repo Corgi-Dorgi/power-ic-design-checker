@@ -86,7 +86,37 @@ NEW = {
         "ton_min": [], "fsw": [R(1, typ=2500)], "dmax": []}},               # on-time은 본문 설명(약 80 ns)뿐, 사양 아님
 }
 
-ALL_SPEC = {**SPEC, **NEW}
+# 새 홀드아웃(holdout2) 원본 4개: 시스템 코드 동결(freeze-v2-code) 뒤에 docs/새홀드아웃_계획.md 2-F 규칙으로 고름.
+# 문항은 모두 split "holdout2". 선정·제외 기록은 계획 문서에 있음
+HOLDOUT2 = {
+    "TPS7A02": {"doc": "tps7a02", "type": "LDO", "rows": {
+        "package_names": [R(1, code="DQN", name="X2SON"), R(1, code="DBV", name="SOT-23"), R(1, code="YCH", name="DSBGA")],
+        "vin": [R(5, min=1.5, max=6.0)], "vout": [R(5, min=0.8, max=5.0)],
+        "iout": [R(5, max=0.2, source="roc")], "ta": [], "tj": [R(5, max=125)],
+        "rtheta_ja": [R(5, packages=["DQN"], board="JEDEC", typ=179.1), R(5, packages=["DBV"], board="JEDEC", typ=181.9),
+                      R(5, packages=["YCH"], board="JEDEC", typ=201.1)],
+        # 6쪽 드롭아웃 표: IOUT = 200 mA(각주 4), 출력 전압 구간 × 온도 블록(-40~85, -40~125°C). 맨 위 구간은 '≤ 5.0 V'
+        "vdo": [R(6, iout_A=0.2, vout_min=lo, vout_max=hi, tj_max_C=tj, max=v)
+                for tj, vals in ((85, (1050, 790, 650, 490, 400, 310, 270)), (125, (1100, 850, 700, 560, 450, 360, 310)))
+                for (lo, hi), v in zip(((0.8, 1.0), (1.0, 1.2), (1.2, 1.5), (1.5, 1.8), (1.8, 2.5), (2.5, 3.3), (3.3, 5.0)), vals)]}},
+    "TLV702": {"doc": "tlv702", "type": "LDO", "rows": {
+        "package_names": [R(1, code="DBV", name="SOT-23"), R(1, code="DSE", name="WSON")],
+        "vin": [R(4, min=2, max=5.5)], "vout": [R(4, min=1.2, max=4.8)],
+        "iout": [R(4, max=0.3, source="roc")], "ta": [], "tj": [R(5, max=125)],   # 권장 동작 조건에 TJ 없음 → 전기 특성 표
+        "rtheta_ja": [R(4, packages=["DBV"], board="JEDEC", typ=249.2), R(4, packages=["DSE"], board="JEDEC", typ=321.3)],
+        "vdo": [R(5, iout_A=0.3, vout_min=2.35, typ=260, max=375)]}},   # 각주 1: VOUT(nom) ≥ 2.35 V에서 잰 값
+    "TPS561208": {"doc": "tps561208", "type": "벅", "rows": {
+        "vin": [R(4, min=4.5, max=17)], "vout": [R(1, min=0.76, max=7)],
+        "iout": [R(1, max=1, source="features")], "ta": [],                  # 권장 동작 조건에 출력 전류 없음
+        "ton_min": [], "fsw": [R(5, typ=580)], "dmax": []}},                 # 최소 on-time 사양 없음(최소 off-time만)
+    "TPS560200": {"doc": "tps560200", "type": "벅", "rows": {
+        "vin": [R(4, min=4.5, max=17)], "vout": [R(1, min=0.8, max=6.5)],
+        "iout": [R(1, max=0.5, source="features")], "ta": [],
+        "ton_min": [], "fsw": [R(1, typ=600)], "dmax": []}},                 # 5쪽 'On time 130~200 ns'는 VIN 12 V의 동작값, 최소 사양 아님
+}
+
+ALL_SPEC = {**SPEC, **NEW, **HOLDOUT2}
 # 벅은 정답 행 목록에 패키지 표가 없음 → 부품별 (코드, 이름)
 BUCK_PKG = {"TPS54331": [("D", "SOIC-8")], "TPS562200": [("DDC", "SOT-23-6")], "TPS54202": [("DDC", "SOT-23-6")],
-            "LMR33630": [("DDA", "HSOIC-8"), ("RNX", "VQFN-12")], "TPS62130": [("RGT", "VQFN-16")]}
+            "LMR33630": [("DDA", "HSOIC-8"), ("RNX", "VQFN-12")], "TPS62130": [("RGT", "VQFN-16")],
+            "TPS561208": [("DDC", "SOT-23-6")], "TPS560200": [("DBV", "SOT-23-5")]}

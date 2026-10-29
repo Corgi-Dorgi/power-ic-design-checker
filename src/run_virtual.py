@@ -77,6 +77,7 @@ from tables import (annotate_page, nest_vu2, drop_abs_only, drop_current_limit, 
 
 from leakage import mixing  # noqa: E402
 from make_questions import load_parts, packages  # noqa: E402
+from parts import HOLDOUT2  # noqa: E402  (새 홀드아웃 부품은 개발 지표에서 뺌)
 from row_match import same_row  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -114,7 +115,7 @@ emb_tokens = 0
 PARTS = load_parts()
 # 홀드아웃은 동결 태그에서 --split holdout --open-holdout 둘 다 줄 때만(실수로 열지 않게). 결과 파일에 _holdout이 붙음
 SPLIT = ARG("--split", ["dev"])[0]
-if SPLIT == "holdout" and "--open-holdout" not in sys.argv:
+if SPLIT != "dev" and "--open-holdout" not in sys.argv:   # holdout(사용함), holdout2(새 부품)
     sys.exit("홀드아웃은 --open-holdout을 함께 줘야 함 (동결 뒤 한 번만)")
 QS = [q for q in json.loads((ROOT / "data" / "questions.json").read_text(encoding="utf-8")) if q["split"] == SPLIT]
 INTERNAL = "--internal" in sys.argv
@@ -311,7 +312,7 @@ pairs = sorted({(q["part"], q["pkg"]) for q in QS + IQS})
 qs_pairs = {(q["part"], q["pkg"]) for q in QS}   # 행 재현율·혼입률은 판정 문항의 부품·패키지만
 ROWS = "--rows" in sys.argv
 if ROWS:   # 개발 지표(계획 2-B): 문항이 건드리는 행만이 아니라 문항을 만들 수 있는 모든 부품·패키지의 행
-    pairs = sorted({(name, code) for name, p in PARTS.items() for code, _ in packages(name, p)})
+    pairs = sorted({(name, code) for name, p in PARTS.items() if p["origin"] not in HOLDOUT2 for code, _ in packages(name, p)})
 
 # ── 검색만 채점 ─────────────────────────────────────
 if "--retr-only" in sys.argv:

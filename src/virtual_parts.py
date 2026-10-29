@@ -47,7 +47,10 @@ CHANGE = {
     "vin": dict(table=["input voltage", "input supply voltage"], unit=["V"], near=["input", "vin"], lo=1, hi=1),
 }
 # 부품별로 바꾸지 않는 파라미터: 표가 MHz라 kHz 정답 행과 줄을 맞출 수 없음(LMR33630 B·C 버전)
-SKIP = {"LMR33630": {"fsw"}}
+SKIP = {"LMR33630": {"fsw"}, "TPS560200": {"fsw"}}
+# 값변경 사본을 만들지 않는 원본: 바꿀 값이 1쪽 특징 줄의 주파수 하나뿐이고, 새 숫자가 단위('-kHz')와 떨어져 다른 줄로 읽힘
+# (TPS62130과 같은 이유). 값삭제 사본(입력 전압)만 만듦
+NO_CHANGE = {"TPS560200"}
 MIN_DIFF, NEAR, COL_NEAR = 0.12, 20, 6
 
 # 원본 부품 → (문서, [(부품 번호 줄기, 가상 줄기 틀)]). {k}에 사본 번호가 들어감
@@ -66,6 +69,14 @@ NAMES = {
     "LMR33630": [("LMR33630", "HBM3{k}630")],
     # TPS62130은 넣지 않음: 바꿀 수 있는 값이 1쪽 '2.5 MHz' 주파수 하나뿐(on-time·듀티 사양 없음, kHz 단위로 못 찾음)
 }
+# 새 홀드아웃(holdout2) 원본 4개: 기존 사본을 모두 만든 뒤 따로 만듦(씨앗 2000번대, 기존 사본·문항이 그대로)
+NAMES2 = {
+    "TPS7A02": [("TPS7A02", "HB7F{k}2")],
+    "TLV702": [("TLV702", "HBL7{k}2")],
+    "TPS561208": [("TPS56120", "HBB7{k}120")],   # TPS56120x 문서: TPS561201·TPS561208
+    "TPS560200": [("TPS560200", "HBB8{k}200")],
+}
+NAMES = {**NAMES, **NAMES2}
 
 
 def decimals(v):
@@ -407,6 +418,11 @@ DELETE = {
     "LP2985": ("rtheta_ja", [205.4, 178.6]),   # DBV(유일한 패키지) 구형·신형 칩 둘 다
     "TPS54202": ("vin", [4.5, 28]),
     "LMR33630": ("vin", [3.8, 36]),
+    # 새 홀드아웃: LDO는 첫 패키지의 JEDEC RθJA, 벅은 입력 전압 범위(기존과 같은 규칙)
+    "TPS7A02": ("rtheta_ja", [179.1]),     # DQN
+    "TLV702": ("rtheta_ja", [249.2]),      # DBV
+    "TPS561208": ("vin", [4.5, 17]),
+    "TPS560200": ("vin", [4.5, 17]),
 }
 # 두 번째 값삭제 사본(k=6, 8이면 LP2985 → HL2985로 원래 번호가 드러남): 첫 사본과 다른 파라미터를 지워 판정 불가 문항의 종류를 늘림. "all" = 그 파라미터 값 전부.
 # LDO는 드롭아웃 표 전체(드롭아웃이 없으면 판정 불가). 벅은 TPS54331만: 나머지는 지울 수 있는 값(fsw·ton_min·dmax)이
@@ -415,21 +431,23 @@ DELETE2 = {
     "TLV755P": ("vdo", "all"), "LP5907": ("vdo", "all"), "TPS7A47": ("vdo", "all"), "TPS7A20": ("vdo", "all"),
     "TPS736": ("vdo", "all"), "TPS7A16": ("vdo", "all"), "LP2985": ("vdo", "all"),
     "TPS54331": ("vin", "all"),
+    "TPS7A02": ("vdo", "all"), "TLV702": ("vdo", "all"),   # 새 홀드아웃 LDO. 벅 둘은 지워도 판정 불가가 안 됨(ton_min·fsw max 없음)
 }
 
 
 def main():
     specs, report = {}, {}
-    for i, src in enumerate(NAMES):
-        for k in (2, 3):
-            name, spec, rep = virtual_part(src, k, seed=1000 + 10 * i + k)
+    for srcs, base in (([s for s in NAMES if s not in NAMES2], 1000), (list(NAMES2), 2000)):   # 새 홀드아웃은 맨 뒤
+        for i, src in enumerate(srcs):
+            for k in (() if src in NO_CHANGE else (2, 3)):
+                name, spec, rep = virtual_part(src, k, seed=base + 10 * i + k)
+                specs[name], report[name] = spec, rep
+            name, spec, rep = virtual_part(src, 9, seed=base + 10 * i + 9, delete=DELETE[src])
             specs[name], report[name] = spec, rep
-        name, spec, rep = virtual_part(src, 9, seed=1000 + 10 * i + 9, delete=DELETE[src])
-        specs[name], report[name] = spec, rep
-    for i, src in enumerate(NAMES):   # 첫 사본들 뒤에 붙여서 위 사본들의 순서·문항이 그대로
-        if src in DELETE2:
-            name, spec, rep = virtual_part(src, 6, seed=1000 + 10 * i + 6, delete=DELETE2[src])
-            specs[name], report[name] = spec, rep
+        for i, src in enumerate(srcs):   # 첫 사본들 뒤에 붙여서 위 사본들의 순서·문항이 그대로
+            if src in DELETE2:
+                name, spec, rep = virtual_part(src, 6, seed=base + 10 * i + 6, delete=DELETE2[src])
+                specs[name], report[name] = spec, rep
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "virtual_specs.json").write_text(json.dumps(specs, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "virtual_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
