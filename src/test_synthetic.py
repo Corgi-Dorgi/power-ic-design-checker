@@ -151,8 +151,26 @@ def test_internal_questions():
     assert {q["split"] for q in iqs} == {"dev", "holdout"}
 
 
+def test_dropout_gold_in_block():
+    """모든 부품(공개 원본 + 가상)의 정답 드롭아웃 행이 드롭아웃 표 행 검사(tables.drop_outside_dropout_table)를 통과하는지.
+    검사가 실제 드롭아웃 표 형식(이름 줄 가운데, 단위가 값 줄 끝)을 빠뜨리지 않았는지 정답으로 확인"""
+    import pymupdf
+    from tables import annotate_page, drop_outside_dropout_table
+    n = 0
+    for name, p in load_parts().items():
+        rs = as_rows(p["rows"].get("vdo"))
+        doc = pymupdf.open(ROOT / "data" / ("raw" if p["kind"] == "공개 원본" else "synthetic") / f"{p['doc']}.pdf")
+        for pg in sorted({r["page"] for r in rs}):
+            sub = [r for r in rs if r["page"] == pg]
+            ctx = f"[{name} datasheet, page {pg}]\n" + annotate_page(doc[pg - 1], packages=True)
+            fixed, log = drop_outside_dropout_table({"vdo": sub}, ctx)
+            assert log == [], (name, pg, log)
+            n += len(sub)
+    assert n > 200
+
+
 if __name__ == "__main__":
     for f in [test_pdf_checks_pass, test_values_changed_consistently, test_order_kept, test_deleted_copies,
-              test_questions, test_leakage, test_internal_questions]:
+              test_questions, test_leakage, test_internal_questions, test_public_gold_on_page, test_dropout_gold_in_block]:
         f()
     print("모든 테스트 통과")

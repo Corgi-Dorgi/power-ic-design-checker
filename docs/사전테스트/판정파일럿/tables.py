@@ -437,6 +437,90 @@ def drop_abs_only(spec, tagged_text):
     return fixed, log
 
 
+VOLT_UNITS = {"V", "MV", "µV", "UV"}
+
+
+def drop_nonvolt_dropout(spec, tagged_text):
+    """vdo 행에 unit이 적혀 있고 전압 단위(V·mV)가 아니면 버림. 반환: (고친 사양, 고친 내역)
+    드롭아웃은 전압이다. 다른 양(150 µs, 95 dB)을 드롭아웃으로 읽으면 판정이 관대해짐. unit이 없으면 둠(프롬프트가 숫자만 달라고 함)"""
+    rs = as_rows(spec.get("vdo")) if isinstance(spec, dict) else []
+    if not rs:
+        return spec, []
+    fixed, log = [], []
+    for r in rs:
+        u = str(r.get("unit") or "").strip().upper().replace("Μ", "µ")
+        if u and u not in VOLT_UNITS:
+            log.append(f"vdo {r.get('typ')}/{r.get('max')} {r.get('unit')}: 전압 단위가 아님 → 버림")
+            continue
+        fixed.append(r)
+    return {**spec, "vdo": fixed}, log
+
+
+# 전기 특성 표의 단위 칸에 나오는 단위. 줄 끝 단위가 전압이 아니면 다른 파라미터의 행
+UNITS = {"mV", "V", "µV", "μV", "mA", "A", "µA", "μA", "uA", "nA", "ns", "µs", "μs", "us", "ms", "s", "kHz", "MHz", "Hz", "dB",
+         "°C", "℃", "°C/W", "Ω", "Ω", "mΩ", "kΩ", "ppm/°C", "µVRMS", "μVRMS", "V/µs", "V/μs", "pF", "nF", "µF", "μF"}
+PAGE_HEAD = re.compile(r"datasheet, page \d+\]$")
+
+
+def _trailing_unit(line):
+    """줄 끝의 단위 칸(없으면 None). '%VO', '%/mA', '±1% VOUT'은 퍼센트 단위.
+    단위 바로 앞이 맨 숫자면 시험 조건('IOUT = 150 mA')이라 단위 칸이 아님"""
+    t = line.split()
+    if not t:
+        return None
+    if t[-1].startswith("%"):
+        return t[-1]
+    if t[-1] in ("VO", "VOUT") and len(t) > 1 and t[-2].endswith("%"):
+        return "%" + t[-1]
+    if t[-1] in UNITS and not (len(t) > 1 and NUMBER.fullmatch(t[-2].lstrip("–−-"))):
+        return t[-1]
+    return None
+
+
+def _dropout_line(line):
+    """드롭아웃 행 이름 줄: 'dropout'이 있고 전압이 아닌 단위로 끝나지 않음('IGND in dropout ... µA'는 다른 파라미터)"""
+    u = _trailing_unit(line)
+    return "dropout" in line.lower() and u in (None, "mV", "V")
+
+
+def dropout_block_values(tagged_text):
+    """드롭아웃 행 이름 줄('VDO Dropout voltage')이 속한 표 행의 열 표시 숫자들.
+    행 범위: 이름 줄에서 위아래로, 전압이 아닌 단위로 끝나는 줄(다른 파라미터 행)이나 쪽 머리말이 나오기 전까지.
+    이름 줄은 큰 표에서 행 가운데에 있고(TLV755P, TPS7A20), 단위는 이름 줄이나 값 줄 끝에 있음(TPS7A47)"""
+    lines = tagged_text.splitlines()
+    stop = [bool(PAGE_HEAD.search(l)) or (_trailing_unit(l) not in (None, "mV", "V", "µV", "μV")) for l in lines]
+    keep = set()
+    for i, l in enumerate(lines):
+        if not _dropout_line(l):
+            continue
+        keep.add(i)
+        for step in (-1, 1):
+            j = i + step
+            while 0 <= j < len(lines) and not stop[j]:
+                keep.add(j)
+                j += step
+    return {round(num(m.group(1)), 6) for i in keep for m in TAGGED.finditer(lines[i]) if num(m.group(1)) is not None}
+
+
+def drop_outside_dropout_table(spec, tagged_text):
+    """vdo 행의 typ·max가 모두 드롭아웃 표 행(dropout_block_values) 안의 표 칸 값이 아니면 버림. 반환: (고친 사양, 고친 내역)
+    드롭아웃 값은 드롭아웃 표에만 있다. 다른 표 칸 숫자(PSRR 95 dB, IGND)나 지운 표 자리에 지어낸 값을 막음.
+    drop_untagged_dropout('표 칸 어딘가에 있음')을 좁힌 것"""
+    rs = as_rows(spec.get("vdo")) if isinstance(spec, dict) else []
+    if not rs:
+        return spec, []
+    seen = dropout_block_values(tagged_text)
+    fixed, log = [], []
+    for r in rs:
+        vals = [num(r.get(c)) for c in ("typ", "max") if num(r.get(c)) is not None]
+        miss = [v for v in vals if round(v, 6) not in seen]
+        if miss:
+            log.append(f"vdo {vals}: 드롭아웃 표 행에 없는 값 {miss} → 버림")
+            continue
+        fixed.append(r)
+    return {**spec, "vdo": fixed}, log
+
+
 def _cond_patterns(r):
     """행의 조건을 근거 줄에서 찾을 정규식: 출력 전압 구간 끝값(0.6V, 2.5 V)과 패키지 이름"""
     pats = []

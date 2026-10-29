@@ -31,7 +31,14 @@
   vu        + 추출을 {값, 단위}로: 단위는 JSON 스키마 허용 목록, 배율은 근거 대조 ×1000/÷1000 규칙 하나(tables.fix_scale),
             변환은 코드. mv·ma·dmv 대신 씀(prompts.EXTRACT_VU라 새 캐시)
   vu2       + vdo 조건 칸을 {value, unit} 객체 대신 숫자 칸 + 단위 칸(iout_unit, vout_unit)으로(qwen2.5:14b가 객체를 null로 둠)
-  vdo       (채택 안 함, 맨 뒤) + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
+  vdo       (채택 안 함) + 드롭아웃을 뽑는 호출에 '온도 범위별 블록을 모두 뽑으라'는 문장(VDO_NOTE)
+  vu·vu2·vdo는 채택하지 않은 갈래(SIDE)라 아래 단계에는 들어가지 않음. 아래는 abs 위에 쌓음(docs/새홀드아웃_계획.md 2-C)
+  unit      + 드롭아웃 행의 unit이 전압이 아니면 버림(tables.drop_nonvolt_dropout, 코드만. HL5967 150 µs)
+  hdr       + 드롭아웃 typ·max가 드롭아웃 표 행 안의 표 칸 값이 아니면 버림(tables.drop_outside_dropout_table, 코드만.
+            vtg를 좁힌 것: 지운 표 자리에 다른 표 칸 숫자를 지어냄)
+--rows: 판정 없이 행 지표만. 문항이 있는 부품·패키지가 아니라 문항을 만들 수 있는 모든 부품·패키지
+        (make_questions.packages)에서 파라미터별 행 재현율·정밀도, 그리고 앞 구성 대비 버린 행 중 정답 행·틀린 행 수
+--k3: 검색어당 쪽 수를 3으로 고정(k4 재검토용, 결과 파일에 _k3)
 --internal: 사내 기준 문항(data/internal_questions.json)도 풂. 데이터시트 행은 같은 구성으로 뽑고, 규칙 행은 사내 기준서
             (data/standard)를 검색해 LLM이 뽑음(prompts.EXTRACT_STD, 제품군마다 한 번). 개정판·제품군 선택과 판정은 internal.py
 --split holdout --open-holdout: 홀드아웃 문항(동결 태그에서 한 번만)
@@ -58,18 +65,19 @@ from openai import OpenAI
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "docs" / "사전테스트" / "판정파일럿"
 sys.path.insert(0, str(PILOT))
-from judge import PARAMS, RULES, as_list, as_rows, judge  # noqa: E402
+from judge import PARAMS, RULES, as_list, as_rows, judge, num, to_base  # noqa: E402
 from llm_cache import Cache, api_key, cost  # noqa: E402
 from pilot_data import FIELD_QUERIES  # noqa: E402
 from internal import choose_rules, gold_rules, judge_internal  # noqa: E402
 from prompts import EXTRACT, EXTRACT_STD, EXTRACT_VU, EXTRACT_VU2, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
 from retrieval import Retriever  # noqa: E402
 from row_match import score  # noqa: E402
-from tables import (annotate_page, nest_vu2, drop_abs_only, drop_current_limit, drop_untagged_dropout, fix_scale, flatten_vu, vu_schema, drop_untagged_temps, fix_boards, fix_columns, fix_milli, fix_packages, fix_row_packages, fix_sections, ground_dropout_current, ground_values,  # noqa: E402
+from tables import (annotate_page, nest_vu2, drop_abs_only, drop_current_limit, drop_nonvolt_dropout, drop_outside_dropout_table, drop_untagged_dropout, fix_scale, flatten_vu, vu_schema, drop_untagged_temps, fix_boards, fix_columns, fix_milli, fix_packages, fix_row_packages, fix_sections, ground_dropout_current, ground_values,  # noqa: E402
                     has_spec_table)  # noqa: E402
 
 from leakage import mixing  # noqa: E402
-from make_questions import load_parts  # noqa: E402
+from make_questions import load_parts, packages  # noqa: E402
+from row_match import same_row  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 ARG = lambda name, default: sys.argv[sys.argv.index(name) + 1].split(",") if name in sys.argv else default  # noqa: E731
@@ -77,7 +85,10 @@ CFGS = ARG("--cfg", ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma
 SCOPES = ARG("--scope", ["doc"])
 # 반복 측정: --rep N이면 캐시 열쇠에 회차를 넣어 새로 호출(기록은 남아 다시 채점 가능), --temp는 샘플링 온도(기본 0)
 REP, TEMP = int(ARG("--rep", ["0"])[0]), float(ARG("--temp", ["0"])[0])
-ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim", "vtg", "abs", "vu", "vu2", "vdo"]
+ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim", "vtg", "abs", "vu", "vu2", "vdo",
+         "unit", "hdr"]
+SIDE = {"vu", "vu2", "vdo"}   # 채택하지 않은 갈래: 뒤 단계(unit 이후)에는 들어가지 않음
+K3 = "--k3" in sys.argv
 OUT = ROOT / "out" / "virtual_run"
 OUT.mkdir(parents=True, exist_ok=True)
 if not (OUT / "api_cache.sqlite").exists():
@@ -122,6 +133,8 @@ DOC_PATH = {d: (ROOT / "data" / ("raw" if (ROOT / "data" / "raw" / f"{d}.pdf").e
 
 
 def on(cfg, step):
+    if step in SIDE and cfg not in SIDE:
+        return False
     return ORDER.index(cfg) >= ORDER.index(step)
 
 
@@ -263,6 +276,12 @@ def extract(cfg, part, tops):
         if on(cfg, "abs"):
             s, g = drop_abs_only(s, ctx)
             f += g
+        if on(cfg, "unit"):
+            s, g = drop_nonvolt_dropout(s, ctx)
+            f += g
+        if on(cfg, "hdr"):
+            s, g = drop_outside_dropout_table(s, ctx)
+            f += g
         fixes += f
         for k in params:   # 검색어별로 뽑은 행을 합침(같은 파라미터를 두 검색어가 뽑으면 둘 다 둠)
             spec.setdefault(k, [])
@@ -282,7 +301,7 @@ def extract_std(line):
 
 
 def run_pair(cfg, scope, part, pkg):
-    tops = retrieve(part, pkg, scope, 4 if on(cfg, "k4") else 3 if on(cfg, "k3") else 2)
+    tops = retrieve(part, pkg, scope, 3 if K3 else 4 if on(cfg, "k4") else 3 if on(cfg, "k3") else 2)
     spec, fixes, uses = extract(cfg, part, tops)
     return {"cfg": cfg, "scope": scope, "part": part, "pkg": pkg, "쪽": sorted({x for t in tops for x in t}),
             "추출": spec, "바로잡기": fixes, "사용": uses}
@@ -290,6 +309,9 @@ def run_pair(cfg, scope, part, pkg):
 
 pairs = sorted({(q["part"], q["pkg"]) for q in QS + IQS})
 qs_pairs = {(q["part"], q["pkg"]) for q in QS}   # 행 재현율·혼입률은 판정 문항의 부품·패키지만
+ROWS = "--rows" in sys.argv
+if ROWS:   # 개발 지표(계획 2-B): 문항이 건드리는 행만이 아니라 문항을 만들 수 있는 모든 부품·패키지의 행
+    pairs = sorted({(name, code) for name, p in PARTS.items() for code, _ in packages(name, p)})
 
 # ── 검색만 채점 ─────────────────────────────────────
 if "--retr-only" in sys.argv:
@@ -378,6 +400,83 @@ print(f"모델 {MODEL} / 임베딩 {EMB}")
 print(f"{SPLIT} 문항 {len(QS)}개, 부품·패키지 {len(pairs)}개 × 구성 {CFGS} × 검색 범위 {SCOPES}")
 with ThreadPoolExecutor(8) as ex:
     runs = {(r["cfg"], r["scope"], r["part"], r["pkg"]): r for r in ex.map(lambda j: run_pair(*j), jobs)}
+
+
+def value_hit(x, g):
+    """vdo 값 단위 대조: x의 typ·max가 정답 행 g의 같은 칸 값과 모두 같음(±1%). 조건 칸(패키지·전류·출력 전압 구간)은 보지 않음.
+    엄격한 행 대조(same_row)는 vdo 조건 칸 표기가 조금만 달라도 틀린 행이라 vdo 재현율이 0.01로 나와 판단에 못 씀(10-29).
+    위험한 오답의 원인(지어낸 값·다른 양·원본 기억)은 모두 값이 틀린 것이라 값 단위로 셈"""
+    vs = {c: num(x.get(c)) for c in ("typ", "max") if num(x.get(c)) is not None}
+    return bool(vs) and all(num(g.get(c)) is not None and abs(v - num(g[c])) <= 0.01 * max(abs(v), 1e-9) for c, v in vs.items())
+
+
+def vdo_values(gold, got):
+    """(정답 vdo 행 수, 추출 vdo 행 수, 값이 맞은 추출 행 수, 값이 찾아진 정답 행 수)"""
+    gs, xs = as_rows(gold.get("vdo")), [to_base("vdo", x) for x in as_rows(got.get("vdo"))]
+    return len(gs), len(xs), sum(any(value_hit(x, g) for g in gs) for x in xs), sum(any(value_hit(x, g) for x in xs) for g in gs)
+
+
+def row_report():
+    """구성별 파라미터 행 재현율·정밀도(종류별), vdo 값 단위 재현율·정밀도, 앞 구성 대비 버린 행(정답 행 / 틀린 행)"""
+    tag = f"_{LLM_NAME}-{EMB_NAME}" + ("_k3" if K3 else "")
+    out = []
+    for cfg in CFGS:
+        for kind in ("공개 원본", "가상 값변경", "가상 값삭제", "전체"):
+            ps = [(p, k) for p, k in pairs if kind == "전체" or PARTS[p]["kind"] == kind]
+            tot = defaultdict(lambda: [0, 0, 0, 0])   # 파라미터 → [정답행, 추출행, 맞은 추출 행, 찾은 정답 행]
+            for part, pkg in ps:
+                got = runs[(cfg, "doc", part, pkg)]["추출"]
+                sc = score(PARTS[part]["rows"], got, PARTS[part]["type"])
+                for k, v in sc.items():
+                    if k != "합계":
+                        t = tot[k]
+                        t[0], t[1], t[2], t[3] = t[0] + v["정답행"], t[1] + v["추출행"], t[2] + v["맞은행"], t[3] + v["맞은행"]
+                if PARTS[part]["type"] == "LDO":
+                    t = tot["vdo 값"]
+                    t[:] = [a + b for a, b in zip(t, vdo_values(PARTS[part]["rows"], got))]
+            tot["합계"] = [sum(v[i] for k, v in tot.items() if k not in ("합계", "vdo 값")) for i in range(4)]
+            for k, (g, x, m, f) in tot.items():
+                out.append({"구성": cfg, "종류": kind, "파라미터": k, "부품패키지": len(ps), "정답행": g, "추출행": x, "맞은행": m,
+                            "재현율": round(f / g, 3) if g else "", "정밀도": round(m / x, 3) if x else "", "틀린행": x - m})
+    with open(OUT / f"행지표{tag}.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0]))
+        w.writeheader()
+        w.writerows(out)
+    print(f"부품·패키지 {len(pairs)}개 (문항이 있는 것 {len(qs_pairs & set(pairs))}개)")
+    print(f"{'구성':6s} {'종류':8s} {'합계(엄격 대조) 재현율/정밀도':>24s} {'vdo 값 재현율/정밀도':>20s} {'vdo 값 틀린 행':>12s}")
+    for r in out:
+        if r["파라미터"] == "합계":
+            v = next(x for x in out if (x["구성"], x["종류"], x["파라미터"]) == (r["구성"], r["종류"], "vdo 값"))
+            print(f"{r['구성']:6s} {r['종류']:8s} {r['재현율']!s:>12s} / {r['정밀도']!s:<10s} {v['재현율']!s:>8s} / {v['정밀도']!s:<8s} {v['틀린행']:>8d}")
+    # 버린 행: 앞 구성(CFGS 순서)에 있고 이번 구성에 없는 행. 행을 버리기만 하는 단계(unit·hdr)에만 뜻이 있음
+    # (prow → abs처럼 검색 쪽 수가 다른 구성 사이는 추출 자체가 달라 세지 않음). vdo는 값 단위로 정답 행인지 봄
+    for a, b in zip(CFGS, CFGS[1:]):
+        if b not in ("unit", "hdr"):
+            continue
+        good = bad = 0
+        for part, pkg in pairs:
+            gold = PARTS[part]["rows"]
+            ra, rb = runs[(a, "doc", part, pkg)]["추출"], runs[(b, "doc", part, pkg)]["추출"]
+            for k in PARAMS[PARTS[part]["type"]]:
+                left = Counter(json.dumps(x, sort_keys=True, ensure_ascii=False) for x in as_rows(rb.get(k)))
+                for x in as_rows(ra.get(k)):
+                    j = json.dumps(x, sort_keys=True, ensure_ascii=False)
+                    if left[j]:
+                        left[j] -= 1
+                        continue
+                    match = (lambda g, y: value_hit(y, g)) if k == "vdo" else same_row
+                    hit = any(match(g, to_base(k, x)) for g in as_rows(gold.get(k)))
+                    good, bad = good + hit, bad + (not hit)
+        print(f"{a} → {b}: 버린 행 {good + bad}개 = 정답 행 {good} / 틀린 행 {bad}"
+              + ("  → 채택(틀린 행이 더 많음)" if bad > good else "  → 기각" if good + bad else ""))
+
+
+if ROWS:
+    row_report()
+    fresh = [u for r in runs.values() for u in r["사용"] if u["캐시"] is False]
+    print(f"\n새 호출 {len(fresh)}개, 예상 비용 ${sum(u['비용_USD'] or 0 for u in fresh) + (cost(EMB, emb_tokens, 0) or 0):.4f}"
+          + (f", 출력 상한에 잘린 호출 {sum(u['출력토큰'] >= MAX_OUT for r in runs.values() for u in r['사용'])}개" if llm_local else ""))
+    sys.exit()
 
 # ── 채점 ────────────────────────────────────────────
 rows = []

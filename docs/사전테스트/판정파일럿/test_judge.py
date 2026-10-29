@@ -292,6 +292,21 @@ def test_row_score():
     assert (s["맞은행"], s["추출행"]) == (2, 3)
 
 
+def test_dropout_unit_and_block():
+    from tables import drop_nonvolt_dropout, drop_outside_dropout_table
+    fixed, log = drop_nonvolt_dropout({"vdo": [{"max": 150, "unit": "µs"}, {"max": 250, "unit": "mV"}, {"max": 300}]}, "")
+    assert fixed["vdo"] == [{"max": 250, "unit": "mV"}, {"max": 300}] and len(log) == 1, log   # 시간 값은 버림, 단위 없으면 둠
+    text = ("[X datasheet, page 6]\nPSRR Power-supply rejection f = 1kHz 95[TYP] dB\n"
+            "IGND(DO) IGND in dropout VIN = VOUT 6.5[TYP] 15[MAX] µA\n"
+            "VIN = 4.5 V, IOUT = 20 mA 60[TYP] mV\nVDO Dropout voltage\nIOUT = 100 mA 265[TYP] 500[MAX] mV\n"
+            "ILIM Current limit VOUT = 90% 101[MIN] 225[TYP] 400[MAX] mA\n")
+    got = {"vdo": [{"iout_A": 0.02, "typ": 60}, {"iout_A": 0.1, "typ": 265, "max": 500},
+                   {"iout_A": 0.3, "typ": 95, "max": 400}, {"iout_A": 0.1, "typ": 265, "max": 15}]}
+    fixed, log = drop_outside_dropout_table(got, text)
+    assert fixed["vdo"] == got["vdo"][:2] and len(log) == 2, log   # PSRR 95·전류 한계 400·IGND 15는 드롭아웃 행 밖
+    assert drop_outside_dropout_table({"vdo": [{"max": 60}]}, "VDO Dropout voltage mV\n")[0]["vdo"] == []   # 지운 표
+
+
 if __name__ == "__main__":
     test_gold(); test_row_selection(); test_temperature_row_follows_computed_tj(); test_missing_value_policy()
-    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_milli(); test_fix_boards(); test_drop_untagged_temps(); test_ground_dropout_current(); test_drop_current_limit(); test_vu_scale_and_flatten(); test_drop_untagged_dropout_and_abs_only(); test_row_score(); print("모든 테스트 통과")
+    test_sanity_check(); test_fix_columns_and_units(); test_fix_packages(); test_fix_sections(); test_ground_and_row_packages(); test_fix_milli(); test_fix_boards(); test_drop_untagged_temps(); test_ground_dropout_current(); test_drop_current_limit(); test_vu_scale_and_flatten(); test_drop_untagged_dropout_and_abs_only(); test_dropout_unit_and_block(); test_row_score(); print("모든 테스트 통과")
