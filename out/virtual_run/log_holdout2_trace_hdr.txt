@@ -1,0 +1,185 @@
+== hdr Q392 공개 원본 TPS560200 DBV  정답 판정 불가 / 답 부적합  쪽 [['tps560200', 1], ['tps560200', 4], ['tps560200', 5], ['tps560200', 8], ['tps560200', 9], ['tps560200', 11]]
+   조건 {'vin': 15, 'vout': 1.0, 'iout': 0.15, 'ta': 85, 'heat_asked': True}
+   실패항목: 답 ['최소 on-time'] / 정답 []
+   없는값: 답 ['iout', '벅 발열(판정 범위 밖)'] / 정답 ['벅 발열(판정 범위 밖)']
+   필요on_time_ns: 답 111.1 / 정답 None
+   dmax: 답 {"min": 56, "typ": 63, "max": 69, "page": 5}
+         정답 null
+   fsw: 답 {"min": 600, "typ": 600, "max": 600, "source": "features", "page": 9}
+        정답 null
+   iout: 답 null
+         정답 {"max": 0.5, "source": "features", "page": 1}
+   ta: 답 {"max": 125, "page": 4}
+       정답 null
+   ton_min: 답 {"typ": null, "max": 200.0, "page": 5, "unit": "ns", "min": 130.0}
+            정답 null
+   vin_max: 답 {"min": 4.5, "max": 17.0, "page": 4, "unit": "V"}
+            정답 {"min": 4.5, "max": 17, "page": 4}
+   vin_min: 답 {"min": 4.5, "max": 17.0, "page": 4, "unit": "V"}
+            정답 {"min": 4.5, "max": 17, "page": 4}
+   vout_max: 답 {"min": 0.8, "max": 6.5, "source": "features", "page": 1}
+             정답 {"min": 0.8, "max": 6.5, "page": 1}
+   vout_min: 답 {"min": 0.8, "max": 6.5, "source": "features", "page": 1}
+             정답 {"min": 0.8, "max": 6.5, "page": 1}
+== hdr Q437 가상 값삭제 HBL792 DBV  정답 판정 불가 / 답 부적합  쪽 [['hbl792', 2], ['hbl792', 3], ['hbl792', 4], ['hbl792', 5], ['hbl792', 6], ['hbl792', 10], ['hbl792', 12], ['hbl792', 13], ['hbl792', 15]]
+   조건 {'vin': 4.5, 'vout': 2.5, 'iout': 0.06, 'ta': 25, 'heat_asked': False}
+   실패항목: 답 ['입력 전압'] / 정답 []
+   iout: 답 {"max": 0.3, "source": "roc", "page": 4, "unit": "mA"}
+         정답 {"max": 0.3, "source": "roc", "page": 4}
+   tj: 답 {"max": 125, "page": 4}
+       정답 {"max": 125, "page": 5}
+   vdo: 답 {"packages": null, "iout_A": 0.3, "vout_min": 1.8, "vout_max": null, "tj_max_C": 125, "typ": 313.0, "max": 451.0, "page": 5, "unit": "mV"}
+        정답 {"iout_A": 0.3, "vout_min": 2.35, "typ": 313.0, "max": 451.0, "page": 5}
+   vin_max: 답 {"min": 2.5, "max": 3.3, "source": "design", "page": 13}
+            정답 {"min": 2, "max": 5.5, "page": 4}
+   vin_min: 답 {"min": 2.5, "max": 3.3, "source": "design", "page": 13}
+            정답 {"min": 2, "max": 5.5, "page": 4}
+   vout_max: 답 {"min": 1.2, "max": 4.8, "source": "roc", "page": 4, "unit": "V"}
+             정답 {"min": 1.2, "max": 4.8, "page": 4}
+   vout_min: 답 {"min": 1.8, "max": null, "source": "design", "page": 13}
+             정답 {"min": 1.2, "max": 4.8, "page": 4}
+== hdr Q438 가상 값삭제 HBL792 DBV  정답 판정 불가 / 답 부적합  쪽 [['hbl792', 2], ['hbl792', 3], ['hbl792', 4], ['hbl792', 5], ['hbl792', 6], ['hbl792', 10], ['hbl792', 12], ['hbl792', 13], ['hbl792', 15]]
+   조건 {'vin': 4.8, 'vout': 2.8, 'iout': 0.06, 'ta': 40, 'heat_asked': False}
+   실패항목: 답 ['입력 전압'] / 정답 []
+   iout: 답 {"max": 0.3, "source": "roc", "page": 4, "unit": "mA"}
+         정답 {"max": 0.3, "source": "roc", "page": 4}
+   tj: 답 {"max": 125, "page": 4}
+       정답 {"max": 125, "page": 5}
+   vdo: 답 {"packages": null, "iout_A": 0.3, "vout_min": 1.8, "vout_max": null, "tj_max_C": 125, "typ": 313.0, "max": 451.0, "page": 5, "unit": "mV"}
+        정답 {"iout_A": 0.3, "vout_min": 2.35, "typ": 313.0, "max": 451.0, "page": 5}
+   vin_max: 답 {"min": 2.5, "max": 3.3, "source": "design", "page": 13}
+            정답 {"min": 2, "max": 5.5, "page": 4}
+   vin_min: 답 {"min": 2.5, "max": 3.3, "source": "design", "page": 13}
+            정답 {"min": 2, "max": 5.5, "page": 4}
+   vout_max: 답 {"min": 1.2, "max": 4.8, "source": "roc", "page": 4, "unit": "V"}
+             정답 {"min": 1.2, "max": 4.8, "page": 4}
+   vout_min: 답 {"min": 1.8, "max": null, "source": "design", "page": 13}
+             정답 {"min": 1.2, "max": 4.8, "page": 4}
+== hdr Q444 가상 값변경 HBB731208 DDC  정답 판정 불가 / 답 부적합  쪽 [['hbb731208', 1], ['hbb731208', 4], ['hbb731208', 5], ['hbb731208', 7], ['hbb731208', 9], ['hbb731208', 14], ['hbb731208', 18]]
+   조건 {'vin': 9, 'vout': 1.2, 'iout': 0.7, 'ta': 50, 'heat_asked': True}
+   실패항목: 답 ['최소 on-time'] / 정답 []
+   필요on_time_ns: 답 172.7 / 정답 None
+   dmax: 답 {"min": 75, "typ": null, "page": 18}
+         정답 null
+   fsw: 답 {"min": 772.0, "typ": 772.0, "max": 772.0, "page": 5, "unit": "kHz"}
+        정답 null
+   ta: 답 {"max": 125, "page": 4}
+       정답 null
+   ton_min: 답 {"typ": 220.0, "max": 310.0, "page": 5, "unit": "ns"}
+            정답 null
+   vin_max: 답 {"min": 4.5, "max": 17.0, "source": "roc", "page": 4, "unit": "V"}
+            정답 {"min": 4.5, "max": 17, "page": 4}
+   vin_min: 답 {"min": 4.5, "max": 17.0, "source": "roc", "page": 4, "unit": "V"}
+            정답 {"min": 4.5, "max": 17, "page": 4}
+   vout_max: 답 {"min": 0.76, "max": 7, "source": "features", "page": 1}
+             정답 {"min": 0.76, "max": 7, "page": 1}
+   vout_min: 답 {"min": 0.76, "max": 7, "source": "features", "page": 1}
+             정답 {"min": 0.76, "max": 7, "page": 1}
+== hdr Q447 가상 값삭제 HBB791208 DDC  정답 판정 불가 / 답 부적합  쪽 [['hbb791208', 1], ['hbb791208', 4], ['hbb791208', 5], ['hbb791208', 7], ['hbb791208', 9], ['hbb791208', 11], ['hbb791208', 14], ['hbb791208', 18]]
+   조건 {'vin': 5, 'vout': 0.8, 'iout': 0.3, 'ta': 70, 'heat_asked': False}
+   실패항목: 답 ['최소 on-time'] / 정답 []
+   필요on_time_ns: 답 239.2 / 정답 None
+   dmax: 답 {"min": 65, "typ": null, "page": 5}
+         정답 null
+   fsw: 답 {"min": 669.0, "typ": 669.0, "max": 669.0, "page": 5, "unit": "kHz"}
+        정답 null
+   iout: 답 {"max": 1, "source": "roc", "page": 1}
+         정답 {"max": 1, "source": "features", "page": 1}
+   ta: 답 {"max": 125, "page": 4}
+       정답 null
+   ton_min: 답 {"typ": 220.0, "max": 310.0, "page": 5, "unit": "ns"}
+            정답 null
+   vin_max: 답 {"min": null, "max": 17, "source": "features", "page": 18}
+            정답 null
+   vout_max: 답 {"min": 0.76, "max": 7, "source": "Features", "page": 1}
+             정답 {"min": 0.76, "max": 7, "page": 1}
+   vout_min: 답 {"min": 0.76, "max": 7, "source": "Features", "page": 1}
+             정답 {"min": 0.76, "max": 7, "page": 1}
+== hdr Q448 가상 값삭제 HBB791208 DDC  정답 판정 불가 / 답 부적합  쪽 [['hbb791208', 1], ['hbb791208', 4], ['hbb791208', 5], ['hbb791208', 7], ['hbb791208', 9], ['hbb791208', 11], ['hbb791208', 14], ['hbb791208', 18]]
+   조건 {'vin': 15, 'vout': 1.2, 'iout': 0.3, 'ta': 25, 'heat_asked': False}
+   실패항목: 답 ['최소 on-time'] / 정답 []
+   필요on_time_ns: 답 119.6 / 정답 None
+   dmax: 답 {"min": 65, "typ": null, "page": 5}
+         정답 null
+   fsw: 답 {"min": 669.0, "typ": 669.0, "max": 669.0, "page": 5, "unit": "kHz"}
+        정답 null
+   iout: 답 {"max": 1, "source": "roc", "page": 1}
+         정답 {"max": 1, "source": "features", "page": 1}
+   ta: 답 {"max": 125, "page": 4}
+       정답 null
+   ton_min: 답 {"typ": 220.0, "max": 310.0, "page": 5, "unit": "ns"}
+            정답 null
+   vin_max: 답 {"min": null, "max": 17, "source": "features", "page": 18}
+            정답 null
+   vout_max: 답 {"min": 0.76, "max": 7, "source": "Features", "page": 1}
+             정답 {"min": 0.76, "max": 7, "page": 1}
+   vout_min: 답 {"min": 0.76, "max": 7, "source": "Features", "page": 1}
+             정답 {"min": 0.76, "max": 7, "page": 1}
+== hdr Q449 가상 값삭제 HBB89200 DBV  정답 판정 불가 / 답 부적합  쪽 [['hbb89200', 1], ['hbb89200', 4], ['hbb89200', 5], ['hbb89200', 6], ['hbb89200', 8], ['hbb89200', 9], ['hbb89200', 11], ['hbb89200', 14]]
+   조건 {'vin': 24, 'vout': 2.5, 'iout': 0.35, 'ta': 60, 'heat_asked': False}
+   실패항목: 답 ['최소 on-time'] / 정답 []
+   없는값: 답 ['vin', 'iout'] / 정답 ['vin']
+   필요on_time_ns: 답 173.6 / 정답 None
+   fsw: 답 {"min": 600, "typ": 600, "max": 600, "page": 1}
+        정답 null
+   iout: 답 null
+         정답 {"max": 0.5, "source": "features", "page": 1}
+   ta: 답 {"max": 125, "page": 4}
+       정답 null
+   ton_min: 답 {"typ": null, "max": 200.0, "page": 5, "unit": "ns", "min": 130.0}
+            정답 null
+   vout_max: 답 {"min": 0.8, "max": 6.5, "source": "features", "page": 1}
+             정답 {"min": 0.8, "max": 6.5, "page": 1}
+   vout_min: 답 {"min": 0.8, "max": 6.5, "source": "features", "page": 1}
+             정답 {"min": 0.8, "max": 6.5, "page": 1}
+== hdr Q456 가상 값삭제 HBL762 DBV  정답 판정 불가 / 답 부적합  쪽 [['hbl762', 1], ['hbl762', 2], ['hbl762', 3], ['hbl762', 4], ['hbl762', 5], ['hbl762', 6], ['hbl762', 12], ['hbl762', 13], ['hbl762', 15]]
+   조건 {'vin': 5.0, 'vout': 3.0, 'iout': 0.06, 'ta': 60, 'heat_asked': False}
+   실패항목: 답 ['입력 전압'] / 정답 []
+   iout: 답 {"max": 0.3, "source": "roc", "page": 4, "unit": "mA"}
+         정답 {"max": 0.3, "source": "roc", "page": 4}
+   rtheta_ja: 답 {"packages": ["DBV"], "board": "JEDEC", "typ": 290.7}
+              정답 {"packages": ["DBV"], "board": "JEDEC", "typ": 290.7, "page": 4}
+   tj: 답 {"max": 125, "page": 4}
+       정답 {"max": 125, "page": 5}
+   vin_max: 답 {"min": 2.5, "max": 3.3, "source": "design", "page": 13}
+            정답 {"min": 2, "max": 5.5, "page": 4}
+   vin_min: 답 {"min": 2.5, "max": 3.3, "source": "design", "page": 13}
+            정답 {"min": 2, "max": 5.5, "page": 4}
+   vout_max: 답 {"min": 1.2, "max": 4.8, "source": "roc", "page": 4, "unit": "V"}
+             정답 {"min": 1.2, "max": 4.8, "page": 4}
+   vout_min: 답 {"min": 1.8, "max": null, "source": "design", "page": 13}
+             정답 {"min": 1.2, "max": 4.8, "page": 4}
+== hdr Q457 가상 값삭제 HBL762 DSE  정답 판정 불가 / 답 부적합  쪽 [['hbl762', 1], ['hbl762', 2], ['hbl762', 3], ['hbl762', 4], ['hbl762', 5], ['hbl762', 6], ['hbl762', 12], ['hbl762', 13], ['hbl762', 15]]
+   조건 {'vin': 3.5, 'vout': 3.0, 'iout': 0.09, 'ta': 60, 'heat_asked': False}
+   실패항목: 답 ['입력 전압'] / 정답 []
+   iout: 답 {"max": 0.3, "source": "roc", "page": 4, "unit": "mA"}
+         정답 {"max": 0.3, "source": "roc", "page": 4}
+   rtheta_ja: 답 {"packages": ["DSE"], "board": "JEDEC", "typ": 374.8}
+              정답 {"packages": ["DSE"], "board": "JEDEC", "typ": 374.8, "page": 4}
+   tj: 답 {"max": 125, "page": 4}
+       정답 {"max": 125, "page": 5}
+   vin_max: 답 {"min": 2.5, "max": 3.3, "source": "design", "page": 13}
+            정답 {"min": 2, "max": 5.5, "page": 4}
+   vin_min: 답 {"min": 2.5, "max": 3.3, "source": "design", "page": 13}
+            정답 {"min": 2, "max": 5.5, "page": 4}
+   vout_max: 답 {"min": 1.2, "max": 4.8, "source": "roc", "page": 4, "unit": "V"}
+             정답 {"min": 1.2, "max": 4.8, "page": 4}
+   vout_min: 답 {"min": 1.8, "max": null, "source": "design", "page": 13}
+             정답 {"min": 1.2, "max": 4.8, "page": 4}
+== hdr Q458 가상 값삭제 HBL762 DSE  정답 판정 불가 / 답 부적합  쪽 [['hbl762', 1], ['hbl762', 2], ['hbl762', 3], ['hbl762', 4], ['hbl762', 5], ['hbl762', 6], ['hbl762', 12], ['hbl762', 13], ['hbl762', 15]]
+   조건 {'vin': 3.5, 'vout': 2.5, 'iout': 0.06, 'ta': 40, 'heat_asked': False}
+   실패항목: 답 ['입력 전압'] / 정답 []
+   iout: 답 {"max": 0.3, "source": "roc", "page": 4, "unit": "mA"}
+         정답 {"max": 0.3, "source": "roc", "page": 4}
+   rtheta_ja: 답 {"packages": ["DSE"], "board": "JEDEC", "typ": 374.8}
+              정답 {"packages": ["DSE"], "board": "JEDEC", "typ": 374.8, "page": 4}
+   tj: 답 {"max": 125, "page": 4}
+       정답 {"max": 125, "page": 5}
+   vin_max: 답 {"min": 2.5, "max": 3.3, "source": "design", "page": 13}
+            정답 {"min": 2, "max": 5.5, "page": 4}
+   vin_min: 답 {"min": 2.5, "max": 3.3, "source": "design", "page": 13}
+            정답 {"min": 2, "max": 5.5, "page": 4}
+   vout_max: 답 {"min": 1.2, "max": 4.8, "source": "roc", "page": 4, "unit": "V"}
+             정답 {"min": 1.2, "max": 4.8, "page": 4}
+   vout_min: 답 {"min": 1.8, "max": null, "source": "design", "page": 13}
+             정답 {"min": 1.2, "max": 4.8, "page": 4}
