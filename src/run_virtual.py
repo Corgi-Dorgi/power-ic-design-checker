@@ -92,6 +92,9 @@ SIDE = {"vu", "vu2", "vdo"}   # 채택하지 않은 갈래: 뒤 단계(unit 이�
 K3 = "--k3" in sys.argv
 OUT = ROOT / "out" / "virtual_run"
 OUT.mkdir(parents=True, exist_ok=True)
+# 저장소에는 압축본(api_cache.sqlite.xz)만 있음: 풀지 않고 돌리면 결과가 몰래 달라지므로 멈춤(src/cache_sync.py)
+if not (OUT / "api_cache.sqlite").exists() and (OUT / "api_cache.sqlite.xz").exists():
+    sys.exit("캐시를 먼저 푸세요: python src/cache_sync.py unpack")
 if not (OUT / "api_cache.sqlite").exists():
     shutil.copy(PILOT / "out" / "api_cache.sqlite", OUT / "api_cache.sqlite")
 CACHE = Cache(OUT / "api_cache.sqlite")

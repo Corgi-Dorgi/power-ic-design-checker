@@ -13,3 +13,6 @@ docs/build/fig/
 
 # 로컬 모델 파일을 프로젝트 안에 둘 경우
 models/
+
+# API 응답 캐시 원본(약 90 MB): 저장소에는 압축본 api_cache.sqlite.xz만 둠 (src/cache_sync.py pack / unpack)
+out/virtual_run/api_cache.sqlite

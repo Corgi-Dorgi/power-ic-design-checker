@@ -37,10 +37,11 @@
 ```
 python -m venv .venv && .venv\Scripts\python -m pip install -r requirements.txt
 set PYTHONIOENCODING=utf-8
+.venv\Scripts\python src\cache_sync.py unpack
 cd docs\사전테스트\판정파일럿 && ..\..\..\.venv\Scripts\python test_judge.py && ..\..\..\.venv\Scripts\python run_pilot.py ..\..\..\data\raw out --only none
 cd src && ..\.venv\Scripts\python test_synthetic.py && ..\.venv\Scripts\python run_virtual.py --cfg prow
 ```
-캐시가 있으면 재채점은 비용 0이다. 기대값은 파일럿 18/20. 개발 문항은 293개로 늘었고, 완전 로컬 `--llm q14 --emb bge --cfg prow,abs --internal`(출력 상한 3072)은 `abs` 60/87 · 126/166 · 36/40(정답 222, 위험 10, 틀린 적합 4), 사내 25/32. gpt-4o-mini는 새 문항으로 아직 안 잼(새 문서 임베딩·추출에 API 비용이 듦).
+캐시가 있으면 재채점은 비용 0이다. 저장소에는 캐시 압축본(`out/virtual_run/api_cache.sqlite.xz`, 약 23 MB)만 있다(원본 약 90 MB는 GitHub 한도에 가까워 `.gitignore`). `git pull` 뒤 `src/cache_sync.py unpack`(로컬 캐시에 합침), 캐시가 바뀐 채로 커밋하기 전 `src/cache_sync.py pack`. 캐시는 노트북(OpenAI)과 데스크탑(Ollama)이 결과를 주고받는 길이고, 로컬 GPU는 매번 결과가 조금씩 달라 보고한 숫자를 재현하는 유일한 방법이다. 기대값은 파일럿 18/20. 개발 문항은 293개로 늘었고, 완전 로컬 `--llm q14 --emb bge --cfg prow,abs --internal`(출력 상한 3072)은 `abs` 60/87 · 126/166 · 36/40(정답 222, 위험 10, 틀린 적합 4), 사내 25/32. gpt-4o-mini는 새 문항으로 아직 안 잼(새 문서 임베딩·추출에 API 비용이 듦).
 
 ## 평가 규칙 (제안서 피드백 반영, 바꾸지 말 것)
 - 개선은 **하나씩** 넣고 매번 개발 문항으로 잰다. 구성 이름에 단계를 쌓는다(`run_virtual.py`의 `ORDER`).
