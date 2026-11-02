@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "docs" / "사전테스트" / "판정파일럿"))
 from judge import as_rows, judge, num, sane  # noqa: E402
-from parts import ALL_SPEC as SPEC, HOLDOUT2  # noqa: E402  (공개 원본 12개 + 새 홀드아웃 4개)
+from parts import ALL_SPEC as SPEC, HOLDOUT2, HOLDOUT3  # noqa: E402  (공개 원본 12개 + 새 홀드아웃 4개)
 
 from leakage import mixing  # noqa: E402
 from make_questions import MAX_PER_PKG, limits, load_parts, mid_band, near_edge  # noqa: E402
@@ -114,7 +114,9 @@ def test_leakage():
     for name, s in SPECS.items():                                                  # 촘촘한 TLV755P 드롭아웃 표 포함
         o = SPEC[s["origin"]]["rows"]
         # 바꾼 값이 없고 지운 값만 있는 사본(HBB89200: TPS560200은 값변경을 안 함)은 비교할 값이 없어 혼입률이 없음
-        assert mixing(s, s["rows"])["혼입률"] == (0 if s["factors"] else None), name
+        # HL6612: 바꾼 드롭아웃을 모두 지웠고 열저항은 SKIP이라 남은 바꾼 값이 없음 → 같은 이유로 None
+        left = [k for k in s["factors"] if k not in s["deleted"]]
+        assert mixing(s, s["rows"])["혼입률"] == (0 if left else None), name
         if s["kind"] == "값변경":
             assert mixing(s, o)["혼입률"] == 1, name                                 # 원본 행을 그대로 뽑으면 전부 원래 값
     s = SPECS["HL5927"]
@@ -149,8 +151,9 @@ def test_internal_questions():
         assert not p["deleted"], q["id"]
     groups = Counter(q["group"] for q in iqs)
     assert groups["사내만 부적합"] * 2 >= len(iqs)                                    # 두 기준이 갈리는 문항 절반 이상
-    assert {q["split"] for q in iqs} == {"dev", "holdout", "holdout2"}
+    assert {q["split"] for q in iqs} == {"dev", "holdout", "holdout2", "holdout3"}
     assert all((q["split"] == "holdout2") == (p_origin(parts, q) in HOLDOUT2) for q in iqs)   # 새 부품 문항만 holdout2
+    assert all((q["split"] == "holdout3") == (p_origin(parts, q) in HOLDOUT3) for q in iqs)
 
 
 def p_origin(parts, q):
@@ -163,7 +166,16 @@ def test_holdout2_separate():
     for q in QS:
         assert (q["split"] == "holdout2") == (parts[q["part"]]["origin"] in HOLDOUT2), q["id"]
     ids = [int(q["id"][1:]) for q in QS if q["split"] == "holdout2"]
-    assert min(ids) > max(int(q["id"][1:]) for q in QS if q["split"] != "holdout2")   # 기존 번호 뒤에 붙음
+    assert min(ids) > max(int(q["id"][1:]) for q in QS if q["split"] not in ("holdout2", "holdout3"))   # 기존 번호 뒤에 붙음
+
+
+def test_holdout3_separate():
+    """세 번째 홀드아웃(holdout3): 그 원본 부품의 문항이 모두 holdout3이고, 앞 문항(Q001~Q458)보다 뒤에 붙음"""
+    parts = load_parts()
+    for q in QS:
+        assert (q["split"] == "holdout3") == (parts[q["part"]]["origin"] in HOLDOUT3), q["id"]
+    ids = [int(q["id"][1:]) for q in QS if q["split"] == "holdout3"]
+    assert min(ids) > max(int(q["id"][1:]) for q in QS if q["split"] != "holdout3")
 
 
 def test_dropout_gold_in_block():
@@ -206,7 +218,7 @@ def test_spec_gold_in_cells_and_rows():
 
 if __name__ == "__main__":
     for f in [test_pdf_checks_pass, test_values_changed_consistently, test_order_kept, test_deleted_copies,
-              test_questions, test_leakage, test_internal_questions, test_holdout2_separate, test_public_gold_on_page, test_dropout_gold_in_block,
+              test_questions, test_leakage, test_internal_questions, test_holdout2_separate, test_holdout3_separate, test_public_gold_on_page, test_dropout_gold_in_block,
               test_spec_gold_in_cells_and_rows]:
         f()
     print("모든 테스트 통과")

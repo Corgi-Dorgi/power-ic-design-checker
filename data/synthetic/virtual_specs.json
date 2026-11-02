@@ -6490,5 +6490,752 @@
    ],
    "vdo": []
   }
+ },
+ "HB7G21": {
+  "doc": "hb7g21",
+  "type": "LDO",
+  "origin": "TPS7A91",
+  "kind": "값변경",
+  "rename": {
+   "TPS7A91": "HB7G21"
+  },
+  "factors": {
+   "rtheta_ja": 0.788,
+   "vdo": 0.694
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON",
+     "page": 1
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 1,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 49.2,
+     "page": 4
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 1.0,
+     "max": 139.0,
+     "page": 5
+    }
+   ]
+  }
+ },
+ "HB7G31": {
+  "doc": "hb7g31",
+  "type": "LDO",
+  "origin": "TPS7A91",
+  "kind": "값변경",
+  "rename": {
+   "TPS7A91": "HB7G31"
+  },
+  "factors": {
+   "rtheta_ja": 1.16,
+   "vdo": 1.273
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON",
+     "page": 1
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 1,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 72.5,
+     "page": 4
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 1.0,
+     "max": 255.0,
+     "page": 5
+    }
+   ]
+  }
+ },
+ "HB7G91": {
+  "doc": "hb7g91",
+  "type": "LDO",
+  "origin": "TPS7A91",
+  "kind": "값삭제",
+  "rename": {
+   "TPS7A91": "HB7G91"
+  },
+  "factors": {
+   "rtheta_ja": 1.347,
+   "vdo": 1.185
+  },
+  "deleted": {
+   "rtheta_ja": [
+    62.5
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON",
+     "page": 1
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 1,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [],
+   "vdo": [
+    {
+     "iout_A": 1.0,
+     "max": 237.0,
+     "page": 5
+    }
+   ]
+  }
+ },
+ "HL6212": {
+  "doc": "hl6212",
+  "type": "LDO",
+  "origin": "LP5912",
+  "kind": "값변경",
+  "rename": {
+   "LP5912": "HL6212"
+  },
+  "factors": {
+   "vdo": 0.836
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DRV",
+     "name": "WSON",
+     "page": 4
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.5,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 71.2,
+     "page": 4
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "typ": 142.0,
+     "max": 209.0,
+     "page": 5
+    },
+    {
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "typ": 79.0,
+     "max": 150.0,
+     "page": 5
+    }
+   ]
+  }
+ },
+ "HL6312": {
+  "doc": "hl6312",
+  "type": "LDO",
+  "origin": "LP5912",
+  "kind": "값변경",
+  "rename": {
+   "LP5912": "HL6312"
+  },
+  "factors": {
+   "vdo": 1.224
+  },
+  "deleted": {},
+  "rows": {
+   "package_names": [
+    {
+     "code": "DRV",
+     "name": "WSON",
+     "page": 4
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.5,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 71.2,
+     "page": 4
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "typ": 208.0,
+     "max": 306.0,
+     "page": 5
+    },
+    {
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "typ": 116.0,
+     "max": 220.0,
+     "page": 5
+    }
+   ]
+  }
+ },
+ "HL6912": {
+  "doc": "hl6912",
+  "type": "LDO",
+  "origin": "LP5912",
+  "kind": "값삭제",
+  "rename": {
+   "LP5912": "HL6912"
+  },
+  "factors": {
+   "vdo": 1.198
+  },
+  "deleted": {
+   "vin": [
+    1.6,
+    6.5
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DRV",
+     "name": "WSON",
+     "page": 4
+    }
+   ],
+   "vin": [],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.5,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 71.2,
+     "page": 4
+    }
+   ],
+   "vdo": [
+    {
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "typ": 204.0,
+     "max": 300.0,
+     "page": 5
+    },
+    {
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "typ": 114.0,
+     "max": 216.0,
+     "page": 5
+    }
+   ]
+  }
+ },
+ "HBT69569": {
+  "doc": "hbt69569",
+  "type": "벅",
+  "origin": "TLV62569",
+  "kind": "값삭제",
+  "rename": {
+   "TLV62569": "HBT69569"
+  },
+  "factors": {},
+  "deleted": {
+   "vin": [
+    2.5,
+    5.5
+   ]
+  },
+  "rows": {
+   "vin": [],
+   "vout": [
+    {
+     "min": 0.6,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 2,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "ton_min": [],
+   "fsw": [
+    {
+     "typ": 1500,
+     "page": 5
+    }
+   ],
+   "dmax": []
+  }
+ },
+ "HBB42302": {
+  "doc": "hbb42302",
+  "type": "벅",
+  "origin": "TPS54302",
+  "kind": "값변경",
+  "rename": {
+   "TPS54302": "HBB42302"
+  },
+  "factors": {
+   "ton_min": 0.78,
+   "fsw": 0.701
+  },
+  "deleted": {},
+  "rows": {
+   "vin": [
+    {
+     "min": 4.5,
+     "max": 28,
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 3,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "ta": [],
+   "ton_min": [
+    {
+     "typ": 86.0,
+     "page": 5
+    }
+   ],
+   "fsw": [
+    {
+     "min": 203.0,
+     "typ": 280.0,
+     "max": 357.0,
+     "page": 5
+    }
+   ],
+   "dmax": []
+  }
+ },
+ "HBB43302": {
+  "doc": "hbb43302",
+  "type": "벅",
+  "origin": "TPS54302",
+  "kind": "값변경",
+  "rename": {
+   "TPS54302": "HBB43302"
+  },
+  "factors": {
+   "ton_min": 1.212,
+   "fsw": 1.335
+  },
+  "deleted": {},
+  "rows": {
+   "vin": [
+    {
+     "min": 4.5,
+     "max": 28,
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 3,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "ta": [],
+   "ton_min": [
+    {
+     "typ": 133.0,
+     "page": 5
+    }
+   ],
+   "fsw": [
+    {
+     "min": 387.0,
+     "typ": 534.0,
+     "max": 681.0,
+     "page": 5
+    }
+   ],
+   "dmax": []
+  }
+ },
+ "HBB49302": {
+  "doc": "hbb49302",
+  "type": "벅",
+  "origin": "TPS54302",
+  "kind": "값삭제",
+  "rename": {
+   "TPS54302": "HBB49302"
+  },
+  "factors": {
+   "ton_min": 0.682,
+   "fsw": 1.307
+  },
+  "deleted": {
+   "vin": [
+    4.5,
+    28
+   ]
+  },
+  "rows": {
+   "vin": [],
+   "vout": [],
+   "iout": [
+    {
+     "max": 3,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "ta": [],
+   "ton_min": [
+    {
+     "typ": 75.0,
+     "page": 5
+    }
+   ],
+   "fsw": [
+    {
+     "min": 379.0,
+     "typ": 523.0,
+     "max": 667.0,
+     "page": 5
+    }
+   ],
+   "dmax": []
+  }
+ },
+ "HB7G61": {
+  "doc": "hb7g61",
+  "type": "LDO",
+  "origin": "TPS7A91",
+  "kind": "값삭제",
+  "rename": {
+   "TPS7A91": "HB7G61"
+  },
+  "factors": {
+   "rtheta_ja": 1.146,
+   "vdo": 1.144
+  },
+  "deleted": {
+   "vdo": [
+    200.0
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON",
+     "page": 1
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 1,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 71.6,
+     "page": 4
+    }
+   ],
+   "vdo": []
+  }
+ },
+ "HL6612": {
+  "doc": "hl6612",
+  "type": "LDO",
+  "origin": "LP5912",
+  "kind": "값삭제",
+  "rename": {
+   "LP5912": "HL6612"
+  },
+  "factors": {
+   "vdo": 1.135
+  },
+  "deleted": {
+   "vdo": [
+    95.0,
+    170.0,
+    180.0,
+    250.0
+   ]
+  },
+  "rows": {
+   "package_names": [
+    {
+     "code": "DRV",
+     "name": "WSON",
+     "page": 4
+    }
+   ],
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 0.5,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DRV"
+     ],
+     "board": "JEDEC",
+     "typ": 71.2,
+     "page": 4
+    }
+   ],
+   "vdo": []
+  }
  }
 }

@@ -47,10 +47,11 @@ CHANGE = {
     "vin": dict(table=["input voltage", "input supply voltage"], unit=["V"], near=["input", "vin"], lo=1, hi=1),
 }
 # 부품별로 바꾸지 않는 파라미터: 표가 MHz라 kHz 정답 행과 줄을 맞출 수 없음(LMR33630 B·C 버전)
-SKIP = {"LMR33630": {"fsw"}, "TPS560200": {"fsw"}}
+# LP5912: 열 정보 표 칸이 각주 표시가 붙은 '71.2(3)'이라 숫자로 못 읽음 → 바꾸지도 지우지도 못함(세 번째 홀드아웃에서 발견)
+SKIP = {"LMR33630": {"fsw"}, "TPS560200": {"fsw"}, "TLV62569": {"fsw"}, "LP5912": {"rtheta_ja"}}
 # 값변경 사본을 만들지 않는 원본: 바꿀 값이 1쪽 특징 줄의 주파수 하나뿐이고, 새 숫자가 단위('-kHz')와 떨어져 다른 줄로 읽힘
 # (TPS62130과 같은 이유). 값삭제 사본(입력 전압)만 만듦
-NO_CHANGE = {"TPS560200"}
+NO_CHANGE = {"TPS560200", "TLV62569"}   # TLV62569: 바꿀 값이 MHz 표의 주파수 하나뿐(SKIP)
 MIN_DIFF, NEAR, COL_NEAR = 0.12, 20, 6
 
 # 원본 부품 → (문서, [(부품 번호 줄기, 가상 줄기 틀)]). {k}에 사본 번호가 들어감
@@ -76,7 +77,14 @@ NAMES2 = {
     "TPS561208": [("TPS56120", "HBB7{k}120")],   # TPS56120x 문서: TPS561201·TPS561208
     "TPS560200": [("TPS560200", "HBB8{k}200")],
 }
-NAMES = {**NAMES, **NAMES2}
+# 세 번째 홀드아웃(holdout3) 원본 4개: 씨앗 3000번대, 기존 사본·문항이 그대로
+NAMES3 = {
+    "TPS7A91": [("TPS7A91", "HB7G{k}1")],
+    "LP5912": [("LP5912", "HL6{k}12")],          # HL5{k}12는 k=9에서 원래 번호(5912)가 드러남
+    "TLV62569": [("TLV62569", "HBT6{k}569")],     # 같은 문서의 TLV62569P → HBT6{k}569P
+    "TPS54302": [("TPS54302", "HBB4{k}302")],
+}
+NAMES = {**NAMES, **NAMES2, **NAMES3}
 
 
 def decimals(v):
@@ -154,6 +162,9 @@ def table_hits(page, key, rows):
     for wc in want:   # 정답 행마다 맞는 줄이 있는지 (같은 값의 행이 여럿이면 줄도 여럿 있어야 함은 따지지 않음)
         found += any(line_cols(tagged_lines(page)[i]) == wc for i, _ in hits)
     return hits, found
+
+
+FOOTNOTE = re.compile(r"^(\d+(?:\.\d+)?)\(\d+\)$")   # 각주 표시가 붙은 칸 '71.2(3)'(LP5912 열 정보 표)
 
 
 def thermal_hits(page, key, vals):
@@ -364,6 +375,12 @@ def check(dst_pdf, names, old_gold, gold, maps):
                 for _, ws in thermal_hits(doc[p - 1], key, left_old):
                     for w, _ in ws:
                         problems.append(f"{key} p{p}: 열 정보 표에 원래 값 {w[4]}")
+                lines = tagged_lines(doc[p - 1])   # 각주 표시가 붙은 칸('71.2(3)')은 thermal_hits가 못 읽어서 따로 봄
+                for i in anchors(lines, CHANGE[key]["line"]):
+                    for w, _ in lines[i]:
+                        f = FOOTNOTE.match(w[4])
+                        if f and num(f.group(1)) in left_old:
+                            problems.append(f"{key} p{p}: 열 정보 표에 원래 값(각주 칸) {w[4]}")
         for pn in range(len(doc)):
             for w, _ in text_hits(doc[pn], key, left_old):
                 problems.append(f"{key} p{pn + 1}: 본문에 원래 값 {w[4]}")
@@ -423,6 +440,11 @@ DELETE = {
     "TLV702": ("rtheta_ja", [249.2]),      # DBV
     "TPS561208": ("vin", [4.5, 17]),
     "TPS560200": ("vin", [4.5, 17]),
+    # 세 번째 홀드아웃: 같은 규칙
+    "TPS7A91": ("rtheta_ja", [62.5]),      # DSK (유일한 패키지)
+    "LP5912": ("vin", [1.6, 6.5]),         # 열저항은 각주 표시 칸이라 못 지움(SKIP) → 입력 전압 범위
+    "TLV62569": ("vin", [2.5, 5.5]),
+    "TPS54302": ("vin", [4.5, 28]),
 }
 # 두 번째 값삭제 사본(k=6, 8이면 LP2985 → HL2985로 원래 번호가 드러남): 첫 사본과 다른 파라미터를 지워 판정 불가 문항의 종류를 늘림. "all" = 그 파라미터 값 전부.
 # LDO는 드롭아웃 표 전체(드롭아웃이 없으면 판정 불가). 벅은 TPS54331만: 나머지는 지울 수 있는 값(fsw·ton_min·dmax)이
@@ -432,12 +454,14 @@ DELETE2 = {
     "TPS736": ("vdo", "all"), "TPS7A16": ("vdo", "all"), "LP2985": ("vdo", "all"),
     "TPS54331": ("vin", "all"),
     "TPS7A02": ("vdo", "all"), "TLV702": ("vdo", "all"),   # 새 홀드아웃 LDO. 벅 둘은 지워도 판정 불가가 안 됨(ton_min·fsw max 없음)
+    "TPS7A91": ("vdo", "all"), "LP5912": ("vdo", "all"),   # 세 번째 홀드아웃 LDO. 벅 둘은 같은 이유로 없음
 }
 
 
 def main():
     specs, report = {}, {}
-    for srcs, base in (([s for s in NAMES if s not in NAMES2], 1000), (list(NAMES2), 2000)):   # 새 홀드아웃은 맨 뒤
+    for srcs, base in (([s for s in NAMES if s not in NAMES2 and s not in NAMES3], 1000), (list(NAMES2), 2000),
+                       (list(NAMES3), 3000)):   # 새 홀드아웃은 맨 뒤, 세 번째는 그 뒤
         for i, src in enumerate(srcs):
             for k in (() if src in NO_CHANGE else (2, 3)):
                 name, spec, rep = virtual_part(src, k, seed=base + 10 * i + k)

@@ -11,6 +11,7 @@ internal.judge_internal(정답 규칙)로 사내 판정을 계산한다. 문항 
   - 부품·패키지당 최대 2문항, 부품당 최대 4문항, 제품군당 최대 13문항(의료 제외), 같은 조건은 한 번만, 값삭제 사본은 쓰지 않음
   - 홀드아웃: 묶음마다 25%
   - 새 홀드아웃(holdout2): 새 원본 4개(parts.HOLDOUT2)로 10문항(QUOTA2)을 따로 뽑아 뒤에 붙임. 기존 42문항은 그대로
+  - 세 번째 홀드아웃(holdout3): 같은 방식으로 parts.HOLDOUT3에서 10문항(같은 구성, 씨앗 따로)을 그 뒤에 붙임. 앞 52문항은 그대로
 사용: python make_internal_questions.py  →  data/internal_questions.json
 """
 import json
@@ -23,8 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "docs" / "사전테스트" / "판정파일럿"))
 from internal import choose_rules, gold_rules, judge_internal, margins  # noqa: E402
 from judge import judge  # noqa: E402
-from make_questions import EDGE, load_parts, make, packages, text  # noqa: E402
-from parts import HOLDOUT2  # noqa: E402
+from make_questions import EDGE, holdout_wave, load_parts, make, packages, text  # noqa: E402
 
 STD = json.loads((ROOT / "data" / "standard" / "standard_gold.json").read_text(encoding="utf-8"))
 OUT = ROOT / "data" / "internal_questions.json"
@@ -44,10 +44,11 @@ def values(rev, line):
 
 
 def pool(seed, new=False):
-    """후보 [(부품, 패키지, 패키지 이름, 조건, 데이터시트 답, 제품군)]. new: 새 홀드아웃 원본(HOLDOUT2)의 부품만"""
+    """후보 [(부품, 패키지, 패키지 이름, 조건, 데이터시트 답, 제품군)]. new: 그 새 홀드아웃(2·3)의 원본 부품만(False = 처음 부품)"""
+    wave = 2 if new is True else (new or 0)
     out = []
     for name, part in load_parts().items():
-        if part["deleted"] or (part["origin"] in HOLDOUT2) != new:
+        if part["deleted"] or holdout_wave(part["origin"]) != wave:
             continue
         rng = random.Random(f"{seed}:사내:{name}")
         for pkg, pkg_name in packages(name, part):
@@ -128,6 +129,13 @@ def main(seed=11):
     for q in new:
         q["split"] = "holdout2"
     taken += new
+    # 세 번째 홀드아웃: 같은 구성, 씨앗 따로. 모두 holdout3
+    cands3 = pool(seed + 200, new=3)
+    random.Random(seed + 200).shuffle(cands3)
+    new3 = pick_questions(cands3, QUOTA2, OLD_FLIP2, len(taken) + 1)
+    for q in new3:
+        q["split"] = "holdout3"
+    taken += new3
     OUT.write_text(json.dumps(taken, ensure_ascii=False, indent=1), encoding="utf-8")
     return taken
 

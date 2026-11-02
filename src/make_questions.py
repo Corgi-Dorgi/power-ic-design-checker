@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "docs" / "사전테스트" / "판정파일럿"))
 from judge import as_rows, judge, num, pick, pkg_aliases, rows  # noqa: E402
-from parts import ALL_SPEC as SPEC, BUCK_PKG, HOLDOUT2  # noqa: E402
+from parts import ALL_SPEC as SPEC, BUCK_PKG, HOLDOUT2, HOLDOUT3  # noqa: E402
 
 SYN = ROOT / "data" / "synthetic"
 OUT = ROOT / "data" / "questions.json"
@@ -35,17 +35,22 @@ VOUTS = [0.8, 1.0, 1.05, 1.2, 1.5, 1.8, 2.5, 2.8, 3.0, 3.3, 5.0, 12.0, 15.0]
 
 def load_parts():
     """{부품: {"doc", "type", "kind", "origin", "rows", "deleted"}} — 공개 원본 + 가상 부품.
-    새 홀드아웃(HOLDOUT2) 원본과 그 가상 사본은 맨 뒤: 기존 문항의 번호(Q001~)와 순서가 그대로"""
+    새 홀드아웃(HOLDOUT2) 원본과 그 가상 사본은 맨 뒤, 세 번째(HOLDOUT3)는 그 뒤: 기존 문항의 번호(Q001~)와 순서가 그대로"""
     virt = json.loads((SYN / "virtual_specs.json").read_text(encoding="utf-8"))
     parts = {}
-    for new in (False, True):
+    for wave in (0, 2, 3):
         for p, s in SPEC.items():
-            if (p in HOLDOUT2) == new:
+            if holdout_wave(p) == wave:
                 parts[p] = {**s, "kind": "공개 원본", "origin": p, "deleted": {}}
         for p, s in virt.items():
-            if (s["origin"] in HOLDOUT2) == new:
+            if holdout_wave(s["origin"]) == wave:
                 parts[p] = {**s, "kind": "가상 " + s["kind"]}
     return parts
+
+
+def holdout_wave(origin):
+    """원본 부품이 속한 새 홀드아웃: 2(holdout2), 3(holdout3), 0(처음 부품)"""
+    return 2 if origin in HOLDOUT2 else 3 if origin in HOLDOUT3 else 0
 
 
 def packages(name, part):
@@ -207,8 +212,8 @@ def split(qs, rng, prev=None):
     prev = prev or {}
     groups = {}
     for q in qs:
-        if q["origin"] in HOLDOUT2:   # 새 홀드아웃 부품의 문항은 모두 holdout2 (개발에 쓰지 않음)
-            q["split"] = "holdout2"
+        if holdout_wave(q["origin"]):   # 새 홀드아웃 부품의 문항은 모두 holdout2·holdout3 (개발에 쓰지 않음)
+            q["split"] = f"holdout{holdout_wave(q['origin'])}"
         elif qkey(q) in prev:
             q["split"] = prev[qkey(q)]
         else:

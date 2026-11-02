@@ -115,8 +115,37 @@ HOLDOUT2 = {
         "ton_min": [], "fsw": [R(1, typ=600)], "dmax": []}},                 # 5쪽 'On time 130~200 ns'는 VIN 12 V의 동작값, 최소 사양 아님
 }
 
-ALL_SPEC = {**SPEC, **NEW, **HOLDOUT2}
+# 세 번째 홀드아웃(holdout3) 원본 4개: 코드 동결(freeze-v3-code) 뒤에 docs/세번째홀드아웃_계획.md 3-D 규칙으로 고름.
+# 문항은 모두 split "holdout3". 선정·제외 기록은 계획 문서에 있음
+HOLDOUT3 = {
+    "TPS7A91": {"doc": "tps7a91", "type": "LDO", "rows": {
+        "package_names": [R(1, code="DSK", name="SON")],
+        "vin": [R(4, min=1.4, max=6.5)], "vout": [R(4, min=0.8, max=5.2)],
+        "iout": [R(4, max=1, source="roc")], "ta": [], "tj": [R(4, max=125)],
+        "rtheta_ja": [R(4, packages=["DSK"], board="JEDEC", typ=62.5)],
+        "vdo": [R(5, iout_A=1.0, max=200)]}},                               # 출력 전압 구간·온도 분할 없음
+    "LP5912": {"doc": "lp5912", "type": "LDO", "rows": {
+        "package_names": [R(4, code="DRV", name="WSON")],                    # 1쪽은 'WSON (6)'만, 코드는 4쪽 열 정보 표
+        "vin": [R(4, min=1.6, max=6.5)], "vout": [R(4, min=0.8, max=5.5)],
+        "iout": [R(4, max=0.5, source="roc")], "ta": [], "tj": [R(4, max=125)],
+        "rtheta_ja": [R(4, packages=["DRV"], board="JEDEC", typ=71.2)],
+        # 각주 8: 출력 1.6 V 미만에서는 드롭아웃이 정의되지 않음 → 그 구간 행 없음
+        "vdo": [R(5, iout_A=0.5, vout_min=1.6, vout_max=3.3, typ=170, max=250),
+                R(5, iout_A=0.5, vout_min=3.3, vout_max=5.5, typ=95, max=180)]}},
+    "TLV62569": {"doc": "tlv62569", "type": "벅", "rows": {
+        "vin": [R(4, min=2.5, max=5.5)], "vout": [R(4, min=0.6)],           # 출력 최대는 'VIN'(숫자 아님)
+        "iout": [R(4, max=2, source="roc")], "ta": [],
+        "ton_min": [], "fsw": [R(5, typ=1500)], "dmax": []}},               # 5쪽 fsw는 '1.5 MHz' typ만, 최소 on-time 사양 없음
+    "TPS54302": {"doc": "tps54302", "type": "벅", "rows": {
+        "vin": [R(4, min=4.5, max=28)], "vout": [],                          # 4쪽 'VO Output voltage'는 BOOT-SW 핀 전압, 출력 범위 아님
+        "iout": [R(1, max=3, source="features")], "ta": [],
+        "ton_min": [R(5, typ=110)],                                          # max 없음 → on-time 판정은 건너뜀
+        "fsw": [R(5, min=290, typ=400, max=510)], "dmax": []}},
+}
+
+ALL_SPEC = {**SPEC, **NEW, **HOLDOUT2, **HOLDOUT3}
 # 벅은 정답 행 목록에 패키지 표가 없음 → 부품별 (코드, 이름)
 BUCK_PKG = {"TPS54331": [("D", "SOIC-8")], "TPS562200": [("DDC", "SOT-23-6")], "TPS54202": [("DDC", "SOT-23-6")],
             "LMR33630": [("DDA", "HSOIC-8"), ("RNX", "VQFN-12")], "TPS62130": [("RGT", "VQFN-16")],
-            "TPS561208": [("DDC", "SOT-23-6")], "TPS560200": [("DBV", "SOT-23-5")]}
+            "TPS561208": [("DDC", "SOT-23-6")], "TPS560200": [("DBV", "SOT-23-5")],
+            "TLV62569": [("DBV", "SOT-23-5"), ("DRL", "SOT-563")], "TPS54302": [("DDC", "SOT-23-6")]}   # TLV62569 DDC는 P 버전만
