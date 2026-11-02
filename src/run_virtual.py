@@ -36,6 +36,10 @@
   unit      + 드롭아웃 행의 unit이 전압이 아니면 버림(tables.drop_nonvolt_dropout, 코드만. HL5967 150 µs)
   hdr       + 드롭아웃 typ·max가 드롭아웃 표 행 안의 표 칸 값이 아니면 버림(tables.drop_outside_dropout_table, 코드만.
             vtg를 좁힌 것: 지운 표 자리에 다른 표 칸 숫자를 지어냄)
+  cel       + vin·vout·ton_min·fsw·dmax 값이 하나라도 표 칸 값이 아니면 버림, 1쪽 행은 둠(tables.drop_untagged_spec, 코드만.
+            tmp·vtg를 넓힌 것: 설계 예시 '2.5 V to 3.3 V'를 입력 전압으로. docs/세번째홀드아웃_계획.md 1절)
+  nam       + ton_min·fsw·dmax 값이 그 파라미터 이름 행 밖이면 버림, 1쪽 행은 둠(tables.drop_outside_name_row, 코드만.
+            hdr을 넓힌 것: 최소 off-time·동작 on-time을 최소 on-time으로)
 --rows: 판정 없이 행 지표만. 문항이 있는 부품·패키지가 아니라 문항을 만들 수 있는 모든 부품·패키지
         (make_questions.packages)에서 파라미터별 행 재현율·정밀도, 그리고 앞 구성 대비 버린 행 중 정답 행·틀린 행 수
 --k3: 검색어당 쪽 수를 3으로 고정(k4 재검토용, 결과 파일에 _k3)
@@ -72,7 +76,7 @@ from internal import choose_rules, gold_rules, judge_internal  # noqa: E402
 from prompts import EXTRACT, EXTRACT_STD, EXTRACT_VU, EXTRACT_VU2, PKG_NOTE, TAG_NOTE, VDO_NOTE  # noqa: E402
 from retrieval import Retriever  # noqa: E402
 from row_match import score  # noqa: E402
-from tables import (annotate_page, nest_vu2, drop_abs_only, drop_current_limit, drop_nonvolt_dropout, drop_outside_dropout_table, drop_untagged_dropout, fix_scale, flatten_vu, vu_schema, drop_untagged_temps, fix_boards, fix_columns, fix_milli, fix_packages, fix_row_packages, fix_sections, ground_dropout_current, ground_values,  # noqa: E402
+from tables import (annotate_page, nest_vu2, drop_abs_only, drop_current_limit, drop_nonvolt_dropout, drop_outside_dropout_table, drop_outside_name_row, drop_untagged_dropout, drop_untagged_spec, fix_scale, flatten_vu, vu_schema, drop_untagged_temps, fix_boards, fix_columns, fix_milli, fix_packages, fix_row_packages, fix_sections, ground_dropout_current, ground_values,  # noqa: E402
                     has_spec_table)  # noqa: E402
 
 from leakage import mixing  # noqa: E402
@@ -87,7 +91,7 @@ SCOPES = ARG("--scope", ["doc"])
 # 반복 측정: --rep N이면 캐시 열쇠에 회차를 넣어 새로 호출(기록은 남아 다시 채점 가능), --temp는 샘플링 온도(기본 0)
 REP, TEMP = int(ARG("--rep", ["0"])[0]), float(ARG("--temp", ["0"])[0])
 ORDER = ["base", "k3", "grp", "pkg", "sec", "gnd", "prow", "mv", "ma", "dmv", "brd", "k4", "tmp", "vio", "lim", "vtg", "abs", "vu", "vu2", "vdo",
-         "unit", "hdr"]
+         "unit", "hdr", "cel", "nam"]
 SIDE = {"vu", "vu2", "vdo"}   # 채택하지 않은 갈래: 뒤 단계(unit 이후)에는 들어가지 않음
 K3 = "--k3" in sys.argv
 OUT = ROOT / "out" / "virtual_run"
@@ -118,7 +122,11 @@ emb_tokens = 0
 PARTS = load_parts()
 # 홀드아웃은 동결 태그에서 --split holdout --open-holdout 둘 다 줄 때만(실수로 열지 않게). 결과 파일에 _holdout이 붙음
 SPLIT = ARG("--split", ["dev"])[0]
-if SPLIT != "dev" and "--open-holdout" not in sys.argv:   # holdout(사용함), holdout2(새 부품)
+# --ref: 이미 쓴 holdout2를 개발 참고로 다시 채점(세 번째 홀드아웃 계획 3-B). 결과 파일에 _참고가 붙어 공식 결과를 덮지 않음
+REF = "--ref" in sys.argv
+if REF and (SPLIT != "holdout2" or "--blind" in sys.argv):
+    sys.exit("--ref는 --split holdout2에만, 빈손 없이 씀(빈손 결과 파일 이름에는 _참고가 붙지 않음)")
+if SPLIT != "dev" and "--open-holdout" not in sys.argv and not REF:   # holdout(사용함), holdout2(사용함, 개발 참고), holdout3
     sys.exit("홀드아웃은 --open-holdout을 함께 줘야 함 (동결 뒤 한 번만)")
 QS = [q for q in json.loads((ROOT / "data" / "questions.json").read_text(encoding="utf-8")) if q["split"] == SPLIT]
 INTERNAL = "--internal" in sys.argv
@@ -286,6 +294,12 @@ def extract(cfg, part, tops):
         if on(cfg, "hdr"):
             s, g = drop_outside_dropout_table(s, ctx)
             f += g
+        if on(cfg, "cel"):
+            s, g = drop_untagged_spec(s, ctx)
+            f += g
+        if on(cfg, "nam"):
+            s, g = drop_outside_name_row(s, ctx)
+            f += g
         fixes += f
         for k in params:   # 검색어별로 뽑은 행을 합침(같은 파라미터를 두 검색어가 뽑으면 둘 다 둠)
             spec.setdefault(k, [])
@@ -315,7 +329,9 @@ pairs = sorted({(q["part"], q["pkg"]) for q in QS + IQS})
 qs_pairs = {(q["part"], q["pkg"]) for q in QS}   # 행 재현율·혼입률은 판정 문항의 부품·패키지만
 ROWS = "--rows" in sys.argv
 if ROWS:   # 개발 지표(계획 2-B): 문항이 건드리는 행만이 아니라 문항을 만들 수 있는 모든 부품·패키지의 행
-    pairs = sorted({(name, code) for name, p in PARTS.items() if p["origin"] not in HOLDOUT2 for code, _ in packages(name, p)})
+    # --with-h2: holdout2 부품(이제 개발 데이터)도 넣음(세 번째 홀드아웃 계획 3-B). 파일 이름에 _h2가 붙음
+    pairs = sorted({(name, code) for name, p in PARTS.items() if "--with-h2" in sys.argv or p["origin"] not in HOLDOUT2
+                    for code, _ in packages(name, p)})
 
 # ── 검색만 채점 ─────────────────────────────────────
 if "--retr-only" in sys.argv:
@@ -422,7 +438,7 @@ def vdo_values(gold, got):
 
 def row_report():
     """구성별 파라미터 행 재현율·정밀도(종류별), vdo 값 단위 재현율·정밀도, 앞 구성 대비 버린 행(정답 행 / 틀린 행)"""
-    tag = f"_{LLM_NAME}-{EMB_NAME}" + ("_k3" if K3 else "")
+    tag = f"_{LLM_NAME}-{EMB_NAME}" + ("_k3" if K3 else "") + ("_h2" if "--with-h2" in sys.argv else "")
     out = []
     for cfg in CFGS:
         for kind in ("공개 원본", "가상 값변경", "가상 값삭제", "전체"):
@@ -452,10 +468,10 @@ def row_report():
         if r["파라미터"] == "합계":
             v = next(x for x in out if (x["구성"], x["종류"], x["파라미터"]) == (r["구성"], r["종류"], "vdo 값"))
             print(f"{r['구성']:6s} {r['종류']:8s} {r['재현율']!s:>12s} / {r['정밀도']!s:<10s} {v['재현율']!s:>8s} / {v['정밀도']!s:<8s} {v['틀린행']:>8d}")
-    # 버린 행: 앞 구성(CFGS 순서)에 있고 이번 구성에 없는 행. 행을 버리기만 하는 단계(unit·hdr)에만 뜻이 있음
+    # 버린 행: 앞 구성(CFGS 순서)에 있고 이번 구성에 없는 행. 행을 버리기만 하는 단계(unit·hdr·cel·nam)에만 뜻이 있음
     # (prow → abs처럼 검색 쪽 수가 다른 구성 사이는 추출 자체가 달라 세지 않음). vdo는 값 단위로 정답 행인지 봄
     for a, b in zip(CFGS, CFGS[1:]):
-        if b not in ("unit", "hdr"):
+        if b not in ("unit", "hdr", "cel", "nam"):
             continue
         good = bad = 0
         for part, pkg in pairs:
@@ -501,6 +517,7 @@ for (cfg, scope) in [(c, s) for c in CFGS for s in SCOPES]:
 TAG = "" if (LLM_NAME, EMB_NAME) == ("mini", "oa") else f"_{LLM_NAME}-{EMB_NAME}"   # 개발용 대역 결과를 덮지 않음
 TAG += f"_r{REP}" + (f"_t{TEMP:g}" if TEMP else "") if REP else ""
 TAG += "" if SPLIT == "dev" else f"_{SPLIT}"
+TAG += "_참고" if REF else ""
 with open(OUT / f"결과{TAG}.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()

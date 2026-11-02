@@ -184,8 +184,29 @@ def test_dropout_gold_in_block():
     assert n > 200
 
 
+def test_spec_gold_in_cells_and_rows():
+    """모든 부품의 정답 vin·vout·ton_min·fsw·dmax 행이 세 번째 홀드아웃 계획의 검사 2개(cel: tables.drop_untagged_spec,
+    nam: tables.drop_outside_name_row)를 통과하는지. 검사가 실제 사양 표 형식을 빠뜨리지 않았는지 정답으로 확인"""
+    import pymupdf
+    from tables import annotate_page, drop_outside_name_row, drop_untagged_spec
+    n = 0
+    for name, p in load_parts().items():
+        doc = pymupdf.open(ROOT / "data" / ("raw" if p["kind"] == "공개 원본" else "synthetic") / f"{p['doc']}.pdf")
+        for key in ("vin", "vout", "ton_min", "fsw", "dmax"):
+            rs = as_rows(p["rows"].get(key))
+            for pg in sorted({r["page"] for r in rs}):
+                sub = [r for r in rs if r["page"] == pg]
+                ctx = f"[{name} datasheet, page {pg}]\n" + annotate_page(doc[pg - 1], packages=True)
+                for check in (drop_untagged_spec, drop_outside_name_row):
+                    fixed, log = check({key: sub}, ctx)
+                    assert log == [], (check.__name__, name, pg, log)
+                n += len(sub)
+    assert n > 150
+
+
 if __name__ == "__main__":
     for f in [test_pdf_checks_pass, test_values_changed_consistently, test_order_kept, test_deleted_copies,
-              test_questions, test_leakage, test_internal_questions, test_holdout2_separate, test_public_gold_on_page, test_dropout_gold_in_block]:
+              test_questions, test_leakage, test_internal_questions, test_holdout2_separate, test_public_gold_on_page, test_dropout_gold_in_block,
+              test_spec_gold_in_cells_and_rows]:
         f()
     print("모든 테스트 통과")

@@ -521,6 +521,104 @@ def drop_outside_dropout_table(spec, tagged_text):
     return {**spec, "vdo": fixed}, log
 
 
+# 세 번째 홀드아웃 계획(docs/세번째홀드아웃_계획.md) 1절의 검사 2개. 원인 C1(설계 예시·다른 파라미터 칸의 값)을 막음
+CELL_KEYS = ("vin", "vout", "ton_min", "fsw", "dmax")
+
+
+def _page1(r):
+    try:
+        return int(r.get("page")) == 1
+    except (TypeError, ValueError):
+        return False
+
+
+def _seen_scaled(v, seen):
+    """표 칸 값과 같은지. 단위를 바꿔 적은 값(1.4 MHz → 1400 kHz)도 같다고 봄(ground_values의 SCALES와 같은 규칙).
+    3-A 정답 행 시험에서 LMR33630 계열 fsw(MHz 표)가 걸려 넣음"""
+    return any(round(v / s, 6) in seen for s in SCALES)
+
+
+def drop_untagged_spec(spec, tagged_text):
+    """cel: vin·vout·ton_min·fsw·dmax 행의 min/typ/max가 하나라도 근거의 표 칸 값(열 표시 숫자)이 아니면 버림.
+    1쪽(Features) 행은 둠(judge.POLICY의 대체 경로이고 1쪽 특징 줄에는 열 표시가 없음). 반환: (고친 사양, 고친 내역)
+    사양 값은 MIN/TYP/MAX 열이 있는 사양 표에 있음. 설계 예시 표('Input voltage 2.5 V to 3.3 V')와 본문 숫자에는 그 열이 없음.
+    drop_untagged(tmp·vtg)를 다른 파라미터로 넓힌 것. 차이: 값이 하나라도 표 칸에 없으면 버림"""
+    seen = {round(num(m.group(1)), 6) for m in TAGGED.finditer(tagged_text) if num(m.group(1)) is not None}
+    fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
+    for key in CELL_KEYS:
+        rs = as_rows(fixed.get(key))
+        if not rs:
+            continue
+        out = []
+        for r in rs:
+            vals = [num(r.get(c)) for c in ("min", "typ", "max") if num(r.get(c)) is not None]
+            miss = [v for v in vals if not _seen_scaled(v, seen)]
+            if miss and not _page1(r):
+                log.append(f"{key} {vals}: 표 칸에 없는 값 {miss} → 버림")
+                continue
+            out.append(r)
+        fixed[key] = out
+    return fixed, log
+
+
+# 파라미터 이름 줄과 그 행의 단위. 이름 정의: 최소 on-time은 '최소' + 'on-time'(최소 off-time, 특정 입력의 동작 on-time은 다른 양)
+NAME_UNITS = {"ton_min": {"ns", "µs", "μs", "us"}, "fsw": {"kHz", "MHz", "Hz"}, "dmax": {"%"}}
+
+
+def _name_line(key, line):
+    low = line.lower()
+    if key == "ton_min":
+        return "min" in low and ("on time" in low or "on-time" in low) and "off" not in low
+    if key == "fsw":
+        return "switching frequency" in low or "oscillator frequency" in low
+    return "duty" in low
+
+
+def _unit_family(key, u):
+    if u is None:
+        return True
+    return u.startswith("%") if key == "dmax" else u in NAME_UNITS[key]
+
+
+def name_block_values(key, tagged_text):
+    """파라미터 이름 줄이 속한 표 행의 열 표시 숫자들. 행 범위 규칙은 dropout_block_values와 같음:
+    이름 줄에서 위아래로, 그 파라미터의 단위가 아닌 단위로 끝나는 줄(다른 파라미터 행)이나 쪽 머리말이 나오기 전까지"""
+    lines = tagged_text.splitlines()
+    stop = [bool(PAGE_HEAD.search(l)) or not _unit_family(key, _trailing_unit(l)) for l in lines]
+    keep = set()
+    for i, l in enumerate(lines):
+        if not (_name_line(key, l) and _unit_family(key, _trailing_unit(l))):
+            continue
+        keep.add(i)
+        for step in (-1, 1):
+            j = i + step
+            while 0 <= j < len(lines) and not stop[j]:
+                keep.add(j)
+                j += step
+    return {round(num(m.group(1)), 6) for i in keep for m in TAGGED.finditer(lines[i]) if num(m.group(1)) is not None}
+
+
+def drop_outside_name_row(spec, tagged_text):
+    """nam: ton_min·fsw·dmax 행의 값이 하나라도 그 파라미터 이름 줄이 속한 표 행(name_block_values) 밖이면 버림.
+    1쪽(Features) 행은 둠. 반환: (고친 사양, 고친 내역). drop_outside_dropout_table(hdr)을 벅 파라미터로 넓힌 것"""
+    fixed, log = dict(spec) if isinstance(spec, dict) else {}, []
+    for key in NAME_UNITS:
+        rs = as_rows(fixed.get(key))
+        if not rs:
+            continue
+        seen = name_block_values(key, tagged_text)
+        out = []
+        for r in rs:
+            vals = [num(r.get(c)) for c in ("min", "typ", "max") if num(r.get(c)) is not None]
+            miss = [v for v in vals if not _seen_scaled(v, seen)]
+            if miss and not _page1(r):
+                log.append(f"{key} {vals}: '{key}' 이름 행에 없는 값 {miss} → 버림")
+                continue
+            out.append(r)
+        fixed[key] = out
+    return fixed, log
+
+
 def _cond_patterns(r):
     """행의 조건을 근거 줄에서 찾을 정규식: 출력 전압 구간 끝값(0.6V, 2.5 V)과 패키지 이름"""
     pats = []
