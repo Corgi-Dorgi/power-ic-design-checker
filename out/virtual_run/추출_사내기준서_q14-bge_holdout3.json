@@ -1,0 +1,296 @@
+[
+ {
+  "line": "가전",
+  "쪽": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "rules": [
+   {
+    "scope": "공통",
+    "item": "vin_use",
+    "value": 90,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "iout_use",
+    "value": 80,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "tj_max",
+    "value": 105,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "vdo_margin",
+    "value": 100,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "ton_ratio",
+    "value": 1.2,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "차량 전장",
+    "item": "vin_use",
+    "value": 80,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "iout_use",
+    "value": 70,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "tj_max",
+    "value": 95,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "vdo_margin",
+    "value": 150,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "ton_ratio",
+    "value": 1.5,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "산업용",
+    "item": "iout_use",
+    "value": 75,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "산업용",
+    "item": "tj_max",
+    "value": 100,
+    "rev": "C",
+    "page": 4
+   }
+  ],
+  "excluded": [
+   "의료"
+  ]
+ },
+ {
+  "line": "산업용",
+  "쪽": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "rules": [
+   {
+    "scope": "공통",
+    "item": "vin_use",
+    "value": 90,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "iout_use",
+    "value": 80,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "tj_max",
+    "value": 105,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "vdo_margin",
+    "value": 100,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "ton_ratio",
+    "value": 1.2,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "차량 전장",
+    "item": "vin_use",
+    "value": 80,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "iout_use",
+    "value": 70,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "tj_max",
+    "value": 95,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "vdo_margin",
+    "value": 150,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "ton_ratio",
+    "value": 1.5,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "산업용",
+    "item": "iout_use",
+    "value": 75,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "산업용",
+    "item": "tj_max",
+    "value": 100,
+    "rev": "C",
+    "page": 4
+   }
+  ],
+  "excluded": [
+   "의료"
+  ]
+ },
+ {
+  "line": "의료",
+  "쪽": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "rules": [
+   {
+    "scope": "공통",
+    "item": "vin_use",
+    "value": 90,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "iout_use",
+    "value": 80,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "tj_max",
+    "value": 105,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "vdo_margin",
+    "value": 100,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "공통",
+    "item": "ton_ratio",
+    "value": 1.2,
+    "rev": "C",
+    "page": 3
+   },
+   {
+    "scope": "차량 전장",
+    "item": "vin_use",
+    "value": 80,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "iout_use",
+    "value": 70,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "tj_max",
+    "value": 95,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "vdo_margin",
+    "value": 150,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "차량 전장",
+    "item": "ton_ratio",
+    "value": 1.5,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "산업용",
+    "item": "iout_use",
+    "value": 75,
+    "rev": "C",
+    "page": 4
+   },
+   {
+    "scope": "산업용",
+    "item": "tj_max",
+    "value": 100,
+    "rev": "C",
+    "page": 4
+   }
+  ],
+  "excluded": [
+   "의료"
+  ]
+ }
+]

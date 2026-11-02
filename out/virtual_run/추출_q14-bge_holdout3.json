@@ -1,0 +1,5786 @@
+[
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HB7G21",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g21",
+    4
+   ],
+   [
+    "hb7g21",
+    5
+   ],
+   [
+    "hb7g21",
+    15
+   ],
+   [
+    "hb7g21",
+    18
+   ],
+   [
+    "hb7g21",
+    19
+   ],
+   [
+    "hb7g21",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1400,
+     "max": 6500,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 800,
+     "max": 5200,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 1000,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON 10 PINS"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 49.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": 139,
+     "max": 139,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "ta: 값이 남지 않은 행 버림",
+   "rtheta_ja 49.2: 패키지 DSK → ['DSK']",
+   "vdo 139.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HB7G31",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g31",
+    4
+   ],
+   [
+    "hb7g31",
+    5
+   ],
+   [
+    "hb7g31",
+    15
+   ],
+   [
+    "hb7g31",
+    18
+   ],
+   [
+    "hb7g31",
+    19
+   ],
+   [
+    "hb7g31",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1400,
+     "max": 6500,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 800,
+     "max": 5200,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "iout": [
+    {
+     "max": 1000,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON 10 PINS"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 72.5
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": 255,
+     "max": 255,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "ta: 값이 남지 않은 행 버림",
+   "rtheta_ja 72.5: 패키지 DSK → ['DSK']",
+   "vdo 255.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HB7G61",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g61",
+    4
+   ],
+   [
+    "hb7g61",
+    5
+   ],
+   [
+    "hb7g61",
+    15
+   ],
+   [
+    "hb7g61",
+    19
+   ],
+   [
+    "hb7g61",
+    23
+   ],
+   [
+    "hb7g61",
+    24
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1400,
+     "max": 6500,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1400,
+     "max": 6500,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 800,
+     "max": 5200,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 800,
+     "max": 5200,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 1000,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [
+    {
+     "max": 101,
+     "page": 24
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON 10 PINS"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 71.6
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": -300,
+     "max": null,
+     "page": 5
+    }
+   ]
+  },
+  "바로잡기": [
+   "rtheta_ja 71.6: 패키지 DSK → ['DSK']"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HB7G91",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g91",
+    4
+   ],
+   [
+    "hb7g91",
+    5
+   ],
+   [
+    "hb7g91",
+    15
+   ],
+   [
+    "hb7g91",
+    19
+   ],
+   [
+    "hb7g91",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1400,
+     "max": 6500,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1400,
+     "max": 6500,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 800,
+     "max": 5200,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 800,
+     "max": 5200,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 1000,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "max": 1000,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON 10 PINS"
+    }
+   ],
+   "rtheta_ja": [],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": 237,
+     "max": 237,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "rtheta_ja 59.7: RθJA 줄에 없는 값 → 버림",
+   "vdo 237.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HBB42302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb42302",
+    1
+   ],
+   [
+    "hbb42302",
+    4
+   ],
+   [
+    "hbb42302",
+    5
+   ],
+   [
+    "hbb42302",
+    8
+   ],
+   [
+    "hbb42302",
+    13
+   ],
+   [
+    "hbb42302",
+    17
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 4500,
+     "max": 28000,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 3000,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 280000,
+     "typ": 280000,
+     "max": null,
+     "page": 8
+    },
+    {
+     "min": 203,
+     "typ": 280,
+     "max": 357,
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 86,
+     "source": "nom",
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vout: 값이 남지 않은 행 버림",
+   "fsw max 296000.0: 근거에 없는 값 → 지움",
+   "ton_min 86.0: 단위 None → ns",
+   "fsw 203.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HBB43302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb43302",
+    1
+   ],
+   [
+    "hbb43302",
+    4
+   ],
+   [
+    "hbb43302",
+    5
+   ],
+   [
+    "hbb43302",
+    8
+   ],
+   [
+    "hbb43302",
+    9
+   ],
+   [
+    "hbb43302",
+    13
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 4500,
+     "max": 28000,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 3000,
+     "source": "features"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 500000,
+     "typ": 534000,
+     "max": null
+    },
+    {
+     "min": 387,
+     "typ": 534,
+     "max": 681,
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 133,
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": []
+  },
+  "바로잡기": [
+   "fsw max 562800.0: 근거에 없는 값 → 지움",
+   "ton_min 133.0: 단위 None → ns",
+   "fsw 387.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HBB49302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb49302",
+    1
+   ],
+   [
+    "hbb49302",
+    4
+   ],
+   [
+    "hbb49302",
+    5
+   ],
+   [
+    "hbb49302",
+    6
+   ],
+   [
+    "hbb49302",
+    8
+   ],
+   [
+    "hbb49302",
+    13
+   ],
+   [
+    "hbb49302",
+    17
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 3.8,
+     "max": 4.4,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 3000,
+     "source": "features"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 523000,
+     "typ": 523000,
+     "max": null
+    },
+    {
+     "min": 379,
+     "typ": 523,
+     "max": 667,
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 75,
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 3.8: 단위 None → V",
+   "fsw max 551600.0: 근거에 없는 값 → 지움",
+   "ton_min 75.0: 단위 None → ns",
+   "fsw 379.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HBT69569",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "hbt69569",
+    1
+   ],
+   [
+    "hbt69569",
+    3
+   ],
+   [
+    "hbt69569",
+    4
+   ],
+   [
+    "hbt69569",
+    5
+   ],
+   [
+    "hbt69569",
+    6
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 0.6,
+     "max": 6,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2000,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": null,
+     "typ": 1500,
+     "max": null,
+     "page": 1
+    },
+    {
+     "min": 1500,
+     "typ": null,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 0.6: 단위 None → V",
+   "vout: 값이 남지 않은 행 버림"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HBT69569",
+  "pkg": "DRL",
+  "쪽": [
+   [
+    "hbt69569",
+    1
+   ],
+   [
+    "hbt69569",
+    3
+   ],
+   [
+    "hbt69569",
+    4
+   ],
+   [
+    "hbt69569",
+    5
+   ],
+   [
+    "hbt69569",
+    6
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 0.6,
+     "max": 6,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2000,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": null,
+     "typ": 1500,
+     "max": null,
+     "page": 1
+    },
+    {
+     "min": 1500,
+     "typ": null,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 0.6: 단위 None → V",
+   "vout: 값이 남지 않은 행 버림"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HL6212",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6212",
+    4
+   ],
+   [
+    "hl6212",
+    5
+   ],
+   [
+    "hl6212",
+    6
+   ],
+   [
+    "hl6212",
+    15
+   ],
+   [
+    "hl6212",
+    18
+   ],
+   [
+    "hl6212",
+    22
+   ],
+   [
+    "hl6212",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1600,
+     "max": 6500,
+     "page": 4
+    },
+    {
+     "min": 1600,
+     "max": 6500,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 800,
+     "max": 5500,
+     "page": 4
+    },
+    {
+     "min": 800,
+     "max": 5500,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    },
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    },
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.1,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 142,
+     "max": 209,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 79,
+     "max": 150,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "iout 500.0: 단위 None → mA",
+   "iout 500.0: 단위 None → mA",
+   "ta: 값이 남지 않은 행 버림",
+   "ta: 값이 남지 않은 행 버림",
+   "vdo 142.0: 단위 None → mV",
+   "vdo 79.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HL6312",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6312",
+    4
+   ],
+   [
+    "hl6312",
+    5
+   ],
+   [
+    "hl6312",
+    6
+   ],
+   [
+    "hl6312",
+    15
+   ],
+   [
+    "hl6312",
+    18
+   ],
+   [
+    "hl6312",
+    22
+   ],
+   [
+    "hl6312",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1600,
+     "max": 6500,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1600,
+     "max": 6500,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 800,
+     "max": 5500,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 800,
+     "max": 5500,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.1,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 208,
+     "max": 306,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 116,
+     "max": 220,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "iout 500.0: 단위 None → mA",
+   "ta: 값이 남지 않은 행 버림",
+   "vdo 208.0: 단위 None → mV",
+   "vdo 116.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HL6612",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6612",
+    4
+   ],
+   [
+    "hl6612",
+    5
+   ],
+   [
+    "hl6612",
+    6
+   ],
+   [
+    "hl6612",
+    15
+   ],
+   [
+    "hl6612",
+    18
+   ],
+   [
+    "hl6612",
+    22
+   ],
+   [
+    "hl6612",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1600,
+     "max": 6500,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1600,
+     "max": 6500,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 800,
+     "max": 5500,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 800,
+     "max": 5500,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "tj_max_C": 125,
+     "typ": null,
+     "max": 150
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 125,
+     "typ": null,
+     "max": 150,
+     "unit": "µA"
+    }
+   ]
+  },
+  "바로잡기": [
+   "iout 500.0: 단위 None → mA",
+   "ta: 값이 남지 않은 행 버림",
+   "vdo 150.0: typ → max",
+   "vdo 150.0: 단위 None → µA",
+   "vdo 150.0: typ → max"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "HL6912",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6912",
+    4
+   ],
+   [
+    "hl6912",
+    5
+   ],
+   [
+    "hl6912",
+    6
+   ],
+   [
+    "hl6912",
+    15
+   ],
+   [
+    "hl6912",
+    18
+   ],
+   [
+    "hl6912",
+    22
+   ],
+   [
+    "hl6912",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 0.0,
+     "max": 7,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "JEDEC",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 204,
+     "max": 300,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 114,
+     "max": 216,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vin min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.0",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.8",
+   "vout max 7.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "ta: 값이 남지 않은 행 버림",
+   "vdo 204.0: 단위 None → mV",
+   "vdo 114.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "LP5912",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "lp5912",
+    4
+   ],
+   [
+    "lp5912",
+    5
+   ],
+   [
+    "lp5912",
+    6
+   ],
+   [
+    "lp5912",
+    15
+   ],
+   [
+    "lp5912",
+    18
+   ],
+   [
+    "lp5912",
+    22
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1600,
+     "max": 6500,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1600,
+     "max": 6500,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 800,
+     "max": 5500,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 800,
+     "max": 5500,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.1,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 170,
+     "max": 250,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 95,
+     "max": 180,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "iout 500.0: 단위 None → mA",
+   "ta: 값이 남지 않은 행 버림",
+   "vdo 170.0: 단위 None → mV",
+   "vdo 95.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "TLV62569",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "tlv62569",
+    1
+   ],
+   [
+    "tlv62569",
+    3
+   ],
+   [
+    "tlv62569",
+    4
+   ],
+   [
+    "tlv62569",
+    5
+   ],
+   [
+    "tlv62569",
+    6
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 2.5,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": 5.5,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "iout": [
+    {
+     "max": 2000,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 1500,
+     "typ": 1500,
+     "max": 1500,
+     "page": 5
+    },
+    {
+     "min": 1500,
+     "typ": null,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 2.5: 단위 None → V"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "TLV62569",
+  "pkg": "DRL",
+  "쪽": [
+   [
+    "tlv62569",
+    1
+   ],
+   [
+    "tlv62569",
+    3
+   ],
+   [
+    "tlv62569",
+    4
+   ],
+   [
+    "tlv62569",
+    5
+   ],
+   [
+    "tlv62569",
+    6
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 2.5,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.6,
+     "max": 5.5,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "iout": [
+    {
+     "max": 2000,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 1500,
+     "typ": 1500,
+     "max": 1500,
+     "page": 5
+    },
+    {
+     "min": 1500,
+     "typ": null,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 2.5: 단위 None → V"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "TPS54302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "tps54302",
+    1
+   ],
+   [
+    "tps54302",
+    4
+   ],
+   [
+    "tps54302",
+    5
+   ],
+   [
+    "tps54302",
+    8
+   ],
+   [
+    "tps54302",
+    9
+   ],
+   [
+    "tps54302",
+    13
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 4500,
+     "max": 28000,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 3000,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 400000,
+     "typ": 400000,
+     "max": 400000,
+     "page": 1
+    },
+    {
+     "min": 290,
+     "typ": 400,
+     "max": 510,
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 110,
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vout: 값이 남지 않은 행 버림",
+   "ton_min 110.0: 단위 None → ns",
+   "fsw 290.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "prow",
+  "scope": "doc",
+  "part": "TPS7A91",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "tps7a91",
+    4
+   ],
+   [
+    "tps7a91",
+    5
+   ],
+   [
+    "tps7a91",
+    15
+   ],
+   [
+    "tps7a91",
+    19
+   ],
+   [
+    "tps7a91",
+    23
+   ],
+   [
+    "tps7a91",
+    24
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1400,
+     "max": 6500,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1400,
+     "max": 6500,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 800,
+     "max": 5200,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 800,
+     "max": 5200,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 1000,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "max": 1000,
+     "source": "features",
+     "page": 5
+    }
+   ],
+   "ta": [
+    {
+     "max": 101,
+     "page": 24
+    }
+   ],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON10"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 62.5
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": 200,
+     "max": 200,
+     "page": 5,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "rtheta_ja 62.5: 패키지 DSK → ['DSK']",
+   "vdo 200.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HB7G21",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g21",
+    4
+   ],
+   [
+    "hb7g21",
+    5
+   ],
+   [
+    "hb7g21",
+    15
+   ],
+   [
+    "hb7g21",
+    18
+   ],
+   [
+    "hb7g21",
+    19
+   ],
+   [
+    "hb7g21",
+    23
+   ],
+   [
+    "hb7g21",
+    24
+   ],
+   [
+    "hb7g21",
+    32
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "A"
+    }
+   ],
+   "ta": [],
+   "tj": [],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 49.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": null,
+     "max": 139,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1400.0, 6500.0]: mV → V",
+   "vin [1400.0, 6500.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "iout [1000.0]: mA → A",
+   "vin 1.4: 단위 None → V",
+   "vin 1.4: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "iout 1.0: 단위 None → A",
+   "ta [101000.0]: 표 칸에 없는 값 → 버림",
+   "tj [125000.0]: 표 칸에 없는 값 → 버림",
+   "rtheta_ja 49.2: 패키지 DSK → ['DSK']",
+   "vdo 139.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HB7G31",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g31",
+    4
+   ],
+   [
+    "hb7g31",
+    5
+   ],
+   [
+    "hb7g31",
+    10
+   ],
+   [
+    "hb7g31",
+    15
+   ],
+   [
+    "hb7g31",
+    18
+   ],
+   [
+    "hb7g31",
+    19
+   ],
+   [
+    "hb7g31",
+    23
+   ],
+   [
+    "hb7g31",
+    24
+   ],
+   [
+    "hb7g31",
+    32
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "A"
+    }
+   ],
+   "ta": [],
+   "tj": [],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 72.5
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": 255,
+     "max": 255,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1400.0, 6500.0]: mV → V",
+   "vin [1400.0, 6500.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "iout [1000.0]: mA → A",
+   "vin 1.4: 단위 None → V",
+   "vin 1.4: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "iout 1.0: 단위 None → A",
+   "ta [101000.0]: 표 칸에 없는 값 → 버림",
+   "tj [125000.0]: 표 칸에 없는 값 → 버림",
+   "rtheta_ja 72.5: 패키지 DSK → ['DSK']",
+   "vdo 255.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HB7G61",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g61",
+    4
+   ],
+   [
+    "hb7g61",
+    5
+   ],
+   [
+    "hb7g61",
+    6
+   ],
+   [
+    "hb7g61",
+    10
+   ],
+   [
+    "hb7g61",
+    15
+   ],
+   [
+    "hb7g61",
+    18
+   ],
+   [
+    "hb7g61",
+    19
+   ],
+   [
+    "hb7g61",
+    23
+   ],
+   [
+    "hb7g61",
+    24
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "A"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON 10 PINS"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 71.6
+    }
+   ],
+   "vdo": []
+  },
+  "바로잡기": [
+   "vin [1400.0, 6500.0]: mV → V",
+   "vin [1400.0, 6500.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "iout [1000.0]: mA → A",
+   "vin 1.4: 단위 None → V",
+   "vin 1.4: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "iout 1.0: 단위 None → A",
+   "ta [101.0]: 표 칸에 없는 값 → 버림",
+   "rtheta_ja 71.6: 패키지 DSK → ['DSK']",
+   "vdo 290.0: 단위 None → mV",
+   "vdo [290.0, 290.0]: 드롭아웃 표 행에 없는 값 [290.0, 290.0] → 버림"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HB7G91",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g91",
+    4
+   ],
+   [
+    "hb7g91",
+    5
+   ],
+   [
+    "hb7g91",
+    15
+   ],
+   [
+    "hb7g91",
+    18
+   ],
+   [
+    "hb7g91",
+    19
+   ],
+   [
+    "hb7g91",
+    23
+   ],
+   [
+    "hb7g91",
+    32
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "A"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON"
+    }
+   ],
+   "rtheta_ja": [],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": 237,
+     "max": 237,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1400.0, 6500.0]: mV → V",
+   "vin [1400.0, 6500.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "iout [1000.0]: mA → A",
+   "vin 1.4: 단위 None → V",
+   "vin 1.4: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "iout 1.0: 단위 None → A",
+   "ta: 값이 남지 않은 행 버림",
+   "rtheta_ja 59.7: RθJA 줄에 없는 값 → 버림",
+   "rtheta_ja 30.6: RθJA 줄에 없는 값 → 버림",
+   "rtheta_ja 1.7: RθJA 줄에 없는 값 → 버림",
+   "rtheta_ja 30.7: RθJA 줄에 없는 값 → 버림",
+   "rtheta_ja 7.8: RθJA 줄에 없는 값 → 버림",
+   "vdo 237.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HBB42302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb42302",
+    1
+   ],
+   [
+    "hbb42302",
+    4
+   ],
+   [
+    "hbb42302",
+    5
+   ],
+   [
+    "hbb42302",
+    6
+   ],
+   [
+    "hbb42302",
+    8
+   ],
+   [
+    "hbb42302",
+    9
+   ],
+   [
+    "hbb42302",
+    13
+   ],
+   [
+    "hbb42302",
+    14
+   ],
+   [
+    "hbb42302",
+    17
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 4.5,
+     "max": 28.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 5,
+     "max": 5,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 280,
+     "typ": 280,
+     "max": 280,
+     "source": "features",
+     "page": 8
+    },
+    {
+     "min": 203,
+     "typ": 280,
+     "max": 357,
+     "source": "typ",
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 86,
+     "max": null,
+     "source": "nom",
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": [
+    {
+     "min": null,
+     "typ": 108,
+     "page": 13
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [4500.0, 28000.0]: mV → V",
+   "vin 4.5: 단위 None → V",
+   "ton_min 86.0: 단위 None → ns",
+   "fsw 203.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HBB43302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb43302",
+    1
+   ],
+   [
+    "hbb43302",
+    4
+   ],
+   [
+    "hbb43302",
+    5
+   ],
+   [
+    "hbb43302",
+    6
+   ],
+   [
+    "hbb43302",
+    8
+   ],
+   [
+    "hbb43302",
+    9
+   ],
+   [
+    "hbb43302",
+    10
+   ],
+   [
+    "hbb43302",
+    13
+   ],
+   [
+    "hbb43302",
+    17
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 4.5,
+     "max": 28.0,
+     "source": "roc",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 3.0,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 534,
+     "typ": 534,
+     "max": 534,
+     "page": 1
+    },
+    {
+     "min": 387,
+     "typ": 534,
+     "max": 681,
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 133,
+     "source": "nom",
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin [4500.0, 28000.0]: mV → V",
+   "vin 4.5: 단위 None → V",
+   "iout [3000.0]: mA → A",
+   "vout: 값이 남지 않은 행 버림",
+   "ton_min 133.0: 단위 None → ns",
+   "fsw 387.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HBB49302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb49302",
+    1
+   ],
+   [
+    "hbb49302",
+    4
+   ],
+   [
+    "hbb49302",
+    5
+   ],
+   [
+    "hbb49302",
+    6
+   ],
+   [
+    "hbb49302",
+    8
+   ],
+   [
+    "hbb49302",
+    9
+   ],
+   [
+    "hbb49302",
+    10
+   ],
+   [
+    "hbb49302",
+    13
+   ],
+   [
+    "hbb49302",
+    17
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.1,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 3.3,
+     "max": 3.9,
+     "page": 5,
+     "unit": "V"
+    },
+    {
+     "min": 3.8,
+     "max": 4.4,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 3.0,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 523000,
+     "typ": 523000,
+     "max": null,
+     "page": 8
+    },
+    {
+     "min": 379,
+     "typ": 523,
+     "max": 667,
+     "source": "datasheet",
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 75,
+     "source": "datasheet",
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin -0.1: 단위 None → V",
+   "vin 3.3: 단위 None → V",
+   "vin 3.8: 단위 None → V",
+   "iout [3000.0]: mA → A",
+   "vout: 값이 남지 않은 행 버림",
+   "fsw max 551000.0: 근거에 없는 값 → 지움",
+   "ton_min 75.0: 단위 None → ns",
+   "fsw 379.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HBT69569",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "hbt69569",
+    1
+   ],
+   [
+    "hbt69569",
+    2
+   ],
+   [
+    "hbt69569",
+    3
+   ],
+   [
+    "hbt69569",
+    4
+   ],
+   [
+    "hbt69569",
+    5
+   ],
+   [
+    "hbt69569",
+    6
+   ],
+   [
+    "hbt69569",
+    10
+   ],
+   [
+    "hbt69569",
+    11
+   ]
+  ],
+  "추출": {
+   "vin": [],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2000,
+     "source": "features"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 1500,
+     "typ": 1500,
+     "max": 6600,
+     "source": "typical characteristics"
+    },
+    {
+     "min": null,
+     "typ": 1500,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 0.6: 단위 None → V",
+   "vin [0.6, 6.0]: 절대 최대 정격에만 있는 값 [6.0] → 버림",
+   "vout: 값이 남지 않은 행 버림",
+   "ton_min: 값이 남지 않은 행 버림",
+   "dmax: 값이 남지 않은 행 버림"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HBT69569",
+  "pkg": "DRL",
+  "쪽": [
+   [
+    "hbt69569",
+    1
+   ],
+   [
+    "hbt69569",
+    2
+   ],
+   [
+    "hbt69569",
+    3
+   ],
+   [
+    "hbt69569",
+    4
+   ],
+   [
+    "hbt69569",
+    5
+   ],
+   [
+    "hbt69569",
+    6
+   ],
+   [
+    "hbt69569",
+    10
+   ],
+   [
+    "hbt69569",
+    11
+   ]
+  ],
+  "추출": {
+   "vin": [],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2000,
+     "source": "features"
+    }
+   ],
+   "fsw": [
+    {
+     "min": 1500,
+     "typ": 1500,
+     "max": 6600,
+     "source": "typical characteristics"
+    },
+    {
+     "min": null,
+     "typ": 1500,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 0.6: 단위 None → V",
+   "vin [0.6, 6.0]: 절대 최대 정격에만 있는 값 [6.0] → 버림",
+   "vout: 값이 남지 않은 행 버림",
+   "ton_min: 값이 남지 않은 행 버림",
+   "dmax: 값이 남지 않은 행 버림"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HL6212",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6212",
+    4
+   ],
+   [
+    "hl6212",
+    5
+   ],
+   [
+    "hl6212",
+    6
+   ],
+   [
+    "hl6212",
+    15
+   ],
+   [
+    "hl6212",
+    18
+   ],
+   [
+    "hl6212",
+    19
+   ],
+   [
+    "hl6212",
+    22
+   ],
+   [
+    "hl6212",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 5
+    },
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "max",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 142,
+     "max": 209,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 79,
+     "max": 150,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1600.0, 6500.0]: mV → V",
+   "vin [-300.0, 7000.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "vout [-300.0, 7000.0]: mV → V",
+   "vin -0.3: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vin max 7.0: 절대 최대 정격 값 → 권장 동작 조건 6.5",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.8",
+   "vout max 7.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "ta: 값이 남지 않은 행 버림",
+   "vin [-0.3, 6.5]: 절대 최대 정격에만 있는 값 [-0.3] → 버림",
+   "vdo 142.0: 단위 None → mV",
+   "vdo 79.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HL6312",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6312",
+    4
+   ],
+   [
+    "hl6312",
+    5
+   ],
+   [
+    "hl6312",
+    6
+   ],
+   [
+    "hl6312",
+    7
+   ],
+   [
+    "hl6312",
+    15
+   ],
+   [
+    "hl6312",
+    18
+   ],
+   [
+    "hl6312",
+    22
+   ],
+   [
+    "hl6312",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 208,
+     "max": 306,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 116,
+     "max": 220,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1600.0, 6500.0]: mV → V",
+   "vin [1600.0, 6500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "iout 500.0: 단위 None → mA",
+   "ta: 값이 남지 않은 행 버림",
+   "vdo 208.0: 단위 None → mV",
+   "vdo 116.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HL6612",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6612",
+    4
+   ],
+   [
+    "hl6612",
+    5
+   ],
+   [
+    "hl6612",
+    6
+   ],
+   [
+    "hl6612",
+    7
+   ],
+   [
+    "hl6612",
+    15
+   ],
+   [
+    "hl6612",
+    18
+   ],
+   [
+    "hl6612",
+    22
+   ],
+   [
+    "hl6612",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": []
+  },
+  "바로잡기": [
+   "vin [1600.0, 6500.0]: mV → V",
+   "vin [1600.0, 6500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "iout 500.0: 단위 None → mA",
+   "ta: 값이 남지 않은 행 버림",
+   "vdo 150.0: 단위 None → µA",
+   "vdo 100/150 µA: 전압 단위가 아님 → 버림",
+   "vdo [100.0, 150.0]: 드롭아웃 표 행에 없는 값 [100.0] → 버림"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "HL6912",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6912",
+    4
+   ],
+   [
+    "hl6912",
+    5
+   ],
+   [
+    "hl6912",
+    6
+   ],
+   [
+    "hl6912",
+    7
+   ],
+   [
+    "hl6912",
+    15
+   ],
+   [
+    "hl6912",
+    18
+   ],
+   [
+    "hl6912",
+    19
+   ],
+   [
+    "hl6912",
+    22
+   ],
+   [
+    "hl6912",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 204,
+     "max": 300,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 114,
+     "max": 216,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vin min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.0",
+   "ta: 값이 남지 않은 행 버림",
+   "vin [0.0, 7.0]: 절대 최대 정격에만 있는 값 [7.0] → 버림",
+   "vdo 204.0: 단위 None → mV",
+   "vdo 114.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "LP5912",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "lp5912",
+    4
+   ],
+   [
+    "lp5912",
+    5
+   ],
+   [
+    "lp5912",
+    6
+   ],
+   [
+    "lp5912",
+    7
+   ],
+   [
+    "lp5912",
+    15
+   ],
+   [
+    "lp5912",
+    18
+   ],
+   [
+    "lp5912",
+    20
+   ],
+   [
+    "lp5912",
+    22
+   ],
+   [
+    "lp5912",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "features",
+     "page": 18
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "features",
+     "page": 18
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    },
+    {
+     "max": 500,
+     "source": "features",
+     "page": 20,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 170,
+     "max": 250,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 95,
+     "max": 180,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1600.0, 6500.0]: mV → V",
+   "vin [1600.0, 6500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "iout 500.0: 단위 None → mA",
+   "iout 500.0: 단위 None → mA",
+   "ta: 값이 남지 않은 행 버림",
+   "vdo 170.0: 단위 None → mV",
+   "vdo 95.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "TLV62569",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "tlv62569",
+    1
+   ],
+   [
+    "tlv62569",
+    2
+   ],
+   [
+    "tlv62569",
+    3
+   ],
+   [
+    "tlv62569",
+    4
+   ],
+   [
+    "tlv62569",
+    5
+   ],
+   [
+    "tlv62569",
+    6
+   ],
+   [
+    "tlv62569",
+    10
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 2.5,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2.0,
+     "source": "roc",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "typ": 1500,
+     "page": 1
+    },
+    {
+     "min": 1500,
+     "typ": null,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 2.5: 단위 None → V",
+   "iout [2000.0]: mA → A",
+   "vout [0.6, 5.5]: 절대 최대 정격에만 있는 값 [5.5] → 버림"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "TLV62569",
+  "pkg": "DRL",
+  "쪽": [
+   [
+    "tlv62569",
+    1
+   ],
+   [
+    "tlv62569",
+    2
+   ],
+   [
+    "tlv62569",
+    3
+   ],
+   [
+    "tlv62569",
+    4
+   ],
+   [
+    "tlv62569",
+    5
+   ],
+   [
+    "tlv62569",
+    6
+   ],
+   [
+    "tlv62569",
+    10
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 2.5,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2.0,
+     "source": "roc",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "typ": 1500,
+     "page": 1
+    },
+    {
+     "min": 1500,
+     "typ": null,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 2.5: 단위 None → V",
+   "iout [2000.0]: mA → A",
+   "vout [0.6, 5.5]: 절대 최대 정격에만 있는 값 [5.5] → 버림"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "TPS54302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "tps54302",
+    1
+   ],
+   [
+    "tps54302",
+    4
+   ],
+   [
+    "tps54302",
+    5
+   ],
+   [
+    "tps54302",
+    8
+   ],
+   [
+    "tps54302",
+    9
+   ],
+   [
+    "tps54302",
+    13
+   ],
+   [
+    "tps54302",
+    14
+   ],
+   [
+    "tps54302",
+    17
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 4.5,
+     "max": 28.0,
+     "source": "roc",
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "vout": [
+    {
+     "min": 5,
+     "max": 5,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 400,
+     "typ": 400,
+     "max": 400,
+     "source": "features",
+     "page": 8
+    },
+    {
+     "min": 290,
+     "typ": 400,
+     "max": 510,
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 110,
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin [4500.0, 28000.0]: mV → V",
+   "vin 4.5: 단위 None → V",
+   "ton_min 110.0: 단위 None → ns",
+   "fsw 290.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "hdr",
+  "scope": "doc",
+  "part": "TPS7A91",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "tps7a91",
+    4
+   ],
+   [
+    "tps7a91",
+    5
+   ],
+   [
+    "tps7a91",
+    6
+   ],
+   [
+    "tps7a91",
+    15
+   ],
+   [
+    "tps7a91",
+    16
+   ],
+   [
+    "tps7a91",
+    19
+   ],
+   [
+    "tps7a91",
+    23
+   ],
+   [
+    "tps7a91",
+    24
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "A"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON 10 PINS"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 62.5
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": 200,
+     "max": 200,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1400.0, 6500.0]: mV → V",
+   "vin [1400.0, 6500.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "iout [1000.0]: mA → A",
+   "vin 1.4: 단위 None → V",
+   "vin 1.4: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "iout 1.0: 단위 None → A",
+   "ta [101.0]: 표 칸에 없는 값 → 버림",
+   "rtheta_ja 62.5: 패키지 DSK → ['DSK']",
+   "vdo 200.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HB7G21",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g21",
+    4
+   ],
+   [
+    "hb7g21",
+    5
+   ],
+   [
+    "hb7g21",
+    15
+   ],
+   [
+    "hb7g21",
+    18
+   ],
+   [
+    "hb7g21",
+    19
+   ],
+   [
+    "hb7g21",
+    23
+   ],
+   [
+    "hb7g21",
+    24
+   ],
+   [
+    "hb7g21",
+    32
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "A"
+    }
+   ],
+   "ta": [],
+   "tj": [],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 49.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": null,
+     "max": 139,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1400.0, 6500.0]: mV → V",
+   "vin [1400.0, 6500.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "iout [1000.0]: mA → A",
+   "vin 1.4: 단위 None → V",
+   "vin 1.4: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "iout 1.0: 단위 None → A",
+   "ta [101000.0]: 표 칸에 없는 값 → 버림",
+   "tj [125000.0]: 표 칸에 없는 값 → 버림",
+   "rtheta_ja 49.2: 패키지 DSK → ['DSK']",
+   "vdo 139.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HB7G31",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g31",
+    4
+   ],
+   [
+    "hb7g31",
+    5
+   ],
+   [
+    "hb7g31",
+    10
+   ],
+   [
+    "hb7g31",
+    15
+   ],
+   [
+    "hb7g31",
+    18
+   ],
+   [
+    "hb7g31",
+    19
+   ],
+   [
+    "hb7g31",
+    23
+   ],
+   [
+    "hb7g31",
+    24
+   ],
+   [
+    "hb7g31",
+    32
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "A"
+    }
+   ],
+   "ta": [],
+   "tj": [],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 72.5
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": 255,
+     "max": 255,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1400.0, 6500.0]: mV → V",
+   "vin [1400.0, 6500.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "iout [1000.0]: mA → A",
+   "vin 1.4: 단위 None → V",
+   "vin 1.4: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "iout 1.0: 단위 None → A",
+   "ta [101000.0]: 표 칸에 없는 값 → 버림",
+   "tj [125000.0]: 표 칸에 없는 값 → 버림",
+   "rtheta_ja 72.5: 패키지 DSK → ['DSK']",
+   "vdo 255.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HB7G61",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g61",
+    4
+   ],
+   [
+    "hb7g61",
+    5
+   ],
+   [
+    "hb7g61",
+    6
+   ],
+   [
+    "hb7g61",
+    10
+   ],
+   [
+    "hb7g61",
+    15
+   ],
+   [
+    "hb7g61",
+    18
+   ],
+   [
+    "hb7g61",
+    19
+   ],
+   [
+    "hb7g61",
+    23
+   ],
+   [
+    "hb7g61",
+    24
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "source": "features",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "A"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON 10 PINS"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 71.6
+    }
+   ],
+   "vdo": []
+  },
+  "바로잡기": [
+   "vin [1400.0, 6500.0]: mV → V",
+   "vin [1400.0, 6500.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "iout [1000.0]: mA → A",
+   "vin 1.4: 단위 None → V",
+   "vin 1.4: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "iout 1.0: 단위 None → A",
+   "ta [101.0]: 표 칸에 없는 값 → 버림",
+   "rtheta_ja 71.6: 패키지 DSK → ['DSK']",
+   "vdo 290.0: 단위 None → mV",
+   "vdo [290.0, 290.0]: 드롭아웃 표 행에 없는 값 [290.0, 290.0] → 버림"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HB7G91",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "hb7g91",
+    4
+   ],
+   [
+    "hb7g91",
+    5
+   ],
+   [
+    "hb7g91",
+    15
+   ],
+   [
+    "hb7g91",
+    18
+   ],
+   [
+    "hb7g91",
+    19
+   ],
+   [
+    "hb7g91",
+    23
+   ],
+   [
+    "hb7g91",
+    32
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "A"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON"
+    }
+   ],
+   "rtheta_ja": [],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": 237,
+     "max": 237,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1400.0, 6500.0]: mV → V",
+   "vin [1400.0, 6500.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "iout [1000.0]: mA → A",
+   "vin 1.4: 단위 None → V",
+   "vin 1.4: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "iout 1.0: 단위 None → A",
+   "ta: 값이 남지 않은 행 버림",
+   "rtheta_ja 59.7: RθJA 줄에 없는 값 → 버림",
+   "rtheta_ja 30.6: RθJA 줄에 없는 값 → 버림",
+   "rtheta_ja 1.7: RθJA 줄에 없는 값 → 버림",
+   "rtheta_ja 30.7: RθJA 줄에 없는 값 → 버림",
+   "rtheta_ja 7.8: RθJA 줄에 없는 값 → 버림",
+   "vdo 237.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HBB42302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb42302",
+    1
+   ],
+   [
+    "hbb42302",
+    4
+   ],
+   [
+    "hbb42302",
+    5
+   ],
+   [
+    "hbb42302",
+    6
+   ],
+   [
+    "hbb42302",
+    8
+   ],
+   [
+    "hbb42302",
+    9
+   ],
+   [
+    "hbb42302",
+    13
+   ],
+   [
+    "hbb42302",
+    14
+   ],
+   [
+    "hbb42302",
+    17
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 4.5,
+     "max": 28.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "vout": [
+    {
+     "min": 5,
+     "max": 5,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 203,
+     "typ": 280,
+     "max": 357,
+     "source": "typ",
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 86,
+     "max": null,
+     "source": "nom",
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin [4500.0, 28000.0]: mV → V",
+   "vin 4.5: 단위 None → V",
+   "fsw [280.0, 280.0, 280.0]: 표 칸에 없는 값 [280.0, 280.0, 280.0] → 버림",
+   "ton_min 86.0: 단위 None → ns",
+   "fsw 203.0: 단위 None → kHz",
+   "dmax [108.0]: 표 칸에 없는 값 [108.0] → 버림"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HBB43302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb43302",
+    1
+   ],
+   [
+    "hbb43302",
+    4
+   ],
+   [
+    "hbb43302",
+    5
+   ],
+   [
+    "hbb43302",
+    6
+   ],
+   [
+    "hbb43302",
+    8
+   ],
+   [
+    "hbb43302",
+    9
+   ],
+   [
+    "hbb43302",
+    10
+   ],
+   [
+    "hbb43302",
+    13
+   ],
+   [
+    "hbb43302",
+    17
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 4.5,
+     "max": 28.0,
+     "source": "roc",
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 3.0,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 534,
+     "typ": 534,
+     "max": 534,
+     "page": 1
+    },
+    {
+     "min": 387,
+     "typ": 534,
+     "max": 681,
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 133,
+     "source": "nom",
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin [4500.0, 28000.0]: mV → V",
+   "vin 4.5: 단위 None → V",
+   "iout [3000.0]: mA → A",
+   "vout: 값이 남지 않은 행 버림",
+   "ton_min 133.0: 단위 None → ns",
+   "fsw 387.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HBB49302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "hbb49302",
+    1
+   ],
+   [
+    "hbb49302",
+    4
+   ],
+   [
+    "hbb49302",
+    5
+   ],
+   [
+    "hbb49302",
+    6
+   ],
+   [
+    "hbb49302",
+    8
+   ],
+   [
+    "hbb49302",
+    9
+   ],
+   [
+    "hbb49302",
+    10
+   ],
+   [
+    "hbb49302",
+    13
+   ],
+   [
+    "hbb49302",
+    17
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": -0.1,
+     "max": 5.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 3.3,
+     "max": 3.9,
+     "page": 5,
+     "unit": "V"
+    },
+    {
+     "min": 3.8,
+     "max": 4.4,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 3.0,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 379,
+     "typ": 523,
+     "max": 667,
+     "source": "datasheet",
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 75,
+     "source": "datasheet",
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin -0.1: 단위 None → V",
+   "vin 3.3: 단위 None → V",
+   "vin 3.8: 단위 None → V",
+   "iout [3000.0]: mA → A",
+   "vout: 값이 남지 않은 행 버림",
+   "fsw max 551000.0: 근거에 없는 값 → 지움",
+   "fsw [523000.0, 523000.0]: 표 칸에 없는 값 [523000.0, 523000.0] → 버림",
+   "ton_min 75.0: 단위 None → ns",
+   "fsw 379.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HBT69569",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "hbt69569",
+    1
+   ],
+   [
+    "hbt69569",
+    2
+   ],
+   [
+    "hbt69569",
+    3
+   ],
+   [
+    "hbt69569",
+    4
+   ],
+   [
+    "hbt69569",
+    5
+   ],
+   [
+    "hbt69569",
+    6
+   ],
+   [
+    "hbt69569",
+    10
+   ],
+   [
+    "hbt69569",
+    11
+   ]
+  ],
+  "추출": {
+   "vin": [],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2000,
+     "source": "features"
+    }
+   ],
+   "fsw": [
+    {
+     "min": null,
+     "typ": 1500,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 0.6: 단위 None → V",
+   "vin [0.6, 6.0]: 절대 최대 정격에만 있는 값 [6.0] → 버림",
+   "vout: 값이 남지 않은 행 버림",
+   "fsw [1500.0, 1500.0, 6600.0]: 표 칸에 없는 값 [6600.0] → 버림",
+   "ton_min: 값이 남지 않은 행 버림",
+   "dmax: 값이 남지 않은 행 버림"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HBT69569",
+  "pkg": "DRL",
+  "쪽": [
+   [
+    "hbt69569",
+    1
+   ],
+   [
+    "hbt69569",
+    2
+   ],
+   [
+    "hbt69569",
+    3
+   ],
+   [
+    "hbt69569",
+    4
+   ],
+   [
+    "hbt69569",
+    5
+   ],
+   [
+    "hbt69569",
+    6
+   ],
+   [
+    "hbt69569",
+    10
+   ],
+   [
+    "hbt69569",
+    11
+   ]
+  ],
+  "추출": {
+   "vin": [],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2000,
+     "source": "features"
+    }
+   ],
+   "fsw": [
+    {
+     "min": null,
+     "typ": 1500,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 0.6: 단위 None → V",
+   "vin [0.6, 6.0]: 절대 최대 정격에만 있는 값 [6.0] → 버림",
+   "vout: 값이 남지 않은 행 버림",
+   "fsw [1500.0, 1500.0, 6600.0]: 표 칸에 없는 값 [6600.0] → 버림",
+   "ton_min: 값이 남지 않은 행 버림",
+   "dmax: 값이 남지 않은 행 버림"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HL6212",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6212",
+    4
+   ],
+   [
+    "hl6212",
+    5
+   ],
+   [
+    "hl6212",
+    6
+   ],
+   [
+    "hl6212",
+    15
+   ],
+   [
+    "hl6212",
+    18
+   ],
+   [
+    "hl6212",
+    19
+   ],
+   [
+    "hl6212",
+    22
+   ],
+   [
+    "hl6212",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 5
+    },
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "max",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 142,
+     "max": 209,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 79,
+     "max": 150,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1600.0, 6500.0]: mV → V",
+   "vin [-300.0, 7000.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "vout [-300.0, 7000.0]: mV → V",
+   "vin -0.3: 단위 None → V",
+   "vout -0.3: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vin max 7.0: 절대 최대 정격 값 → 권장 동작 조건 6.5",
+   "vout min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.8",
+   "vout max 7.0: 절대 최대 정격 값 → 권장 동작 조건 5.5",
+   "ta: 값이 남지 않은 행 버림",
+   "vin [-0.3, 6.5]: 절대 최대 정격에만 있는 값 [-0.3] → 버림",
+   "vdo 142.0: 단위 None → mV",
+   "vdo 79.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HL6312",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6312",
+    4
+   ],
+   [
+    "hl6312",
+    5
+   ],
+   [
+    "hl6312",
+    6
+   ],
+   [
+    "hl6312",
+    7
+   ],
+   [
+    "hl6312",
+    15
+   ],
+   [
+    "hl6312",
+    18
+   ],
+   [
+    "hl6312",
+    22
+   ],
+   [
+    "hl6312",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 208,
+     "max": 306,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 116,
+     "max": 220,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1600.0, 6500.0]: mV → V",
+   "vin [1600.0, 6500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "iout 500.0: 단위 None → mA",
+   "ta: 값이 남지 않은 행 버림",
+   "vdo 208.0: 단위 None → mV",
+   "vdo 116.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HL6612",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6612",
+    4
+   ],
+   [
+    "hl6612",
+    5
+   ],
+   [
+    "hl6612",
+    6
+   ],
+   [
+    "hl6612",
+    7
+   ],
+   [
+    "hl6612",
+    15
+   ],
+   [
+    "hl6612",
+    18
+   ],
+   [
+    "hl6612",
+    22
+   ],
+   [
+    "hl6612",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": []
+  },
+  "바로잡기": [
+   "vin [1600.0, 6500.0]: mV → V",
+   "vin [1600.0, 6500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "iout 500.0: 단위 None → mA",
+   "ta: 값이 남지 않은 행 버림",
+   "vdo 150.0: 단위 None → µA",
+   "vdo 100/150 µA: 전압 단위가 아님 → 버림",
+   "vdo [100.0, 150.0]: 드롭아웃 표 행에 없는 값 [100.0] → 버림"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "HL6912",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "hl6912",
+    4
+   ],
+   [
+    "hl6912",
+    5
+   ],
+   [
+    "hl6912",
+    6
+   ],
+   [
+    "hl6912",
+    7
+   ],
+   [
+    "hl6912",
+    15
+   ],
+   [
+    "hl6912",
+    18
+   ],
+   [
+    "hl6912",
+    19
+   ],
+   [
+    "hl6912",
+    22
+   ],
+   [
+    "hl6912",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 5
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "page": 5
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 5,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 5
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 204,
+     "max": 300,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 114,
+     "max": 216,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin -0.3: 단위 None → V",
+   "iout 500.0: 단위 None → mA",
+   "vin min -0.3: 절대 최대 정격 값 → 권장 동작 조건 0.0",
+   "ta: 값이 남지 않은 행 버림",
+   "vin [0.0, 7.0]: 절대 최대 정격에만 있는 값 [7.0] → 버림",
+   "vdo 204.0: 단위 None → mV",
+   "vdo 114.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "LP5912",
+  "pkg": "DRV",
+  "쪽": [
+   [
+    "lp5912",
+    4
+   ],
+   [
+    "lp5912",
+    5
+   ],
+   [
+    "lp5912",
+    6
+   ],
+   [
+    "lp5912",
+    7
+   ],
+   [
+    "lp5912",
+    15
+   ],
+   [
+    "lp5912",
+    18
+   ],
+   [
+    "lp5912",
+    20
+   ],
+   [
+    "lp5912",
+    22
+   ],
+   [
+    "lp5912",
+    23
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 1.6,
+     "max": 6.5,
+     "source": "features",
+     "page": 18
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4
+    },
+    {
+     "min": 0.8,
+     "max": 5.5,
+     "source": "features",
+     "page": 18
+    }
+   ],
+   "iout": [
+    {
+     "max": 500,
+     "source": "roc",
+     "page": 4,
+     "unit": "mA"
+    },
+    {
+     "max": 500,
+     "source": "features",
+     "page": 20,
+     "unit": "mA"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "WSON",
+     "name": "DRV"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": "WSON",
+     "board": "EVM",
+     "typ": 71.2
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 1.6,
+     "vout_max": 3.3,
+     "tj_max_C": 85,
+     "typ": 170,
+     "max": 250,
+     "unit": "mV"
+    },
+    {
+     "packages": null,
+     "iout_A": 0.5,
+     "vout_min": 3.3,
+     "vout_max": 5.5,
+     "tj_max_C": 85,
+     "typ": 95,
+     "max": 180,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1600.0, 6500.0]: mV → V",
+   "vin [1600.0, 6500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "vout [800.0, 5500.0]: mV → V",
+   "iout 500.0: 단위 None → mA",
+   "iout 500.0: 단위 None → mA",
+   "ta: 값이 남지 않은 행 버림",
+   "vdo 170.0: 단위 None → mV",
+   "vdo 95.0: 단위 None → mV"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "TLV62569",
+  "pkg": "DBV",
+  "쪽": [
+   [
+    "tlv62569",
+    1
+   ],
+   [
+    "tlv62569",
+    2
+   ],
+   [
+    "tlv62569",
+    3
+   ],
+   [
+    "tlv62569",
+    4
+   ],
+   [
+    "tlv62569",
+    5
+   ],
+   [
+    "tlv62569",
+    6
+   ],
+   [
+    "tlv62569",
+    10
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 2.5,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2.0,
+     "source": "roc",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "typ": 1500,
+     "page": 1
+    },
+    {
+     "min": 1500,
+     "typ": null,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 2.5: 단위 None → V",
+   "iout [2000.0]: mA → A",
+   "vout [0.6, 5.5]: 절대 최대 정격에만 있는 값 [5.5] → 버림"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "TLV62569",
+  "pkg": "DRL",
+  "쪽": [
+   [
+    "tlv62569",
+    1
+   ],
+   [
+    "tlv62569",
+    2
+   ],
+   [
+    "tlv62569",
+    3
+   ],
+   [
+    "tlv62569",
+    4
+   ],
+   [
+    "tlv62569",
+    5
+   ],
+   [
+    "tlv62569",
+    6
+   ],
+   [
+    "tlv62569",
+    10
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 2.5,
+     "max": 5.5,
+     "source": "roc",
+     "page": 4,
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125,
+     "source": "roc",
+     "page": 4
+    }
+   ],
+   "vout": [],
+   "iout": [
+    {
+     "max": 2.0,
+     "source": "roc",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "typ": 1500,
+     "page": 1
+    },
+    {
+     "min": 1500,
+     "typ": null,
+     "max": null,
+     "page": 5
+    }
+   ],
+   "ton_min": [],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin 2.5: 단위 None → V",
+   "iout [2000.0]: mA → A",
+   "vout [0.6, 5.5]: 절대 최대 정격에만 있는 값 [5.5] → 버림"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "TPS54302",
+  "pkg": "DDC",
+  "쪽": [
+   [
+    "tps54302",
+    1
+   ],
+   [
+    "tps54302",
+    4
+   ],
+   [
+    "tps54302",
+    5
+   ],
+   [
+    "tps54302",
+    8
+   ],
+   [
+    "tps54302",
+    9
+   ],
+   [
+    "tps54302",
+    13
+   ],
+   [
+    "tps54302",
+    14
+   ],
+   [
+    "tps54302",
+    17
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 4.5,
+     "max": 28.0,
+     "source": "roc",
+     "unit": "V"
+    }
+   ],
+   "ta": [
+    {
+     "max": 125
+    }
+   ],
+   "vout": [
+    {
+     "min": 5,
+     "max": 5,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "iout": [
+    {
+     "max": 3,
+     "source": "features",
+     "page": 1
+    }
+   ],
+   "fsw": [
+    {
+     "min": 290,
+     "typ": 400,
+     "max": 510,
+     "page": 5,
+     "unit": "kHz"
+    }
+   ],
+   "ton_min": [
+    {
+     "typ": 110,
+     "page": 5,
+     "unit": "ns"
+    }
+   ],
+   "dmax": []
+  },
+  "바로잡기": [
+   "vin [4500.0, 28000.0]: mV → V",
+   "vin 4.5: 단위 None → V",
+   "fsw [400.0, 400.0, 400.0]: 표 칸에 없는 값 [400.0, 400.0, 400.0] → 버림",
+   "ton_min 110.0: 단위 None → ns",
+   "fsw 290.0: 단위 None → kHz"
+  ]
+ },
+ {
+  "cfg": "nam",
+  "scope": "doc",
+  "part": "TPS7A91",
+  "pkg": "DSK",
+  "쪽": [
+   [
+    "tps7a91",
+    4
+   ],
+   [
+    "tps7a91",
+    5
+   ],
+   [
+    "tps7a91",
+    6
+   ],
+   [
+    "tps7a91",
+    15
+   ],
+   [
+    "tps7a91",
+    16
+   ],
+   [
+    "tps7a91",
+    19
+   ],
+   [
+    "tps7a91",
+    23
+   ],
+   [
+    "tps7a91",
+    24
+   ]
+  ],
+  "추출": {
+   "vin": [
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 1.4,
+     "max": 6.5,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "vout": [
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 4,
+     "unit": "V"
+    },
+    {
+     "min": 0.8,
+     "max": 5.2,
+     "page": 5,
+     "unit": "V"
+    }
+   ],
+   "iout": [
+    {
+     "max": 1.0,
+     "source": "roc",
+     "page": 4,
+     "unit": "A"
+    }
+   ],
+   "ta": [],
+   "tj": [
+    {
+     "max": 125,
+     "page": 4
+    }
+   ],
+   "package_names": [
+    {
+     "code": "DSK",
+     "name": "SON 10 PINS"
+    }
+   ],
+   "rtheta_ja": [
+    {
+     "packages": [
+      "DSK"
+     ],
+     "board": "JEDEC",
+     "typ": 62.5
+    }
+   ],
+   "vdo": [
+    {
+     "packages": null,
+     "iout_A": 1,
+     "vout_min": 0.8,
+     "vout_max": 5.2,
+     "tj_max_C": 125,
+     "typ": 200,
+     "max": 200,
+     "unit": "mV"
+    }
+   ]
+  },
+  "바로잡기": [
+   "vin [1400.0, 6500.0]: mV → V",
+   "vin [1400.0, 6500.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "vout [800.0, 5200.0]: mV → V",
+   "iout [1000.0]: mA → A",
+   "vin 1.4: 단위 None → V",
+   "vin 1.4: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "vout 0.8: 단위 None → V",
+   "iout 1.0: 단위 None → A",
+   "ta [101.0]: 표 칸에 없는 값 → 버림",
+   "rtheta_ja 62.5: 패키지 DSK → ['DSK']",
+   "vdo 200.0: 단위 None → mV"
+  ]
+ }
+]

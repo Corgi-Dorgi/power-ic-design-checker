@@ -1,0 +1,67 @@
+== nam Q478 공개 원본 TPS54302 DDC  정답 판정 불가 / 답 부적합  쪽 [['tps54302', 1], ['tps54302', 4], ['tps54302', 5], ['tps54302', 8], ['tps54302', 9], ['tps54302', 13], ['tps54302', 14], ['tps54302', 17]]
+   조건 {'vin': 15, 'vout': 2.8, 'iout': 0.9, 'ta': 25, 'heat_asked': True}
+   실패항목: 답 ['출력 전압'] / 정답 []
+   ta: 답 {"max": 125}
+       정답 null
+   vin_max: 답 {"min": 4.5, "max": 28.0, "source": "roc", "unit": "V"}
+            정답 {"min": 4.5, "max": 28, "page": 4}
+   vin_min: 답 {"min": 4.5, "max": 28.0, "source": "roc", "unit": "V"}
+            정답 {"min": 4.5, "max": 28, "page": 4}
+   vout_max: 답 {"min": 5, "max": 5, "source": "features", "page": 1}
+             정답 null
+   vout_min: 답 {"min": 5, "max": 5, "source": "features", "page": 1}
+             정답 null
+== nam Q497 가상 값삭제 HL6912 DRV  정답 판정 불가 / 답 부적합  쪽 [['hl6912', 4], ['hl6912', 5], ['hl6912', 6], ['hl6912', 7], ['hl6912', 15], ['hl6912', 18], ['hl6912', 19], ['hl6912', 22], ['hl6912', 23]]
+   조건 {'vin': 8.0, 'vout': 5.0, 'iout': 0.3, 'ta': 25, 'heat_asked': False}
+   실패항목: 답 ['입력 전압'] / 정답 []
+   없는값: 답 ['rtheta_ja'] / 정답 ['vin']
+   접합온도_C: 답 None / 정답 89.1
+   iout: 답 {"max": 0.5, "source": "roc", "page": 5, "unit": "mA"}
+         정답 {"max": 0.5, "source": "roc", "page": 4}
+   rtheta_ja: 답 null
+              정답 {"packages": ["DRV"], "board": "JEDEC", "typ": 71.2, "page": 4}
+   tj: 답 {"max": 125, "page": 5}
+       정답 {"max": 125, "page": 4}
+   vdo: 답 {"packages": null, "iout_A": 0.5, "vout_min": 3.3, "vout_max": 5.5, "tj_max_C": 85, "typ": 114.0, "max": 216.0, "unit": "mV"}
+        정답 {"iout_A": 0.5, "vout_min": 3.3, "vout_max": 5.5, "typ": 114.0, "max": 216.0, "page": 5}
+   vin_max: 답 {"min": 0.8, "max": 5.5, "page": 5}
+            정답 null
+   vin_min: 답 {"min": 0.8, "max": 5.5, "page": 5}
+            정답 null
+   vout_max: 답 {"min": 0.8, "max": 5.5, "page": 5}
+             정답 {"min": 0.8, "max": 5.5, "page": 4}
+   vout_min: 답 {"min": 0.8, "max": 5.5, "page": 5}
+             정답 {"min": 0.8, "max": 5.5, "page": 4}
+== nam Q506 가상 값변경 HBB42302 DDC  정답 판정 불가 / 답 부적합  쪽 [['hbb42302', 1], ['hbb42302', 4], ['hbb42302', 5], ['hbb42302', 6], ['hbb42302', 8], ['hbb42302', 9], ['hbb42302', 13], ['hbb42302', 14], ['hbb42302', 17]]
+   조건 {'vin': 24, 'vout': 2.8, 'iout': 1.5, 'ta': 85, 'heat_asked': True}
+   실패항목: 답 ['출력 전압'] / 정답 []
+   ta: 답 {"max": 125, "page": 4}
+       정답 null
+   vin_max: 답 {"min": 4.5, "max": 28.0, "source": "roc", "page": 4, "unit": "V"}
+            정답 {"min": 4.5, "max": 28, "page": 4}
+   vin_min: 답 {"min": 4.5, "max": 28.0, "source": "roc", "page": 4, "unit": "V"}
+            정답 {"min": 4.5, "max": 28, "page": 4}
+   vout_max: 답 {"min": 5, "max": 5, "source": "features", "page": 1}
+             정답 null
+   vout_min: 답 {"min": 5, "max": 5, "source": "features", "page": 1}
+             정답 null
+== nam Q511 가상 값삭제 HBB49302 DDC  정답 판정 불가 / 답 부적합  쪽 [['hbb49302', 1], ['hbb49302', 4], ['hbb49302', 5], ['hbb49302', 6], ['hbb49302', 8], ['hbb49302', 9], ['hbb49302', 10], ['hbb49302', 13], ['hbb49302', 17]]
+   조건 {'vin': 5, 'vout': 2.8, 'iout': 2.1, 'ta': 60, 'heat_asked': False}
+   실패항목: 답 ['입력 전압'] / 정답 []
+   없는값: 답 [] / 정답 ['vin']
+   ta: 답 {"max": 125, "page": 4}
+       정답 null
+   vin_max: 답 {"min": 3.3, "max": 3.9, "page": 5, "unit": "V"}
+            정답 null
+   vin_min: 답 {"min": 3.8, "max": 4.4, "page": 5, "unit": "V"}
+            정답 null
+== nam Q512 가상 값삭제 HBB49302 DDC  정답 판정 불가 / 답 부적합  쪽 [['hbb49302', 1], ['hbb49302', 4], ['hbb49302', 5], ['hbb49302', 6], ['hbb49302', 8], ['hbb49302', 9], ['hbb49302', 10], ['hbb49302', 13], ['hbb49302', 17]]
+   조건 {'vin': 24, 'vout': 1.5, 'iout': 0.9, 'ta': 70, 'heat_asked': False}
+   실패항목: 답 ['입력 전압'] / 정답 []
+   없는값: 답 [] / 정답 ['vin']
+   ta: 답 {"max": 125, "page": 4}
+       정답 null
+   vin_max: 답 {"min": 3.3, "max": 3.9, "page": 5, "unit": "V"}
+            정답 null
+   vin_min: 답 {"min": 3.8, "max": 4.4, "page": 5, "unit": "V"}
+            정답 null
