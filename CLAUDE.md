@@ -24,6 +24,7 @@
 - `src/`: 본 평가 코드. 판정파일럿 폴더를 `sys.path`로 불러 쓴다.
   - `virtual_parts.py` → `make_questions.py` → `run_virtual.py`
   - `leakage.py`
+  - 화면: `app.py`(Streamlit), `app_core.py`(판정표 만들기), `check_app.py`(화면 판정 = 평가 결과 확인). 동결 엔진의 저장된 `nam` 추출 결과(`추출_q14-bge*.json`)만 읽고 LLM을 부르지 않는다. 엔진을 고치면 안 됨
 - `data/raw`: 원본 PDF
 - `data/synthetic`: 가상 부품 PDF와 정답
 - `data/questions.json`: 문항
@@ -43,6 +44,7 @@
   - `docs/홀드아웃2결과_보고서_김승현.pdf`: 10-29 holdout2 1회 결과, 합격선 판정(불합격), 원인(C1)
   - `docs/홀드아웃3결과_보고서_김승현.pdf`: 11-02 마지막 holdout3 1회 결과, 합격선 판정(불합격), 원인(또 C1)
   - `docs/쉽게보는_진행상황4_김승현.pdf`: 10-29~11-02(시험 세 번, 원인, 제안서 갱신)의 쉬운 버전. 마지막 편
+  - `docs/발표자료_설계검증도우미_김승현.pdf`: 16:9 발표 자료 9장(`build_presentation_pdf.py`). 순서는 문제 → 빈손 대비 효과 → 틀린 적합 0 → 사전 등록과 세 번의 불합격 → C1과 구조 변경 → 데모
 
 ## 실행 (루트에서, Windows)
 ```
@@ -51,6 +53,7 @@ set PYTHONIOENCODING=utf-8
 .venv\Scripts\python src\cache_sync.py unpack
 cd docs\사전테스트\판정파일럿 && ..\..\..\.venv\Scripts\python test_judge.py && ..\..\..\.venv\Scripts\python run_pilot.py ..\..\..\data\raw out --only none
 cd src && ..\.venv\Scripts\python test_synthetic.py && ..\.venv\Scripts\python run_virtual.py --cfg prow
+.venv\Scripts\python src\check_app.py && .venv\Scripts\streamlit run src\app.py   (화면, ?q=Q141처럼 문항으로 시작)
 ```
 캐시가 있으면 재채점은 비용 0이다. 저장소에는 캐시 압축본(`out/virtual_run/api_cache.sqlite.xz`, 약 23 MB)만 있다(원본 약 90 MB는 GitHub 한도에 가까워 `.gitignore`). `git pull` 뒤 `src/cache_sync.py unpack`(로컬 캐시에 합침), 캐시가 바뀐 채로 커밋하기 전 `src/cache_sync.py pack`. 캐시에는 예전 노트북의 OpenAI 응답(데스크탑에는 키가 없음)과 로컬 모델 응답이 함께 있고, 로컬 GPU는 매번 결과가 조금씩 달라 보고한 숫자를 재현하는 유일한 방법이다. 기대값은 파일럿 18/20. 개발 문항은 293개이고, 완전 로컬 `--llm q14 --emb bge --cfg prow,abs,hdr --internal`(출력 상한 3072)은 `abs` 정답 222·위험 10, `hdr` 60/87 · 120/166 · 38/40(정답 218, 위험 7, 틀린 적합 0, 경계 → 적합 4, 혼입 0/680), **최종 구성 `nam`(`--cfg nam`) 정답 217, 위험 3, 틀린 적합 0, 경계 → 적합 2, 혼입 0/676**, 사내 23/32. gpt-4o-mini는 새 문항으로 아직 안 잼(새 문서 임베딩·추출에 API 비용이 듦).
 
@@ -135,6 +138,7 @@ cd src && ..\.venv\Scripts\python test_synthetic.py && ..\.venv\Scripts\python r
 2. (끝남) holdout2 1회(태그 `holdout-freeze-v2` = a22ff75). **불합격**(H2·H3·H4·H5 미달): `hdr` 58/92(63.0%), 위험 10(모두 판정 불가 → 부적합), 틀린 적합 0·경계 → 적합 0, `prow` 50·위험 6, 빈손 25·위험 52, 사내 4/10·위험 1. 원인은 모두 C1(설계 예시 '2.5~3.3 V'를 입력 전압으로, 최소 off-time·동작 on-time을 최소 on-time으로). 상세 `docs/홀드아웃2_결과.md`. holdout2는 다시 쓰지 않는다.
 3. (끝남) 결과 보고서 `docs/홀드아웃2결과_보고서_김승현.pdf`.
 4. (끝남, 11-02) 제안서 갱신(2-I): `docs/build/build_proposal_pdf.py` → 27쪽(holdout3 반영 뒤). 표지에 우선순위 상자와 결과 요약, 4절(13~17쪽) '구현과 평가 결과'(계획 대비 실제, 개선 단계, 개발 293 결과, 시도하고 버린 것, 세 홀드아웃, 빈손 대비 효과, 남은 위험). 1~3절과 부록은 10-26 계획 그대로 둠. 프로젝트 지도도 갱신.
+6. (끝남, 11-02) 결과 정리와 화면(사용자 지시). 세 불합격은 하나의 결과로 쓴다: 개발 74~76% → 새 부품 60~63%(매번 11~14%p 손실), 핵심 숫자는 '새 부품 예상 정답 약 60%, 틀린 적합 0(최근 2회)'. 결론은 cel·nam이 3회차 판정을 하나도 바꾸지 못했고 C1이 파라미터만 바꿔 나온 것, 다음 단계는 검사 확대가 아니라 '모든 값에 근거 줄 + 코드가 파라미터 이름 확인' 구조 변경. 동결 엔진 위에 Streamlit 화면(`src/app.py`)만 얹음, 평가 문항 483개 화면 판정이 결과 파일과 같음. 제안서 4절에 '하나의 결과' 표·다음 단계 상자·화면 절(28쪽), 발표 자료 9장.
 5. (끝남, 11-02) 세 번째 홀드아웃(`docs/세번째홀드아웃_계획.md`): 검사 `cel`(vin·vout·ton_min·fsw·dmax 값이 표 칸 값이 아니면 버림, 1쪽은 둠)·`nam`(ton_min·fsw·dmax 값이 그 이름 행 밖이면 버림) 채택 → 최종 구성 **`nam`**(개발 217, 위험 3, 경계 → 적합 2). holdout2는 개발 참고로 옮김(`--ref`, `_참고` 파일). 동결 `freeze-v3-code` 뒤 새 원본 TPS7A91·LP5912·TLV62569·TPS54302(`parts.HOLDOUT3`), 문항 58·사내 8(split `holdout3`), 태그 `holdout-freeze-v3`. **불합격**(H2·H3·H5): `nam` 35/58(60.3%), 위험 5(모두 판정 불가 → 부적합, C1: 다른 칸을 입력 전압으로, 1쪽 그래프 조건을 출력 전압으로), 틀린 적합 0, `cel`·`nam`은 판정을 바꾸지 않음, 빈손 6·위험 40, 사내 3/8. 상세 `docs/홀드아웃3_결과.md`, 보고서 `docs/홀드아웃3결과_보고서_김승현.pdf`. 생성기는 각주 칸('71.2(3)')을 못 바꿔 LP5912 열저항은 `SKIP`.
 
 아래는 지금까지의 기록이다.
