@@ -110,6 +110,9 @@ ds, items = res["ds"], res["items"]
 doc = parts[part]["doc"]
 
 st.title("전원 IC 설계 검증 도우미")
+st.info("**이 화면은 저장된 추출 결과를 다시 보여주는 방식입니다.** 최종 구성 nam(qwen2.5:14b + bge-m3)이 평가 때 데이터시트에서 "
+        "뽑아 둔 행 목록을 읽고, 판정은 지금 코드가 다시 계산합니다. 그래서 이미 추출한 부품은 조건(VIN·VOUT·IOUT·TA·제품군)을 바꾸면 "
+        "바로 다시 판정됩니다. **새 부품은 검색·추출 단계(Ollama)를 한 번 거쳐야 이 화면에 나타납니다.**")
 st.write(f"**{part}** ({pkg} 패키지, {ptype}) · VIN {vin:g} V → VOUT {vout:g} V, {iout:g} A, TA {ta:g} °C")
 
 # ── 종합 판정 ───────────────────────────────────────
